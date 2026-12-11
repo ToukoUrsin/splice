@@ -102,7 +102,8 @@ export default function App() {
       const fresh = u.spk !== spk || !last || /[.?!]$/.test(last)
       // a new sentence starts a new caption, so its first words are never lost to a reset mid-sentence
       if (u.spk !== spk || acc.length > 70 || /[.?!]["”’]?$/.test(last)) acc = ''
-      const cap = fresh ? u.text.charAt(0).toUpperCase() + u.text.slice(1) : u.text
+      // a splice that lands mid-sentence reads as one sentence, as it sounds: no capital at the seam (names and "I" keep theirs)
+      const cap = fresh ? u.text.charAt(0).toUpperCase() + u.text.slice(1) : /^[A-Z]/.test(u.text) && !/^(I\b|I[’']|Frank|Dorothy|Dot\b|Eddie|Walt|Hollis|Kessler|Raymond|Ashford|Mill|Mulvaney|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|God|Christ|Radio|November|Mister|Mr)/.test(u.text) ? u.text.charAt(0).toLowerCase() + u.text.slice(1) : u.text
       last = u.text
       spk = u.spk; acc = (acc ? acc + ' ' : '') + cap
       const text = acc, who = u.spk
@@ -252,16 +253,20 @@ export default function App() {
     if (auto && !us.length) { fx('reel_stop', 0.7); await showCard('11:29 PM', 'Out of time. Nothing of his went out', 2400) }
     else await say(r.bent ? 'send11_bent' : 'send11_true')
     const t2u = TAPE2[G.variant].units, whole = us.length === t2u.length && us.every((u, i) => u.id === t2u[i].id)
-    await showCard('11:30 PM', whole ? 'The monitor in the booth · his answer, whole' : 'The monitor in the booth', whole ? 2300 : 1700)
-    await airPiece(TAPE2[G.variant], us, 'radio')
-    clearBeds(2)
-    // the eleven-thirty lands in the kitchen too
+    // the eleven-thirty airs in the kitchen: Dorothy and Eddie hear what you sent
     if (us.length) {
-      setArt({ k: 'kitchen', who: ['dorothy', 'eddie'] }); setRadioOn(true); bed('kitchen', 0.2)
+      clearBeds(1.5)
+      await showCard('11:30 PM', whole ? 'Mill Road · the late bulletin, his answer whole' : 'Mill Road · the late bulletin', whole ? 2300 : 1900)
+      setArt({ k: 'kitchen', who: ['dorothy', 'eddie'] }); setHeard(false); bed('kitchen', 0.2)
+      await wait(700); fx('radio_on', 0.7); setRadioOn(true); await wait(500)
+      await airPiece(TAPE2[G.variant], us, 'radio'); setHeard(true)
       const m2 = madeTexts(us, t2u), q2 = m2[0] || us.filter(u => u.spk === 'frank').map(u => u.text).join(' ').replace(/\s+/g, ' ').trim()
-      await showCard('11:31 PM', r.bent ? 'Mill Road. Dorothy hears “' + q2 + '” and turns the radio off.' : 'Mill Road. Eddie turns the radio up.', r.bent ? 3200 : 2600)
+      await showCard('11:31 PM', r.bent ? 'Dorothy hears “' + q2 + '” and turns the radio off.' : 'Eddie turns the radio up.', r.bent ? 3200 : 2600)
       if (r.bent) { fx('radio_off', 0.7); setRadioOn(false) }
       await wait(900); clearBeds(1)
+    } else {
+      await showCard('11:30 PM', 'The monitor in the booth', 1700)
+      clearBeds(2)
     }
     setArt({ k: 'door', open: false })
     await showCard('12:10 AM', 'The station door', 1900)
@@ -318,7 +323,7 @@ export default function App() {
     skipping.current = false
     if (d !== 'signoff') { setArt({ k: 'kitchen', day: true, who: [] }); await showCard('7:15 AM', 'The next morning', 1700) }
     const s1 = G.v1?.state ?? 'empty'
-    setPaper({ state: s1, lies: G.v1?.lies ?? [], made1: s1 === 'empty' ? [] : heardLies(G.p1, TAPE1.units), made2: G.p2.length ? madeTexts(G.p2, TAPE2[G.variant].units) : [], bent2: G.bent2, door: d })
+    setPaper({ state: s1, lies: G.v1?.lies ?? [], made1: s1 === 'empty' ? [] : heardLies(G.p1, TAPE1.units), made2: G.p2.length ? madeTexts(G.p2, TAPE2[G.variant].units) : [], aired2: G.p2.filter(u => u.spk === 'frank').map(u => u.text).join(' ').replace(/\s+/g, ' ').trim(), bent2: G.bent2, door: d })
     await wait(8000); setPaper(null)
     // signing off cost you the job: no Thursday. Otherwise the company's tape is next
     if (d !== 'signoff') { await thursday(); return }
@@ -357,6 +362,8 @@ export default function App() {
     { const ci = playClip('radio', 3400); const id = await engine.play(MUSIC('ident'), { bus: 'radio', gain: 0.75 }); await step(id); await ci }
     await airPiece(t3, onAir, 'radio', us.length ? undefined : 45); setHeard(true)
     skipping.current = false
+    // the kitchen takes it in before anyone speaks
+    await playClip('family', 3600)
     const s1 = G.v1?.state ?? 'empty', cutFrank = s1 === 'smear' || s1 === 'accuse' || s1 === 'scab'
     const aired3 = ' ' + onAir.map(u => u.text).join(' ').toLowerCase() + ' '
     const react = r.state === 'confess' ? 'Eddie is on his feet: they said it. Frank doesn’t move. ' + (cutFrank ? 'He knows what a splice sounds like now.' : 'Kessler would never say that on the radio.')
@@ -384,7 +391,7 @@ export default function App() {
   const straight = (G.v1?.state === 'true' || G.v1?.state === 'empty') && !G.bent2
   const variantTape = TAPE2[G.variant], tape3 = TAPE3[G.variant]
   const s1now = G.v1?.state ?? 'empty'
-  const memoLine = s1now === 'smear' || s1now === 'accuse' || s1now === 'scab' ? 'He opens by quoting your Mulvaney piece from last night. Leave that in.' : s1now === 'true' ? 'He is answering Mulvaney. Don’t get clever.' : 'Same as last night: their words, their minute.'
+  const memoLine = s1now === 'smear' || s1now === 'accuse' || s1now === 'scab' ? 'He opens by answering your Mulvaney piece from last night. Leave that in.' : s1now === 'true' ? 'He is answering Mulvaney. Don’t get clever.' : 'Same as last night: their words, their minute.'
   useEffect(() => {
     // test hook: what the game does with a given edit (same code path as SEND)
     const react = (texts: string[], tape = 'tape1') => {
@@ -408,7 +415,7 @@ export default function App() {
     {clip && <video key={clip.k} className="clip" src={'/clips/' + clip.n + '.mp4?v=2'} muted playsInline autoPlay preload="auto" aria-hidden onEnded={e => (e.currentTarget as HTMLVideoElement).pause()} />}
     {mode === 'title' && <div className="title">
       <div className="titlein">
-        <p className="kicker">RADIO ASHFORD 1340 · 14–16 NOVEMBER 1962</p>
+        <p className="kicker">RADIO ASHFORD 1340 · <span className="nw">14–16 NOVEMBER 1962</span></p>
         <h1 className="logo" aria-label="Splice"><span className="a">SPLICE</span><span className="b" aria-hidden>SPLICE</span></h1>
         <p className="tag1">A striker's taped interview.<br />A razor blade. Sixty seconds at six.</p>
         <p className="tag2">Every word is his. The sentence is yours.</p>

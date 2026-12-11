@@ -576,3 +576,5 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid var(--amber);
   .stage[data-art=kitchen][data-mode=scene] .cap{top:calc(36svh + 28.125vw + 18px);bottom:auto;transform:none}
 }
 .plate.door .plate-fxbox{top:calc((100cqh - var(--h)) * .12)}
+
+.kicker .nw{white-space:nowrap}

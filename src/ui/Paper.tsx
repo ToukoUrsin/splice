@@ -1,7 +1,7 @@
 // The next morning's paper: what Ashford read, keyed to what you aired
 import React from 'react'
 import type { State1, State3 } from '../game/logic'
-export type PaperP = { state: State1; lies: string[]; made1: string[]; made2: string[]; bent2: boolean; door: 'spliced' | 'refused' | 'signoff'; day3?: { s3: State3; made3: string[]; aired: string } }
+export type PaperP = { state: State1; lies: string[]; made1: string[]; made2: string[]; aired2?: string; bent2: boolean; door: 'spliced' | 'refused' | 'signoff'; day3?: { s3: State3; made3: string[]; aired: string } }
 const up = (s: string) => s.replace(/[.,;:]+$/, '')
 // the words each kind of lie puts in his mouth; the headline is the made sentence that carries them
 const LIE: Record<string, string> = { stone: 'I did throw the first stone', animals: 'We\u2019re animals', proud: 'I\u2019m proud of it', strikers: 'The strikers started it', context: 'I threw one after', scab: 'We should go back in', accuse: 'She lied to us', accuse_son: 'He lied to us', accuse_boy: 'My wife, Dorothy, she threw the first stone', guard: 'A guard not put my boy on the ground' }
@@ -29,7 +29,7 @@ function Friday({ s3, made3, aired }: { s3: State3; made3: string[]; aired: stri
     </div>
   </div>
 }
-export function Paper({ state, lies, made1, made2, bent2, door, day3 }: PaperP) {
+export function Paper({ state, lies, made1, made2, aired2, bent2, door, day3 }: PaperP) {
   if (day3) return <Friday {...day3} />
   const lq = lies.map(l => LIE[l]).find(Boolean)
   // a headline quotes his own words only: another voice set off with dashes inside a made sentence stays out of it
@@ -42,8 +42,10 @@ export function Paper({ state, lies, made1, made2, bent2, door, day3 }: PaperP) 
   else { head = '“' + up(q || 'I did throw the first stone') + '”'; deck = 'Nine weeks into the Ashford Wire strike, Frank Mulvaney says it in his own voice on the six o\u2019clock news. The union says the tape was cut.' }
   const side = door === 'signoff' ? { h: 'Whole interview aired at 1 a.m.', t: 'Listeners who stayed up heard every word Mulvaney said. The station has not explained the six o\u2019clock bulletin.' }
     : door === 'refused' ? { h: 'Station keeps striker\u2019s tape', t: 'Mulvaney was turned away from Radio Ashford after midnight. The reel, he was told, is station property.' }
-    : { h: 'No comment from Radio Ashford', t: 'Mulvaney was seen leaving the station on foot after midnight. The station would not say why he came.' }
-  const late = bent2 && made2[0] ? { h: 'At 11:30, again', t: 'The late bulletin carried another sentence in his voice: “' + made2[0] + '”' } : null
+    : { h: 'No comment from Radio Ashford', t: 'Mulvaney left the station on foot after midnight with a reel under his arm. The station would not say what was on it.' }
+  const short = (s: string) => s.length <= 110 ? s : s.slice(0, s.lastIndexOf(' ', 106)) + '…'
+  const late = bent2 && made2[0] ? { h: 'At 11:30, again', t: 'The late bulletin carried another sentence in his voice: “' + made2[0] + '”' }
+    : !bent2 && aired2 ? { h: 'At 11:30, in his own words', t: 'Mulvaney came back to the station for the late bulletin: “' + short(aired2) + '”' } : null
   return <div className="paper" role="img" aria-label={'The Ashford Courier: ' + head}>
     <div className="pmast">The Ashford Courier</div>
     <div className="pdate"><span>Thursday, 15 November 1962</span><span>Ninth week of the strike</span><span>Five cents</span></div>

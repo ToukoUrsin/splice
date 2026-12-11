@@ -181,7 +181,7 @@ export function Deck(p: DeckProps) {
       <div className="clock" aria-label="station clock"><span className="hm">{clk.t}</span><span className="ap">{clk.ap}</span></div>
       <div className="sendbox">
         <div className={'len' + (over ? ' over' : under ? ' under' : ' ok')} aria-live="polite">{fmt(lenShown(d, p.budget.min, p.budget.max, whole))}<small> / {fmt(p.budget.max)}</small></div>
-        <button className={'send' + (over || under ? ' off' : '')} onClick={e => { e.stopPropagation(); send(false) }}>{p.sendLabel}</button>
+        <button className={'send' + (over || under ? ' off' : '')} aria-label={p.sendLabel + (over ? ': too long, cut more first' : under ? ': too short, splice something back first' : '')} title={over ? 'Too long: cut more first' : under ? 'Too short: splice something back first' : undefined} onClick={e => { e.stopPropagation(); send(false) }}>{p.sendLabel}</button>
       </div>
     </header>
     <div className="transport" onClick={e => e.stopPropagation()}>
