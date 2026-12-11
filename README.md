@@ -1,6 +1,6 @@
 # SPLICE
 
-Ashford, 14 November 1962. You cut tape for the news at Radio Ashford. A reporter has taped a striking wireman at his kitchen table. You have a razor blade and sixty seconds at six. His family hears what you made him say.
+Ashford, 14 November 1962. You cut tape for the news at Radio Ashford. A reporter has taped a striking wireman at his kitchen table. You have a razor blade and sixty seconds at six. His family hears what you made him say. On Thursday the company phones in its own statement, and the razor is yours again.
 
 A browser game about editing a voice, made for the Chroma Awards Season 2 (Game: Interactive Narrative).
 
@@ -14,10 +14,11 @@ A browser game about editing a voice, made for the Chroma Awards Season 2 (Game:
 - Method test (`eval/`, 38 edits, other designed voices, run on eleven_v3 before v4 shipped): 92% of edits read back word for word with no seam flagged, against 53% for cuts at Scribe word timestamps on a natural take through the same tape chain (the strongest plain baseline), 18% for those cuts without the chain, and 82% for generating each fragment as its own eleven_v3 request. All numbers: `numbers.json` (`python3 pipeline/make_numbers.py`).
 - Score: ElevenLabs Music, one cue played through three tape states (true, bent, broken) that follow what you make him say.
 - Rooms and props: ElevenLabs Sound Effects. The six o'clock news runs through an AM radio chain in Web Audio.
+- Thursday: Raymond Kessler, the company man, is voiced with Kokoro-82M (open weights, Apache 2.0, voice `am_onyx`). Each sentence is one read, cut into strips at Kokoro's own word timings and put through a telephone-line filter (`pipeline/kokoro/`). His opening answers what you aired about Frank, so there are six versions of his tape. One cut turns "They did not put a boy on the ground" into a confession (`classify3` in `src/game/logic.ts`).
 - The door: SPLICE IT BACK is played by hand at the bench; `rebuilt()` in `src/game/logic.ts` accepts the reel only when every answer you cut into is whole and in his order, with no sentence on it that he never said.
 - The Mulvaneys were painted into the kitchen's own Cycles renders with Gemini image editing (Nano Banana Pro); `art/scenes/kitchen_p.py` renders the set with a holdout where each of them stands. At six the radio-on plate depends on what you aired: relief for the truth, shock for a cut, bitterness for the company statement (`mood` in `src/ui/Plates.tsx`).
-- The morning after: the Ashford Courier runs the exact sentence you built as its headline (`src/ui/Paper.tsx`); the end card draws your path through the night, one of 45.
-- Pictures: path-traced in Blender (Cycles) for this game (people painted in with Gemini, as above), scene code in `art/scenes` (it calls a small Blender helper library, `k3d`, that is not in this repo); some props and textures CC0 from Poly Haven.
+- The morning after: the Ashford Courier runs the exact sentence you built as its headline (`src/ui/Paper.tsx`), and on Friday it prints what you made Kessler say. The end card draws your path through both days, one of 195.
+- Pictures: path-traced in Blender (Cycles) for this game (people and both press photos painted with Gemini, as above), scene code in `art/scenes` (it calls a small Blender helper library, `k3d`, that is not in this repo); some props and textures CC0 from Poly Haven.
 
 ## Layout
 

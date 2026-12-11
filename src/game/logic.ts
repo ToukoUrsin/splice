@@ -87,19 +87,19 @@ export function ending(s1: State1, bent2: boolean, door: Door, byFrank = false) 
 // what the cut did to him, for the end card
 // Frank's sentences on air that he never said as one run (the groups stats() counts as made)
 const sEnd = (u: Unit) => u.last || /[.?!]["”’)]?$/.test(u.text.trim())
-export function madeGroups(us: Unit[], tape: Unit[]): Unit[][] {
+export function madeGroups(us: Unit[], tape: Unit[], who = 'frank'): Unit[][] {
   // a made passage: a sentence of Frank's on air that he never said, joined from strips he never said together.
   // Whole sentences set side by side, and plain trims of one sentence, are his own words in his order: they do not count.
   // a sentence of his ends where his line ends on the tape ("I. Did. Not." is one sentence said slow)
   const idx = new Map(tape.map((u, i) => [u.id, i])), out: Unit[][] = []
   let i = 0
   while (i < us.length) {
-    if (us[i].spk !== 'frank') { i++; continue }
+    if (us[i].spk !== who) { i++; continue }
     let j = i
     for (;;) {
-      if (j + 1 < us.length && us[j + 1].spk === 'frank') { j++; continue }
+      if (j + 1 < us.length && us[j + 1].spk === who) { j++; continue }
       // someone else's words spliced into the middle of his sentence: the sentence runs on through them
-      if (us[j].spk === 'frank' && !us[j].last) { let k = j + 1; while (k < us.length && us[k].spk !== 'frank') k++; if (k < us.length) { j = k; continue } }
+      if (us[j].spk === who && !us[j].last) { let k = j + 1; while (k < us.length && us[k].spk !== who) k++; if (k < us.length) { j = k; continue } }
       break
     }
     const run = us.slice(i, j + 1), sent: number[] = [], bad = new Set<number>(); let s = 0
@@ -120,12 +120,12 @@ export function madeGroups(us: Unit[], tape: Unit[]): Unit[][] {
 // a strip that starts one of his sentences gets a full stop before it when the strip before it ends bare
 const startsSentence = (u: Unit, tape: Unit[]) => { const t = tape.findIndex(x => x.id === u.id); return t <= 0 || tape[t - 1].ans !== u.ans || sEnd(tape[t - 1]) }
 // another voice inside one of his made sentences is set off with dashes
-export const madeTexts = (us: Unit[], tape: Unit[]) => madeGroups(us, tape).map(g => { const s = g.map((u, k) => { const x = u.text.trim(), nx = g[k + 1]; if (u.spk !== 'frank') return '— ' + (/^I\b/.test(x) ? x : x.charAt(0).toLowerCase() + x.slice(1)).replace(/[.?!]["”’]?$/, '') + ' —'; return nx && nx.spk === 'frank' && !/[.?!,;:—–-]["”’)]?$/.test(x) && startsSentence(nx, tape) ? x + '.' : u.text }).join(' ').replace(/—\s+—/g, '—').replace(/,\s+—/g, ' —').replace(/— (?!(?:I|Dorothy|Eddie|Frank|Ashford|Walt|Hollis)\b)([A-Z])/g, (_, c) => '— ' + c.toLowerCase()).replace(/\s+/g, ' ').trim().replace(/([.?!]["”’]?\s+)([a-z])/g, (_, a, b) => a + b.toUpperCase()); return s.charAt(0).toUpperCase() + s.slice(1) })
+export const madeTexts = (us: Unit[], tape: Unit[], who = 'frank') => madeGroups(us, tape, who).map(g => { const s = g.map((u, k) => { const x = u.text.trim(), nx = g[k + 1]; if (u.spk !== who) return '— ' + (/^I\b/.test(x) ? x : x.charAt(0).toLowerCase() + x.slice(1)).replace(/[.?!]["”’]?$/, '') + ' —'; return nx && nx.spk === who && !/[.?!,;:—–-]["”’)]?$/.test(x) && startsSentence(nx, tape) ? x + '.' : u.text }).join(' ').replace(/—\s+—/g, '—').replace(/,\s+—/g, ' —').replace(/— (?!(?:I|Dorothy|Eddie|Frank|Ashford|Walt|Hollis)\b)([A-Z])/g, (_, c) => '— ' + c.toLowerCase()).replace(/\s+/g, ' ').trim().replace(/([.?!]["”’]?\s+)([a-z])/g, (_, a, b) => a + b.toUpperCase()); return s.charAt(0).toUpperCase() + s.slice(1) })
 // a join inside one of his sentences: two strips of his set together where he never joined them, mid-sentence
-export function midJoin(us: Unit[], tape: Unit[]) {
+export function midJoin(us: Unit[], tape: Unit[], who = 'frank') {
   const idx = new Map(tape.map((u, i) => [u.id, i]))
   for (let k = 1; k < us.length; k++) {
-    const p = us[k - 1], u = us[k]; if (p.spk !== 'frank' || u.spk !== 'frank') continue
+    const p = us[k - 1], u = us[k]; if (p.spk !== who || u.spk !== who) continue
     const tp = idx.get(p.id)!, t = idx.get(u.id)!
     if (tp + 1 !== t && (!sEnd(p) || (t > 0 && tape[t - 1].ans === u.ans && !sEnd(tape[t - 1])))) return true
   }
@@ -153,12 +153,37 @@ export function rebuilt(us: Unit[], tape: Unit[], answers: Set<string>): { ok: b
   }
   return { ok: true }
 }
-export function stats(us: Unit[], tape: Unit[]) {
+export function stats(us: Unit[], tape: Unit[], who = 'frank') {
   const words = (s: string) => norm(s).trim().split(' ').filter(Boolean)
-  const fr = tape.filter(u => u.spk === 'frank'), fa = us.filter(u => u.spk === 'frank')
+  const fr = tape.filter(u => u.spk === who), fa = us.filter(u => u.spk === who)
   const count = (xs: Unit[]) => xs.reduce((n, u) => n + words(u.text).length, 0)
   const nots = (xs: Unit[]) => xs.reduce((n, u) => n + words(u.text).filter(w => w === 'not').length, 0)
-  const made = madeGroups(us, tape).length
+  const made = madeGroups(us, tape, who).length
   return { said: count(fr), heard: count(fa), notSaid: nots(fr), notHeard: nots(fa), made, kept: 0 }
 }
 export const fmt = (s: number) => { const m = Math.floor(s / 60), r = Math.round(s % 60); return m + ':' + String(r === 60 ? 59 : r).padStart(2, '0') }
+
+// Thursday: the company's statement, phoned in. Same razor, other side.
+export type State3 = 'straight' | 'confess' | 'cave' | 'threat' | 'bent' | 'empty'
+export function classify3(us: Unit[], tape: Unit[]): { state: State3; music: MusicState; made: string[] } {
+  if (!us.length) return { state: 'empty', music: 'true', made: [] }
+  const t = aired(us), made = madeTexts(us, tape, 'kessler'), mj = made.length > 0 || midJoin(us, tape, 'kessler')
+  let state: State3 = 'straight'
+  // the guards: "They did put a boy on the ground" (any strip but "not" before it)
+  if (!/ not put a boy on the ground /.test(t) && / (did|will|they|told|man|guards) put a boy on the ground /.test(t)) state = 'confess'
+  else if (/ will reopen the contract /.test(t)) state = 'cave'
+  else if (/ (monday|any man|job) we will replace /.test(t)) state = 'threat'
+  else if (mj) state = 'bent'
+  return { state, music: state === 'straight' ? 'true' : 'broken', made }
+}
+export const TITLE3: Record<State3, string> = { straight: 'THE COMPANY LINE', confess: 'THE CONFESSION', cave: 'THE NEW CONTRACT', threat: 'THE THREAT', bent: 'THE SAME RAZOR', empty: 'READ IN FULL' }
+// Thursday's line for the end card, keyed to what you did to Frank the night before
+export function ending3(s3: State3, s1: State1, made3: string[]): string {
+  const cutFrank = s1 === 'smear' || s1 === 'accuse' || s1 === 'scab', straightFrank = s1 === 'true'
+  if (s3 === 'confess') return (straightFrank ? 'You aired Frank straight. Then you took the “not” out of the company. ' : cutFrank ? 'You cut Frank on Wednesday and the company on Thursday. ' : '') + 'Ashford heard Kessler admit what his guard did. He never said it. By Friday the station had a lawyer at the door and a tape that proves it.'
+  if (s3 === 'cave') return 'Two hundred men walked to the Mill Road gate on Friday morning for a new contract. Kessler never offered one. The gate stayed shut.'
+  if (s3 === 'threat') return 'Ashford heard Kessler threaten the men who went back. He never said it. The back-to-work vote was called off.'
+  if (s3 === 'bent') return 'On Thursday the razor went the other way: “' + (made3[0] ?? '') + '” Kessler never said it.'
+  if (s3 === 'empty') return 'You would not cut the company. Hollis aired Kessler whole.' + (cutFrank ? ' Frank got a razor. Kessler got the full minute.' : '')
+  return cutFrank ? 'You cut Frank into a sentence he never said. You aired Kessler as he spoke.' : 'You aired Kessler as he spoke. Every word that went out was his.'
+}

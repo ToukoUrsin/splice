@@ -444,6 +444,18 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid var(--amber);
 .lockrows small{display:block;margin-top:2px;font-size:13px;color:#6f6450}
 @media (max-height:880px) and (min-width:700px){.endin{padding-top:22px;padding-bottom:22px}.end .etitle{font-size:min(96px,11vh)}.end .compare{margin:10px 0}.end .stats{margin:10px 0}.ebtns{margin:12px 0}}
 .strip.spl{box-shadow:inset 3px 0 0 #c2361f}
+.strip.kessler{background:#4a3d33;color:#eee3cf;border-color:#2b221b}
+.strip.kessler:hover{background:#5b4a3d}
+.memo{position:fixed;inset:0;display:grid;place-items:center;z-index:25;background:radial-gradient(ellipse at 50% 45%,#14110ecc 0%,#0d0b09ee 80%);animation:fade .5s}
+.memoin{width:min(560px,90vw);background:#efe6d2;color:#1c1a17;font-family:var(--mono);font-size:17px;line-height:1.5;padding:30px 34px 26px;box-shadow:0 18px 50px #000a;transform:rotate(-.6deg)}
+.memoin p{margin:0 0 12px}
+.memoin .mh{font-size:12px;letter-spacing:.14em;border-bottom:1px solid #1c1a1755;padding-bottom:8px;margin-bottom:16px}
+.memoin .mphoto{float:right;width:112px;margin:2px 0 10px 16px;border:5px solid #fff;box-shadow:0 3px 10px #0005;transform:rotate(2.5deg)}
+@media (max-width:820px){.memoin .mphoto{width:84px}}
+.memoin .sig{font-size:22px;font-style:italic;margin-top:4px}
+.memoin .send{margin-top:8px}
+.ethu{font-family:var(--bebas);letter-spacing:.12em;color:var(--amber);font-size:clamp(22px,2.6vw,34px);margin:18px 0 4px}
+@media (max-width:820px){.memoin{font-size:15px;padding:22px 20px 18px}}
 .title .cw,.cw{margin:6px 0 14px;font-size:12px;letter-spacing:.04em;color:#a89c84}
 
 .aboutin .tally{font-family:var(--bebas);font-size:34px;letter-spacing:.03em;color:var(--red);margin:8px 0 6px;line-height:1.1}

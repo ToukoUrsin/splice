@@ -41,4 +41,4 @@ export function Door({ open = true }: { open?: boolean }) {
     <Stack names={['door-1', 'door-2']} cur={open ? 'door-2' : 'door-1'} cls="door">{open && <Flakes s={{ x: 700, y: 0, w: 520, h: 560, n: 40 }} seed={9} />}</Stack>
   </>
 }
-export const PLATES = [...KN, 'kitchen-3', 'kitchen-3t', 'kitchen-3e', 'kitchen-5', ...BN, 'door-1', 'door-2', 'frank-press'].map(P)
+export const PLATES = [...KN, 'kitchen-3', 'kitchen-3t', 'kitchen-3e', 'kitchen-5', ...BN, 'door-1', 'door-2', 'frank-press', 'kessler-press'].map(P)

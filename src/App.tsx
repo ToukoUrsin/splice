@@ -1,9 +1,9 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { engine, pieceTimeline, type Unit, type Handle } from './audio/engine'
-import { TAPE1, TAPE2, SCENES, sceneUrl, FX, MUSIC, NAMES, type Tape } from './game/content'
-import { classify1, classify2, ending, madeTexts, touchedAnswers, rebuilt, type Verdict1, type Door as DoorChoice, variantOf, kitchenOf, hollisOf } from './game/logic'
+import { TAPE1, TAPE2, TAPE3, SCENES, sceneUrl, FX, MUSIC, NAMES, type Tape } from './game/content'
+import { classify1, classify2, ending, madeTexts, touchedAnswers, rebuilt, type Verdict1, type Door as DoorChoice, variantOf, kitchenOf, hollisOf, classify3, ending3, TITLE3, type State3 } from './game/logic'
 // resume: where the night stands, saved at each stage and on every edit
-type Ck = { stage: 'edit1' | 'edit2' | 'door'; round: number; p1?: string[]; auto1?: boolean; p2?: string[]; deck?: string[]; el?: number; pre?: boolean }
+type Ck = { stage: 'edit1' | 'edit2' | 'door' | 'edit3'; round: number; p1?: string[]; auto1?: boolean; p2?: string[]; door?: DoorChoice; deck?: string[]; el?: number; pre?: boolean }
 // the station clock where a saved deck stood (start and end in minutes, real seconds for the whole edit)
 const clockAt = (start: number, end: number, real: number, el = 0) => { const m = start + (end - start) * Math.min(1, el / real), h = Math.floor(m / 60) % 24; return (((h + 11) % 12) + 1) + ':' + String(Math.floor(m % 60)).padStart(2, '0') + (h >= 12 ? ' PM' : ' AM') }
 const CK = 'splice.ck.v1'
@@ -18,9 +18,9 @@ import { Paper, type PaperP } from './ui/Paper'
 import { log } from './game/log'
 
 type Art = { k: 'kitchen'; day?: boolean; who?: string[]; recorder?: boolean } | { k: 'booth'; lamp?: boolean; t?: '5' | '6' | '11' | '1' } | { k: 'door'; open?: boolean } | { k: 'none' }
-type Mode = 'title' | 'scene' | 'edit1' | 'edit2' | 'door' | 'rebuild' | 'end'
-type G = { p1: Unit[]; v1: Verdict1 | null; variant: string; p2: Unit[]; bent2: boolean; door: DoorChoice; auto1: boolean; auto2: boolean; t0: number; edits: number; byFrank: boolean }
-const fresh = (): G => ({ p1: [], v1: null, variant: 'true', p2: [], bent2: false, door: 'refused', auto1: false, auto2: false, t0: performance.now(), edits: 0, byFrank: false })
+type Mode = 'title' | 'scene' | 'edit1' | 'edit2' | 'door' | 'rebuild' | 'memo' | 'edit3' | 'end'
+type G = { p1: Unit[]; v1: Verdict1 | null; variant: string; p2: Unit[]; bent2: boolean; door: DoorChoice; auto1: boolean; auto2: boolean; t0: number; edits: number; byFrank: boolean; p3: Unit[]; s3: State3 | null; made3: string[] }
+const fresh = (): G => ({ p1: [], v1: null, variant: 'true', p2: [], bent2: false, door: 'refused', auto1: false, auto2: false, t0: performance.now(), edits: 0, byFrank: false, p3: [], s3: null, made3: [] })
 const T1DUR = Math.ceil(pieceTimeline(TAPE1.units).dur)
 const busFor = (id: string): 'voice' | 'radio' => (id.startsWith('news_') || id === 'door_signoff') ? 'radio' : 'voice'
 const ORIG = TAPE1.units.filter(u => { const k = u.id.split('.')[0]; return ['a3', 'd1', 'a4', 'a5'].includes(k) })
@@ -167,6 +167,11 @@ export default function App() {
     }
     const t2 = TAPE2[G.variant], b2 = Object.fromEntries(t2.units.map(u => [u.id, u]))
     G.p2 = (c.p2 ?? []).map(id => b2[id]).filter(Boolean); G.bent2 = classify2(G.variant, G.p2).bent
+    if (c.stage === 'edit3') {
+      G.door = c.door ?? 'refused'
+      setArt({ k: 'booth', t: '5' }); bed('newsroom', 0.2); await showCard(clockAt(16 * 60 + 40, 18 * 60, 200, c.el), 'Thursday · back at the bench', 1900)
+      engine.startMusic(MUSIC('booth'), 60); engine.duck(0.2, 2); mark(c); setBusy(false); setMode('edit3'); return
+    }
     setArt({ k: 'door', open: true }); bed('wind', 0.35); await showCard('12:10 AM', 'The station door', 1900)
     mark(c); setBusy(false); chose.current = false; setMode('door')
   }
@@ -301,8 +306,59 @@ export default function App() {
     const s1 = G.v1?.state ?? 'empty'
     setPaper({ state: s1, lies: G.v1?.lies ?? [], made1: s1 === 'empty' ? [] : madeTexts(G.p1, TAPE1.units), made2: G.p2.length ? madeTexts(G.p2, TAPE2[G.variant].units) : [], bent2: G.bent2, door: d })
     await wait(8000); setPaper(null)
+    // signing off cost you the job: no Thursday. Otherwise the company's tape is next
+    if (d !== 'signoff') { await thursday(); return }
     const e = ending(G.v1?.state ?? 'empty', G.bent2, d, G.byFrank)
     log('end', { title: e.title, secs: Math.round((performance.now() - G.t0) / 1000), edits: G.edits })
+    engine.startMusic(MUSIC('end'), 72); setMode('end')
+  }
+  // ---- Thursday: Ashford Wire phones in its statement, and the razor is yours again ----
+  const memoGo = useRef<(() => void) | null>(null)
+  const thursday = async () => {
+    const G = g.current
+    clearBeds(1.5); setArt({ k: 'booth', t: '5' }); bed('newsroom', 0.2)
+    await showCard('4:40 PM', 'Thursday · Radio Ashford 1340', 2000)
+    mark({ stage: 'edit3', round: roundNow, p1: G.p1.map(u => u.id), auto1: G.auto1, p2: G.p2.map(u => u.id), door: G.door })
+    await new Promise<void>(res => { memoGo.current = res; setMode('memo') })
+    memoGo.current = null
+    engine.startMusic(MUSIC('booth'), 60); engine.duck(0.2, 2); setMode('edit3')
+  }
+  const send3 = async (us: Unit[], auto: boolean) => {
+    stopFree()
+    const G = g.current, t3 = TAPE3[G.variant], r = classify3(us, t3.units)
+    const onAir = us.length ? us : t3.units
+    G.p3 = us; G.s3 = r.state; G.made3 = r.made
+    log('send3', { state: r.state, ids: us.map(u => u.id), auto, made: r.made })
+    setMode('scene'); engine.stopMusic(1.2); mark(null); setCk(null)
+    setArt({ k: 'booth', t: '6' })
+    const secs = Math.round(pieceTimeline(us).dur)
+    if (!us.length) { fx('reel_stop', 0.7); await showCard('5:58 PM', auto ? 'Out of time. Hollis threads Kessler’s whole reel himself' : 'An empty reel. Hollis threads Kessler’s whole reel himself', 2600) }
+    else await showCard('5:58 PM', 'Hollis times it: ' + secs + ' seconds. ' + (r.state === 'straight' ? 'He listens, and nods.' : 'He has no time to listen to it.'), 2600)
+    clearBeds(1.5)
+    setArt({ k: 'kitchen', who: ['frank', 'dorothy', 'eddie'] })
+    await showCard('6:00 PM', 'Thursday · a kitchen on Mill Road', 1900)
+    bed('kitchen', 0.3)
+    setMood(r.state === 'confess' || r.state === 'cave' ? 'relief' : r.state === 'threat' ? 'shock' : 'bitter')
+    await wait(1100); fx('radio_on', 0.7); setRadioOn(true); await wait(900)
+    const id = await engine.play(MUSIC('ident'), { bus: 'radio', gain: 0.75 }); await step(id)
+    await airPiece(t3, onAir, 'radio', us.length ? undefined : 45)
+    skipping.current = false
+    const s1 = G.v1?.state ?? 'empty', cutFrank = s1 === 'smear' || s1 === 'accuse' || s1 === 'scab'
+    const heard = ' ' + onAir.map(u => u.text).join(' ').toLowerCase() + ' '
+    const react = r.state === 'confess' ? 'Eddie is on his feet: they said it. Frank doesn’t move. ' + (cutFrank ? 'He knows what a splice sounds like now.' : 'Kessler would never say that on the radio.')
+      : r.state === 'cave' ? 'Dorothy sits down at the table and cries. Frank is already looking for his coat.'
+      : r.state === 'threat' ? 'Frank laughs, once. The men who meant to go back on Monday won’t now.'
+      : r.state === 'bent' ? 'Kessler says “' + (r.made[0] ?? '') + '” Frank turns the radio off.'
+      : heard.includes(' next year, ') ? 'Kessler says “Next year.” Frank says it with him.'
+      : 'Same speech, Frank says. He turns the radio off.'
+    await showCard('6:01 PM', react, 3400)
+    fx('radio_off', 0.7); setRadioOn(false); await wait(900); clearBeds(1.5)
+    // Friday's paper
+    setArt({ k: 'kitchen', day: true, who: [] }); await showCard('7:15 AM', 'Friday', 1500)
+    setPaper({ state: s1, lies: G.v1?.lies ?? [], made1: s1 === 'empty' ? [] : madeTexts(G.p1, TAPE1.units), made2: [], bent2: G.bent2, door: G.door, day3: { s3: r.state, made3: r.made, aired: heard } })
+    await wait(8000); setPaper(null)
+    const e = ending(s1, G.bent2, G.door, G.byFrank)
+    log('end', { title: e.title, title3: TITLE3[r.state], secs: Math.round((performance.now() - G.t0) / 1000), edits: G.edits })
     engine.startMusic(MUSIC('end'), 72); setMode('end')
   }
   // straight into a new run: no second click on the title screen
@@ -311,10 +367,13 @@ export default function App() {
   const G = g.current
   const e = mode === 'end' ? ending(G.v1?.state ?? 'empty', G.bent2, G.door, G.byFrank) : null
   const straight = (G.v1?.state === 'true' || G.v1?.state === 'empty') && !G.bent2
-  const variantTape = TAPE2[G.variant]
+  const variantTape = TAPE2[G.variant], tape3 = TAPE3[G.variant]
+  const s1now = G.v1?.state ?? 'empty'
+  const memoLine = s1now === 'smear' || s1now === 'accuse' || s1now === 'scab' ? 'He opens by quoting your Mulvaney piece from last night. Leave that in.' : s1now === 'true' ? 'He is answering Mulvaney. Don’t get clever.' : 'Same as last night: their words, their minute.'
   useEffect(() => {
     // test hook: what the game does with a given edit (same code path as SEND)
     const react = (texts: string[], tape = 'tape1') => {
+      if (tape.startsWith('tape3.')) { const t3 = TAPE3[tape.replace('tape3.', '')]; if (!t3) return { error: 'unknown tape' }; const pool = [...t3.units], us: Unit[] = []; for (const x of texts) { const i = pool.findIndex(u => u.text.trim().toLowerCase() === x.trim().toLowerCase()); if (i < 0) return { error: 'no strip: ' + x }; us.push(pool.splice(i, 1)[0]) } const r3 = classify3(us, t3.units), d3 = pieceTimeline(us).dur; return { aired: us.map(u => u.text).join(' '), dur: +d3.toFixed(2), sendable: us.length === 0 || (d3 >= 20 && d3 <= 40), state: r3.state, made: r3.made, title: TITLE3[r3.state] } }
       const t = tape === 'tape1' ? TAPE1 : TAPE2[tape.replace('tape2.', '')]
       if (!t) return { error: 'unknown tape' }
       const pool = [...t.units], us: Unit[] = []
@@ -324,7 +383,7 @@ export default function App() {
       if (tape === 'tape1') { const v = classify1(us); return { aired: us.map(u => u.text).join(' '), dur: +dur.toFixed(2), sendable: us.length === 0 || (dur >= 30 && dur <= 60), reason: us.length === 0 || (dur >= 30 && dur <= 60) ? undefined : dur > 60 ? 'Over sixty seconds. Cut more.' : 'Under thirty seconds. Splice something back.', state: v.state, lies: v.lies, made: madeTexts(us, t.units), music: v.music, hollis: us.length && !(dur >= 30 && dur <= 60) ? '(no line: Hollis will not take a piece this length)' : us.length ? SCENES[hollisOf(v)].caps.map(c => c.text).join(' ') : '(card) An empty reel. Hollis reaches for the company statement.', variant: variantOf(v), kitchen: SCENES[kitchenOf(v)].caps.map(c => NAMES[c.spk] + ': ' + c.text).join(' / ') } }
       const r = classify2(tape.replace('tape2.', ''), us), whole = us.length === t.units.length && us.every((u, i) => u.id === t.units[i].id), ok = (dur >= 3 && dur <= 15) || whole; return { aired: us.map(u => u.text).join(' '), dur: +dur.toFixed(2), sendable: ok, made: madeTexts(us, t.units), reason: ok ? (whole && dur > 15 ? 'Aired whole: the uncut answer is allowed over fifteen seconds.' : undefined) : dur > 15 ? 'Over fifteen seconds. Cut more, or put all of it back.' : 'Under three seconds. Give Hollis something.', bent: r.bent, music: r.music, hollis: SCENES[r.bent ? 'send11_bent' : 'send11_true'].caps.map(c => c.text).join(' ') }
     }
-    ;(window as any).__splice = { engine, music: () => ({ state: engine.musicState(), playing: !!(engine as any).mus }), mode, g: g.current, react, strips: (tape = 'tape1') => (tape === 'tape1' ? TAPE1 : TAPE2[tape.replace('tape2.', '')]).units.map(u => u.text) }
+    ;(window as any).__splice = { engine, music: () => ({ state: engine.musicState(), playing: !!(engine as any).mus }), mode, g: g.current, react, strips: (tape = 'tape1') => (tape === 'tape1' ? TAPE1 : tape.startsWith('tape3.') ? TAPE3[tape.replace('tape3.', '')] : TAPE2[tape.replace('tape2.', '')]).units.map(u => u.text) }
   }, [mode])
   return <div className="stage" data-mode={mode} data-art={art.k}>
     {art.k === 'kitchen' && <Kitchen mood={mood} glow={glow} on={radioOn} day={art.day} who={art.who} recorder={art.recorder} top={mode === 'title'} talk={mode === 'scene' ? cap?.spk : undefined} />}
@@ -333,13 +392,13 @@ export default function App() {
 
     {mode === 'title' && <div className="title">
       <div className="titlein">
-        <p className="kicker">RADIO ASHFORD 1340 · 14 NOVEMBER 1962</p>
+        <p className="kicker">RADIO ASHFORD 1340 · 14–15 NOVEMBER 1962</p>
         <h1 className="logo" aria-label="Splice"><span className="a">SPLICE</span><span className="b" aria-hidden>SPLICE</span></h1>
         <p className="tag1">A striker's taped interview.<br />A razor blade. Sixty seconds at six.</p>
         <p className="tag2">Every word is his. The sentence is yours.</p>
-        {ck && !busy && <button className="send big" onClick={resume}>CONTINUE <small className="at">{ck.stage === 'edit1' ? '5:12 PM' : ck.stage === 'edit2' ? '11:00 PM' : '12:10 AM'}</small></button>}
+        {ck && !busy && <button className="send big" onClick={resume}>CONTINUE <small className="at">{ck.stage === 'edit1' ? '5:12 PM' : ck.stage === 'edit2' ? '11:00 PM' : ck.stage === 'edit3' ? 'THU 4:40 PM' : '12:10 AM'}</small></button>}
         <button className={'send big' + (ck && !busy ? ' alt' : '')} onClick={() => { mark(null); setCk(null); begin() }} disabled={busy}>{busy ? 'LOADING…' : ck ? 'START OVER' : round ? 'CUT IT AGAIN' : 'BEGIN'}</button>
-        <p className="hp">Headphones · about ten minutes · voices, score and sound made with ElevenLabs</p>
+        <p className="hp">Headphones · about fifteen minutes · voices, score and sound made with ElevenLabs; the company man with Kokoro</p>
         <p className="cw">Describes strike violence. Has sudden radio noise.</p>
         <button className="ghost" onClick={() => setAbout(true)}>How it was made</button>
       </div>
@@ -369,6 +428,22 @@ export default function App() {
       initial={G.p1.map(u => u.id)} allow={us => rebuilt(us, TAPE1.units, toRestore()).ok} check={(_, us) => { const r = rebuilt(us, TAPE1.units, toRestore()); return r.ok ? null : { note: r.note! } }}
       musicFor={us => classify1(us).music} say={sayFree} onSend={finishRebuild} onEdit={() => { g.current.edits++ }} />}
 
+    {mode === 'memo' && <div className="memo"><div className="memoin">
+      <p className="mh">RADIO ASHFORD 1340 · NEWSROOM · THURSDAY 15 NOV</p>
+      <img className="mphoto" src="/plates/kessler-press.webp" alt="Raymond Kessler on the telephone" /><p>Ashford Wire phoned in a statement at 4:31. Raymond Kessler, plant manager. Walt took it down on the Ampex.</p>
+      <p>The company has bought forty seconds at six. Cut it to twenty to forty.</p>
+      <p>{memoLine}</p>
+      <p className="sig">H.</p>
+      <button className="send" onClick={() => memoGo.current?.()}>TO THE BENCH</button>
+    </div></div>}
+    {mode === 'edit3' && <Deck key={'d4' + round} tape={tape3} label="TAPE 3 · RAYMOND KESSLER" sub="Ashford Wire · by telephone at 4:31 pm" sendLabel="SEND TO SIX" budget={{ min: 20, max: 40 }}
+      clock={{ start: 16 * 60 + 40, end: 18 * 60, real: 200 }} cues={[]}
+      hint="Same razor, the company's tape. Twenty to forty seconds by six, or cut it all and Hollis airs it whole. Click a strip to hear it. ✂ cuts it. About three real minutes."
+      lateNote="At six it airs as it stands if it runs twenty to forty seconds. If not, Hollis airs the whole statement."
+      initial={ckRef.current?.stage === 'edit3' ? ckRef.current.deck : undefined} elapsed0={ckRef.current?.stage === 'edit3' ? ckRef.current.el : undefined} onChange={deckChange} onClock={deckClock}
+      check={d => d > 40 ? { note: 'Over forty seconds. Cut more.' } : d > 0 && d < 20 ? { note: 'Under twenty seconds. Splice something back.' } : null}
+      musicFor={us => classify3(us, tape3.units).music} say={sayFree} onSend={send3} onEdit={() => { g.current.edits++ }} />}
+
     {mode === 'door' && <div className="doorpick">
       <p className="ask">{straight ? 'It went out straight. He still wants all of it.' : 'He wants his tape. All of it.'}</p>
       <div className="dbtns">
@@ -378,8 +453,8 @@ export default function App() {
       </div>
     </div>}
 
-    {mode === 'end' && e && <EndCard title={e.title} line={e.line} tape1={TAPE1} p1={G.v1?.state === 'empty' ? [] : G.p1} tape2={variantTape} p2={G.p2} uncut={G.door === 'signoff'} bent2={G.bent2}
-      s1={G.v1?.state ?? 'empty'} door={G.door} stateLine={(G.auto1 && !G.p1.length ? 'Hollis pulled your tape at six. ' : '') + 'This was ending ' + (['THE SMEAR', 'THE STATEMENT', 'LOCKED REEL', 'SPLICED BACK', 'SIGN-OFF'].indexOf(e.title) + 1) + ' of 5. The endings turn on what you air at six, what you air at eleven-thirty and what you do at the door.'}
+    {mode === 'end' && e && <EndCard title={e.title} line={e.line} tape3={G.s3 ? tape3 : null} p3={G.p3} s3={G.s3} title3={G.s3 ? TITLE3[G.s3] : undefined} line3={G.s3 ? ending3(G.s3, G.v1?.state ?? 'empty', G.made3) : undefined} tape1={TAPE1} p1={G.v1?.state === 'empty' ? [] : G.p1} tape2={variantTape} p2={G.p2} uncut={G.door === 'signoff'} bent2={G.bent2}
+      s1={G.v1?.state ?? 'empty'} door={G.door} stateLine={(G.auto1 && !G.p1.length ? 'Hollis pulled your tape at six. ' : '') + 'This was ending ' + (['THE SMEAR', 'THE STATEMENT', 'LOCKED REEL', 'SPLICED BACK', 'SIGN-OFF'].indexOf(e.title) + 1) + ' of 5' + (G.s3 ? '; Thursday was ' + TITLE3[G.s3] : '') + '. The endings turn on what you air at six, what you air at eleven-thirty and what you do at the door. On Thursday you get the company’s tape, unless you aired Frank whole at sign-off.'}
       onAgain={again} onAbout={() => setAbout(true)} />}
 
     {paper && <Paper {...paper} />}
