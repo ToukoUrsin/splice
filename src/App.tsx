@@ -271,10 +271,12 @@ export default function App() {
       setArt({ k: 'kitchen', who: ['dorothy', 'eddie'] }); setHeard(false); bed('kitchen', 0.2)
       await wait(700); fx('radio_on', 0.7); setRadioOn(true); await wait(500)
       await airPiece(TAPE2[G.variant], us, 'radio'); setHeard(true)
-      // Eddie and Dorothy answer the radio in their own voices
-      if (r.bent) { await sayPart('kitchen_smear', 3, 4); await sayPart('kitchen_smear', 2, 3) }
-      else if (G.v1?.state === 'true') await sayPart('kitchen_true', 1, 2)
-      else { await sayPart('kitchen_true', 0, 1); await sayPart('kitchen_true', 1, 2) }
+      // SKIP ends the bulletin, not the kitchen's answer to it
+      skipping.current = false
+      // Eddie and Dorothy answer the radio, not Frank (he is at the station); no line they already said at six
+      const s1 = G.v1?.state
+      if (r.bent) { if (s1 === 'true' || s1 === 'empty' || s1 === 'scab') await sayPart('kitchen_smear', 0, 1) }
+      else if (s1 !== 'true') { await sayPart('kitchen_true', 0, 1); await sayPart('kitchen_true', 3, 4) }
       const m2 = madeTexts(us, t2u), q2 = m2[0] || us.filter(u => u.spk === 'frank').map(u => u.text).join(' ').replace(/\s+/g, ' ').trim()
       await showCard('11:31 PM', r.bent ? 'Dorothy hears “' + q2 + '” and turns the radio off.' : 'Eddie turns the radio up.', r.bent ? 3200 : 2600)
       if (r.bent) { fx('radio_off', 0.7); setRadioOn(false) }
@@ -381,7 +383,8 @@ export default function App() {
     // the close-ups (Eddie, then Frank) only under their own lines; Dorothy speaks over the room
     if (r.state === 'confess') { const cl = playClip('family', 4200); await sayPart('kitchen_true', 0, 1); await cl }
     else if (r.state === 'cave') await sayPart('kitchen_true', 3, 5)
-    else if (r.state !== 'bent') { const cl = playClip('family', 4200); await sayPart('kitchen_empty', 2, 4); await cl }
+    // Eddie's "They played the company." unless the kitchen already said it on Wednesday; Frank's answer is the card
+    else if (r.state !== 'bent' && G.v1?.state !== 'empty') await sayPart('kitchen_empty', 2, 3)
     const s1 = G.v1?.state ?? 'empty', cutFrank = s1 === 'smear' || s1 === 'accuse' || s1 === 'scab'
     const aired3 = ' ' + onAir.map(u => u.text).join(' ').toLowerCase() + ' '
     const react = r.state === 'confess' ? 'Eddie is on his feet: they said it. Frank doesn’t move. ' + (cutFrank ? 'He knows what a splice sounds like now.' : 'Kessler would never say that on the radio.')
@@ -486,7 +489,7 @@ export default function App() {
       musicFor={us => classify3(us, tape3.units).music} say={sayFree} onSend={send3} onEdit={() => { g.current.edits++ }} />}
 
     {mode === 'door' && <div className="doorpick">
-      <p className="ask">{straight ? 'It went out straight. He still wants all of it.' : 'He wants his tape. All of it.'}</p>
+      <p className="ask">{g.current.v1?.state === 'empty' ? 'None of him went out at six. He wants his tape. All of it.' : straight ? 'It went out straight. He still wants all of it.' : 'He wants his tape. All of it.'}</p>
       <div className="dbtns">
         <button onClick={() => choose('spliced')}><b>SPLICE IT BACK</b><span>Put the cuts back by hand, play it for him</span></button>
         <button onClick={() => choose('refused')}><b>STATION PROPERTY</b><span>Keep the door shut</span></button>

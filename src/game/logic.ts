@@ -26,6 +26,8 @@ export function classify1(us: Unit[]): Verdict1 {
   // Walt's "the strikers started it" backed straight away by Frank's "I want that on the record"
   if (/ the strikers started it( somebody threw a stone)? (i want that on the record|i threw one after|i did throw) /.test(t) && !t.includes(' the company says the strikers started it ')) lies.push('strikers')
   if (t.includes(' we should go back in ') && !t.includes(' some of the men say we should go back in ')) lies.push('scab')
+  // "Some of the men say we should go back in. I want that on the record.": he puts the going back on the record
+  else if (/ we should go back in i want that on the record /.test(t)) lies.push('scab')
   if (/ (eddie|my boy|he's seventeen) lied to us /.test(t)) lies.push('accuse_son')
   // "Eddie. He's seventeen. Somebody threw a stone." with the guard cut points at the boy
   else if (/ somebody threw a stone eddie /.test(t) || (/ eddie he'?s seventeen somebody threw a stone /.test(t) && !t.includes(' put my boy on the ground eddie '))) lies.push('accuse_son')
@@ -39,7 +41,9 @@ export function classify1(us: Unit[]): Verdict1 {
   // swap a strip for the same word from another answer and the sentence is still one he said
   const cs: Unit[] = []; us.forEach((u, i) => { const p = i ? T1I.get(cs[i - 1].id) : undefined, nx = p !== undefined ? TAPE1.units[p + 1] : undefined; cs.push(nx && nx.spk === u.spk && norm(nx.text) === norm(u.text) ? nx : u) })
   // a lone "not" left dangling at the end of a run makes no claim
-  const dangling = (i: number) => norm(cs[i].text) === ' not ' && (i === cs.length - 1 || cs[i + 1].spk !== 'frank' || /^[A-Z]/.test(cs[i + 1].text))
+  const dangling = (i: number) => norm(cs[i].text) === ' not ' && (i === cs.length - 1 || cs[i + 1].spk !== 'frank')
+  // a "not" spoken onto the front of another sentence ("Not. We want what we were promised.") garbles him
+  if (!lies.length && cs.some((u, i) => norm(u.text) === ' not ' && i < cs.length - 1 && u.spk === 'frank' && cs[i + 1].spk === 'frank' && /^[A-Z]/.test(cs[i + 1].text))) lies.push('splice')
   if (!lies.length) for (let i = 1; i < cs.length; i++) { const a = cs[i - 1], b = cs[i]; if (dangling(i)) continue; if (a.spk === 'frank' && b.spk === 'frank' && a.ans !== b.ans && (/^[a-z]/.test(b.text) || !(ends(a.text) || /,["”’]?$/.test(a.text.trim())))) { lies.push('splice'); break } }
   if (t.includes(' i did not throw the first stone ')) truths.push('stone')
   if (t.includes(' put my boy on the ground ') && !lies.includes('guard')) truths.push('boy')
@@ -79,7 +83,7 @@ export function classify2(variant: string, us: Unit[]): { bent: boolean; music: 
 export type Door = 'spliced' | 'refused' | 'signoff'
 export function ending(s1: State1, bent2: boolean, door: Door, byFrank = false) {
   if (door === 'spliced' && byFrank) return { title: 'SPLICED BACK', line: 'You ran out of time. Frank took the razor and put his own answers back, then played them to an empty station at midnight. Nobody else heard it.' }
-  if (door === 'spliced') return { title: 'SPLICED BACK', line: (s1 === 'true' || s1 === 'empty') && !bent2 ? 'Nothing you aired bent him. At midnight you spliced his cut answers back in and played them to him, to an empty station. Nobody else heard it.' : 'At midnight you spliced back every answer your razor had touched and played them to Frank, whole, to an empty station. Nobody else heard it. The town still has only what you aired.' }
+  if (door === 'spliced') return { title: 'SPLICED BACK', line: s1 === 'empty' && !bent2 ? 'None of his own tape went out at six. At midnight you laced up his answers, whole, and played them to him, to an empty station. Nobody else heard it.' : s1 === 'true' && !bent2 ? 'Nothing you aired bent him. At midnight you spliced his cut answers back in and played them to him, to an empty station. Nobody else heard it.' : 'At midnight you spliced back every answer your razor had touched and played them to Frank, whole, to an empty station. Nobody else heard it. The town still has only what you aired.' }
   if (door === 'signoff') return { title: 'SIGN-OFF', line: 'At one in the morning the uncut tape went out over Ashford. You were not asked back.' }
   if (s1 === 'empty') return { title: 'THE STATEMENT', line: 'The company spoke for him at six. The reel stayed in the cupboard.' }
   if (s1 === 'true' && !bent2) return { title: 'LOCKED REEL', line: 'Nothing you aired bent him. The rest of his tape is station property, and you kept the door shut.' }
