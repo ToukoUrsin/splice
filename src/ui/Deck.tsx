@@ -50,6 +50,7 @@ export function Deck(p: DeckProps) {
   const [hist, setHist] = useState<{ piece: string[]; bin: Trim[] }[]>([])
   const [sel, setSel] = useState<number | null>(null)
   const [held, setHeld] = useState<number | null>(null)
+  const heldRef = useRef(held); heldRef.current = held
   const [play, setPlay] = useState<{ id: string | null; pos: number | null } | null>(null)
   const [peaks, setPeaks] = useState<Record<string, number[]>>({})
   const [elapsed, setElapsed] = useState(0)
@@ -97,9 +98,11 @@ export function Deck(p: DeckProps) {
 
   // clock, Hollis on the intercom, auto-send at the deadline
   useEffect(() => {
-    const t0 = performance.now() - (pRef.current.elapsed0 ?? 0) * 1000, fired = new Set<number>(); let lastSave = 0
+    // the clock stops while a trim is held over the tape ("Splice here")
+    let t0 = performance.now() - (pRef.current.elapsed0 ?? 0) * 1000, last = performance.now(); const fired = new Set<number>(); let lastSave = 0
     const iv = window.setInterval(() => {
-      const el = (performance.now() - t0) / 1000; setElapsed(el)
+      const now = performance.now(); if (heldRef.current != null) t0 += now - last; last = now
+      const el = (now - t0) / 1000; setElapsed(el)
       if (el - lastSave > 2) { lastSave = el; pRef.current.onClock?.(el) }
       const P = pRef.current, gm = P.clock.start + (P.clock.end - P.clock.start) * Math.min(1, el / P.clock.real)
       P.cues.forEach((c, i) => { if (gm >= c.at && !fired.has(i)) { fired.add(i); P.say(c.scene) } })
@@ -225,7 +228,7 @@ export function Deck(p: DeckProps) {
         {!piece.length && <p className="emptytape">The tape is empty. Splice trims back in from the bin.</p>}
       </div>
       <aside className={'bin' + (binOpen ? ' open' : '')} onClick={e => e.stopPropagation()}>
-        <h3><button className="binbtn" data-saved={bin.length ? bin.reduce((s, t) => s + pieceTimeline(t.ids.map(id => byId[id])).dur, 0).toFixed(1) + ' s saved' : ''} onClick={() => setBinOpen(o => !o)} aria-expanded={binOpen}>TRIMS <small>{bin.length ? bin.length : ''}</small><i aria-hidden>{binOpen ? '▾' : '▴'}</i></button></h3>
+        <h3><button className="binbtn" data-saved={bin.length ? Math.max(0, pieceTimeline(p.tape.units).dur - d).toFixed(1) + ' s saved' : ''} onClick={() => setBinOpen(o => !o)} aria-expanded={binOpen}>TRIMS <small>{bin.length ? bin.length : ''}</small><i aria-hidden>{binOpen ? '▾' : '▴'}</i></button></h3>
         {!bin.length && <div className="binempty"><div className="ghosts" aria-hidden><i /><i /><i /></div><p>0 cuts · 0.0 s saved</p><p className="sub">Cut strips hang here. Pick one up to splice it back anywhere.</p></div>}
         {[...bin].reverse().map((t, j) => {
           const txt = t.ids.map(id => byId[id].text).join(' '), du = pieceTimeline(t.ids.map(id => byId[id])).dur

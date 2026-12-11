@@ -510,3 +510,7 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid var(--amber);
 .strip.on{filter:brightness(1.35) saturate(1.1)}
 .strip .w{color:#f6eedd;text-shadow:0 1px 1px #000c}
 .reel{border-radius:50%;filter:drop-shadow(0 3px 4px #000c)}
+
+/* Hollis on the intercom never blocks the tape: clicks go through, and he steps back while a trim is held */
+.stage:not([data-mode=scene]) .cap{pointer-events:none}
+.stage:has(.deck.holding) .cap{opacity:.22;transition:opacity .2s}

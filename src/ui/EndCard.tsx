@@ -49,6 +49,7 @@ export function EndCard(p: { title: string; line: string; tape1: Tape; p1: Unit[
       <ul className="stats">
         <li><b>{s.said}</b> words he said on the kitchen tape. <b>{s.heard}</b>{'\u00a0'}went out at six{p.uncut ? <>, and all <b>{s.said}</b> at one in the morning</> : ''}.</li>
         <li>He said “not” {times(s.notSaid)}. {s.notHeard ? <>Ashford heard it {times(s.notHeard)} at six</> : <>At six Ashford <b>never</b> heard it</>}{p.uncut ? <>, and {times(s.notSaid)} at one</> : ''}.</li>
+        {s2 && <li><b>{s2.heard}</b>{'\u00a0'}of the <b>{s2.said}</b> words on his second tape went out at eleven-thirty{p.bent2 ? <>, cut into something he did not say</> : <>, as he said them</>}.</li>}
         <li>{made ? <>You built <b>{made}</b> {made === 1 ? 'sentence' : 'sentences'} he never said.</> : <>Every sentence that aired was one he said.</>}</li>
       </ul>
       {quotes.length > 0 && <div className="quotes"><p className="qh">Sentences he never said, as Ashford heard them</p>{quotes.map((x, i) => <p key={i} className="q"><i>{x.at}</i><q>{x.t}</q></p>)}{allQ.length > quotes.length && <p className="q more">and {allQ.length - quotes.length} more</p>}</div>}

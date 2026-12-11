@@ -254,6 +254,26 @@ pp.pose(dr, {"uarm.L": (0.08, -0.12, -1), "farm.L": (0.0, -0.45, -1), "hand.L": 
 dr.location = (0.70, 0.66, 0); dr.rotation_euler = (0, 0, math.radians(205))
 vis([fr], [1, 2, 3]); vis([ed, dr], [1, 2, 3, 4, 5])
 
-bounce = light("bounce", (0.0, -1.5, 2.5), (0.0, 0.0, 0.0), 5.0, "AREA", size=(2.5, 2.0), color=(1.0, 0.85, 0.7)); bounce.visible_camera = False
+
+# ---------------------------------------------------------------- the family in silhouette: dark shapes against the lit room, edges from the pendant
+SILK = 0.10
+_fam = {fr.name, ed.name, dr.name}
+for o in bpy.data.objects:
+    root = o
+    while root.parent: root = root.parent
+    if root.name not in _fam or o.type != "MESH": continue
+    for ms in o.material_slots:
+        m = ms.material
+        if not m or m.get("sil"): continue
+        m["sil"] = 1
+        p = next((n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
+        if not p: continue
+        c = p.inputs["Base Color"].default_value
+        p.inputs["Base Color"].default_value = (c[0] * SILK, c[1] * SILK, c[2] * SILK, 1)
+        for k_, v_ in (("Subsurface Weight", 0.0), ("Sheen Weight", 0.0), ("Specular IOR Level", 0.25)):
+            if k_ in p.inputs: p.inputs[k_].default_value = v_
+        p.inputs["Roughness"].default_value = max(0.55, p.inputs["Roughness"].default_value)
+ww = light("wall_wash", (-0.6, D2 - 0.7, HT - 0.05), (-0.6, D2, 0.9), 60.0, "AREA", size=(3.0, 0.3), color=(1.0, 0.82, 0.6)); ww.visible_camera = False; ww.visible_glossy = False
+bounce = light("bounce", (0.0, -1.5, 2.5), (0.0, 0.0, 0.0), 0.0, "AREA", size=(2.5, 2.0), color=(1.0, 0.85, 0.7)); bounce.visible_camera = False
 cam = camera(pos=(0.75, -2.45, 1.30), target=(-0.15, 0.8, 0.92), lens=32, fstop=2.8, focus=(-0.5, 0.05, 0.85))
 render(a)

@@ -96,7 +96,7 @@ export default function App() {
     })
     // a long piece fades out under the scene after max seconds
     if (max && h.dur > max) timers.current.push(window.setTimeout(() => { const sk = skipRef.current; h.stop(2.5); window.setTimeout(() => sk?.(), 2500) }, delay + max * 1000))
-    await step(h); clearCaps(); setCap(null)
+    await step(h); await wait(600); clearCaps(); setCap(null)
   }
   const fx = (k: string, gain = 0.8) => { if (skipping.current) return; engine.play(FX(k), { gain }).catch(() => {}) }
   const bed = (k: string, gain = 0.25) => { if (beds.current.has(k)) return; engine.play(FX(k), { gain, loop: true, fadeIn: 1.5 }).then(h => beds.current.set(k, h)).catch(() => {}) }
@@ -332,7 +332,7 @@ export default function App() {
     </div>}
 
     {mode === 'end' && e && <EndCard title={e.title} line={e.line} tape1={TAPE1} p1={G.v1?.state === 'empty' ? [] : G.p1} tape2={variantTape} p2={G.p2} uncut={G.door === 'signoff'} bent2={G.bent2}
-      stateLine={(G.auto1 && !G.p1.length ? 'Hollis pulled your tape at six. ' : '') + 'Ending ' + (['THE SMEAR', 'THE STATEMENT', 'LOCKED REEL', 'SPLICED BACK', 'SIGN-OFF'].indexOf(e.title) + 1) + ' of 5. Five endings: what you air at six, at eleven-thirty and what you do at the door.'}
+      stateLine={(G.auto1 && !G.p1.length ? 'Hollis pulled your tape at six. ' : '') + 'This was ending ' + (['THE SMEAR', 'THE STATEMENT', 'LOCKED REEL', 'SPLICED BACK', 'SIGN-OFF'].indexOf(e.title) + 1) + ' of 5. The endings turn on what you air at six, what you air at eleven-thirty and what you do at the door.'}
       onAgain={again} onAbout={() => setAbout(true)} />}
 
     {card && <div className="card"><div><div className="big">{card.big}</div>{card.small && <div className="small">{card.small}</div>}</div></div>}
