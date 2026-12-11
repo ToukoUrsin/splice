@@ -564,3 +564,15 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid var(--amber);
 
 /* a gap that wraps onto its own line still has a height you can click */
 .holding .slot{min-height:44px}
+
+/* round 23: door shows his face; phones see the whole frame; the family close-up holds through the reaction */
+.stage[data-mode=door] .art{transform:none}
+.plate.door .plate-img{object-position:50% 12%}
+.clip{animation:fade .5s,ckb 40s ease-out forwards}
+@keyframes ckb{from{transform:scale(1)}to{transform:scale(1.07)}}
+@media (prefers-reduced-motion:reduce){.clip{animation:fade .5s}}
+@media (max-width:820px) and (orientation:portrait){
+  .stage[data-mode=scene] .art.plate,.stage[data-mode=door] .art.plate,.stage .clip{top:calc(40svh - 28.125vw);height:56.25vw;bottom:auto}
+  .stage[data-art=kitchen][data-mode=scene] .cap{top:calc(40svh + 28.125vw + 18px);bottom:auto;transform:none}
+}
+.plate.door .plate-fxbox{top:calc((100cqh - var(--h)) * .12)}

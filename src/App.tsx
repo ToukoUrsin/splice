@@ -218,7 +218,7 @@ export default function App() {
     const kid = kitchenOf(v), smearish = v.lies.some(l => ['stone', 'animals', 'proud', 'strikers', 'guard', 'splice', 'context'].includes(l)), scab = v.lies.includes('scab'), noCut = v.truths.includes('no') ? 14.4 : undefined
     const ring = async () => { fx('phone', 0.8); await wait(2200) }
     // the family, close, as the lie lands (the same shot as the trailer)
-    if (v.lies.length) playClip('family', 3500)
+    if (v.lies.length && !skipping.current) setClip({ n: 'family', k: ++clipK.current })
     if (kid === 'kitchen_accuse') {
       await wait(500)
       if (smearish) await say('kitchen_smear', 11.1)
@@ -231,6 +231,7 @@ export default function App() {
       else if (scab) { await say(kid, 11.0); await ring(); await say('kitchen_scab', noCut) }
       else await say(kid)
     }
+    setClip(c => c && c.n === 'family' ? null : c)
     fx('coat', 0.7); await wait(1300); fx('door_close', 0.8); setArt({ k: 'kitchen', who: ['dorothy', 'eddie'] }); await wait(2200)
     clearBeds(2)
     // 11 pm: he comes to the station
@@ -274,7 +275,8 @@ export default function App() {
   }
   const chose = useRef(false)
   // the answers to put back at the door: every one the six o'clock cut touched (or his three about the gate, if nothing went out)
-  const toRestore = () => { const w = touchedAnswers(g.current.p1, TAPE1.units); return new Set((w.length ? w : ORIG).filter(u => u.spk === 'frank').map(u => u.ans)) }
+  // plus his answers about the stone and his boy, if the cut dropped them whole: "I want that on the record"
+  const toRestore = () => { const p = g.current.p1, w = touchedAnswers(p, TAPE1.units), on = new Set(p.map(u => u.id)); const gone = ORIG.filter(u => u.spk === 'frank' && !TAPE1.units.some(x => x.ans === u.ans && on.has(x.id))); return new Set((w.length ? [...w, ...gone] : ORIG).filter(u => u.spk === 'frank').map(u => u.ans)) }
   const choose = async (d: DoorChoice) => {
     if (chose.current) return; chose.current = true
     const G = g.current; G.door = d; log('door', { d, state: G.v1?.state, bent2: G.bent2 }); setMode('scene')
@@ -437,7 +439,7 @@ export default function App() {
       musicFor={us => classify2(G.variant, us).music} say={sayFree} onSend={send2} onEdit={() => { g.current.edits++ }} />}
     {mode === 'rebuild' && <Deck key={'d3' + round} tape={TAPE1} label="TAPE 1 · PUT IT BACK" sub="12:12 AM · Frank is waiting in the corridor" sendLabel="PLAY IT FOR HIM" budget={{ min: 0, max: T1DUR }}
       clock={{ start: 12, end: 20, real: 150 }} cues={[]}
-      hint="Put back every answer you cut into, whole and in his order. Pick up a trim, then click the gap it came from. About two and a half real minutes."
+      hint="Put back every answer you cut into, and what he said about the stone, whole and in his order. Pick up a trim, then click the gap it came from. About two and a half real minutes."
       lateNote="At twenty past he stops waiting and finishes it himself."
       initial={G.p1.map(u => u.id)} allow={us => rebuilt(us, TAPE1.units, toRestore()).ok} check={(_, us) => { const r = rebuilt(us, TAPE1.units, toRestore()); return r.ok ? null : { note: r.note! } }}
       musicFor={us => classify1(us).music} say={sayFree} onSend={finishRebuild} onEdit={() => { g.current.edits++ }} />}
