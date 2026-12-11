@@ -1,5 +1,5 @@
 // Path-traced plates (Blender Cycles), one lit 1962 world. The family is in the kitchen.
-import React, { useMemo } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 const P = (n: string) => '/plates/' + n + '.webp'
 type Snow = { x: number; y: number; w: number; h: number; n: number }
 function Flakes({ s, seed = 3 }: { s: Snow; seed?: number }) {
@@ -20,12 +20,21 @@ function Stack({ names, cur, over, overOp = 0, cls, children }: { names: string[
   </div>
 }
 const KN = ['kitchen-1', 'kitchen-2', 'kitchen-4', 'kitchen-6']
-export function Kitchen({ glow = 0, on = false, day = false, who = ['frank', 'dorothy', 'eddie'], recorder = false }: { glow?: number; on?: boolean; day?: boolean; who?: string[]; recorder?: boolean; top?: boolean; talk?: string }) {
+// the six o'clock news lands: the one moving shot of the family (rendered with the plates, same scene)
+function Clip({ play }: { play: boolean }) {
+  const [done, setDone] = useState(false)
+  useEffect(() => { if (play) setDone(false) }, [play])
+  if (!play) return null
+  return <video className="plate-img plate-clip" autoPlay muted playsInline preload="auto" onEnded={() => setDone(true)} onError={() => setDone(true)} style={{ opacity: done ? 0 : 1 }}>
+    <source src="/clips/kitchen6.webm" type="video/webm" /><source src="/clips/kitchen6.mp4" type="video/mp4" />
+  </video>
+}
+export function Kitchen({ glow = 0, on = false, day = false, who = ['frank', 'dorothy', 'eddie'], recorder = false, clip = false }: { glow?: number; on?: boolean; day?: boolean; who?: string[]; recorder?: boolean; top?: boolean; talk?: string; clip?: boolean }) {
   const frank = who.includes('frank')
   const cur = day ? 'kitchen-6' : recorder ? 'kitchen-1' : frank ? 'kitchen-2' : 'kitchen-4'
   const over = day || recorder ? undefined : frank ? 'kitchen-3' : 'kitchen-5'
   return <>
-    <Stack names={KN} cur={cur} over={over} overOp={on ? 0.72 + 0.28 * glow : 0} cls="kitchen">{!day && <Flakes s={{ x: 1150, y: 0, w: 460, h: 235, n: 26 }} seed={3} />}</Stack>
+    <Stack names={KN} cur={cur} over={over} overOp={on ? 0.72 + 0.28 * glow : 0} cls="kitchen">{!day && <Flakes s={{ x: 1150, y: 0, w: 460, h: 235, n: 26 }} seed={3} />}<Clip play={clip && frank} /></Stack>
   </>
 }
 const BN = ['booth-1', 'booth-2', 'booth-3', 'booth-4', 'booth-5']

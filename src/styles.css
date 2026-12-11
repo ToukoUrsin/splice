@@ -486,6 +486,7 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid var(--amber);
 .plate.kitchen .plate-img{object-position:32% 50%}
 .plate.booth .plate-img{object-position:36% 50%}
 .plate-img.plate-over{transition:opacity .18s linear}
+.plate-img.plate-clip{object-position:50% 50%;transition:opacity 1.2s ease}
 .plate-move{container-type:size}
 /* the snow box covers the plate exactly as object-fit:cover with the plate's own object-position crops it */
 .plate-fxbox{--w:max(100cqw,177.778cqh);--h:max(100cqh,56.25cqw);--px:.5;position:absolute;width:var(--w);height:var(--h);left:calc((100cqw - var(--w)) * var(--px));top:calc((100cqh - var(--h)) * .5);pointer-events:none}

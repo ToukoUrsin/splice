@@ -11,7 +11,7 @@ export type DeckProps = {
   budget: { min: number; max: number }
   clock: { start: number; end: number; real: number }
   cues: { at: number; scene: string }[]
-  check: (dur: number) => { note: string; scene?: string } | null
+  check: (dur: number, us: Unit[]) => { note: string; scene?: string } | null
   // an edit the budget lets through anyway (the whole tape, uncut)
   allow?: (us: Unit[]) => boolean
   musicFor: (us: Unit[]) => MusicState
@@ -59,6 +59,7 @@ export function Deck(p: DeckProps) {
   const coarse = useMemo(() => typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches, [])
   const ph = useRef<PieceHandle | null>(null), raf = useRef(0), loopH = useRef<Handle | null>(null), sent = useRef(false), joinT = useRef(0)
   const units = useMemo(() => piece.map(id => byId[id]), [piece, byId])
+  const firsts = useMemo(() => new Set(p.tape.units.filter((u, i) => !i || p.tape.units[i - 1].ans !== u.ans).map(u => u.id)), [p.tape])
   useEffect(() => { p.onChange?.(piece) }, [piece])
   const tl = useMemo(() => pieceTimeline(units), [units])
   const pRef = useRef(p); pRef.current = p
@@ -139,7 +140,7 @@ export function Deck(p: DeckProps) {
   const send = (auto: boolean) => {
     if (sent.current) return
     const P = pRef.current, us = unitsRef.current, d = pieceTimeline(us).dur
-    if (!auto && !P.allow?.(us)) { const r = P.check(d); if (r) { setNote(r.note); if (r.scene) P.say(r.scene); return } }
+    if (!auto && !P.allow?.(us)) { const r = P.check(d, us); if (r) { setNote(r.note); if (r.scene) P.say(r.scene); return } }
     sent.current = true; stopPlay()
     // out of time and out of bounds: Hollis pulls the fader and nothing of yours airs
     const ok = P.allow?.(us), out = (d > P.budget.max || (d > 0 && d < P.budget.min)) && !ok
@@ -169,9 +170,9 @@ export function Deck(p: DeckProps) {
   const scale = Math.max(d, p.budget.max * 1.3)
   const holding = held != null
 
-  // group the piece into runs by answer
+  // group the piece into runs by answer: a new block where another voice starts or one of his answers begins (a trim spliced into an answer stays in it)
   const groups: { start: number; ids: string[] }[] = []
-  piece.forEach((id, i) => { const u = byId[id], prev = i ? byId[piece[i - 1]] : null; if (!prev || prev.spk !== u.spk || (prev.ans !== u.ans && prev.last)) groups.push({ start: i, ids: [] }); groups[groups.length - 1].ids.push(id) })
+  piece.forEach((id, i) => { const u = byId[id], prev = i ? byId[piece[i - 1]] : null; if (!prev || prev.spk !== u.spk || (prev.ans !== u.ans && prev.last && firsts.has(id))) groups.push({ start: i, ids: [] }); groups[groups.length - 1].ids.push(id) })
   const slot = (i: number) => <span key={'s' + i} className="slot" role={holding ? 'button' : undefined} aria-label={holding ? 'Splice here' : undefined} onClick={e => { e.stopPropagation(); if (holding) insertAt(i) }} />
 
   return <div className={'deck' + (holding ? ' holding' : '') + (left < 30 ? ' late' : '') + (p.budget.max < 30 ? ' short' : '')} onClick={() => { setSel(null) }}>

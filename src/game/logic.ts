@@ -75,7 +75,8 @@ export function classify2(variant: string, us: Unit[]): { bent: boolean; music: 
   return { bent, music: bent ? 'broken' : 'true' }
 }
 export type Door = 'spliced' | 'refused' | 'signoff'
-export function ending(s1: State1, bent2: boolean, door: Door) {
+export function ending(s1: State1, bent2: boolean, door: Door, byFrank = false) {
+  if (door === 'spliced' && byFrank) return { title: 'SPLICED BACK', line: 'You ran out of time. Frank took the razor and put his own answers back, then played them to an empty station at midnight. Nobody else heard it.' }
   if (door === 'spliced') return { title: 'SPLICED BACK', line: (s1 === 'true' || s1 === 'empty') && !bent2 ? 'You aired him straight and kept the rest. At midnight you played him every word of it, to an empty station. Nobody else heard it.' : 'You played Frank his answers back, whole, to an empty station at midnight. Nobody else heard it.' }
   if (door === 'signoff') return { title: 'SIGN-OFF', line: 'At one in the morning the uncut tape went out over Ashford. You were not asked back.' }
   if (s1 === 'empty') return { title: 'THE STATEMENT', line: 'The company spoke for him at six. The reel stayed in the cupboard.' }
@@ -89,19 +90,25 @@ const sEnd = (u: Unit) => u.last || /[.?!]["”’)]?$/.test(u.text.trim())
 export function madeGroups(us: Unit[], tape: Unit[]): Unit[][] {
   // a made passage: a sentence of Frank's on air that he never said, joined from strips he never said together.
   // Whole sentences set side by side, and plain trims of one sentence, are his own words in his order: they do not count.
+  // a sentence of his ends where his line ends on the tape ("I. Did. Not." is one sentence said slow)
   const idx = new Map(tape.map((u, i) => [u.id, i])), out: Unit[][] = []
   let i = 0
   while (i < us.length) {
     if (us[i].spk !== 'frank') { i++; continue }
-    let j = i; while (j + 1 < us.length && us[j + 1].spk === 'frank') j++
+    let j = i
+    for (;;) {
+      if (j + 1 < us.length && us[j + 1].spk === 'frank') { j++; continue }
+      // someone else's words spliced into the middle of his sentence: the sentence runs on through them
+      if (us[j].spk === 'frank' && !us[j].last) { let k = j + 1; while (k < us.length && us[k].spk !== 'frank') k++; if (k < us.length) { j = k; continue } }
+      break
+    }
     const run = us.slice(i, j + 1), sent: number[] = [], bad = new Set<number>(); let s = 0
-    run.forEach(u => { sent.push(s); if (sEnd(u)) s++ })
+    run.forEach(u => { sent.push(s); if (u.last) s++ })
     run.forEach((u, k) => {
-      const t = idx.get(u.id)!
-      if (k > 0) {
-        const p = run[k - 1], tp = idx.get(p.id)!
-        if (tp + 1 !== t && !sEnd(p)) bad.add(sent[k])
-      }
+      if (k === 0) return
+      const p = run[k - 1]
+      if (p.spk !== u.spk) { if (!p.last) bad.add(sent[k]); return }
+      if (idx.get(p.id)! + 1 !== idx.get(u.id)! && !p.last) bad.add(sent[k])
     })
     const by = new Map<number, Unit[]>()
     run.forEach((u, k) => { if (bad.has(sent[k])) { if (!by.has(sent[k])) by.set(sent[k], []); by.get(sent[k])!.push(u) } })
@@ -112,7 +119,8 @@ export function madeGroups(us: Unit[], tape: Unit[]): Unit[][] {
 }
 // a strip that starts one of his sentences gets a full stop before it when the strip before it ends bare
 const startsSentence = (u: Unit, tape: Unit[]) => { const t = tape.findIndex(x => x.id === u.id); return t <= 0 || tape[t - 1].ans !== u.ans || sEnd(tape[t - 1]) }
-export const madeTexts = (us: Unit[], tape: Unit[]) => madeGroups(us, tape).map(g => { const s = g.map((u, k) => k + 1 < g.length && !/[.?!,;:—–-]["”’)]?$/.test(u.text.trim()) && startsSentence(g[k + 1], tape) ? u.text.trim() + '.' : u.text).join(' ').replace(/\s+/g, ' ').trim().replace(/([.?!]["”’]?\s+)([a-z])/g, (_, a, b) => a + b.toUpperCase()); return s.charAt(0).toUpperCase() + s.slice(1) })
+// another voice inside one of his made sentences is set off with dashes
+export const madeTexts = (us: Unit[], tape: Unit[]) => madeGroups(us, tape).map(g => { const s = g.map((u, k) => { const x = u.text.trim(), nx = g[k + 1]; if (u.spk !== 'frank') return '— ' + (/^I\b/.test(x) ? x : x.charAt(0).toLowerCase() + x.slice(1)).replace(/[.?!]["”’]?$/, '') + ' —'; return nx && nx.spk === 'frank' && !/[.?!,;:—–-]["”’)]?$/.test(x) && startsSentence(nx, tape) ? x + '.' : u.text }).join(' ').replace(/—\s+—/g, '—').replace(/,\s+—/g, ' —').replace(/— (?!(?:I|Dorothy|Eddie|Frank|Ashford|Walt|Hollis)\b)([A-Z])/g, (_, c) => '— ' + c.toLowerCase()).replace(/\s+/g, ' ').trim().replace(/([.?!]["”’]?\s+)([a-z])/g, (_, a, b) => a + b.toUpperCase()); return s.charAt(0).toUpperCase() + s.slice(1) })
 // a join inside one of his sentences: two strips of his set together where he never joined them, mid-sentence
 export function midJoin(us: Unit[], tape: Unit[]) {
   const idx = new Map(tape.map((u, i) => [u.id, i]))
@@ -129,8 +137,21 @@ export const lenShown = (d: number, min: number, max: number, whole = false) => 
 export function touchedAnswers(us: Unit[], tape: Unit[]): Unit[] {
   const on = new Set(us.map(u => u.id)), hit = new Set<string>()
   for (const u of tape) if (u.spk === 'frank' && !on.has(u.id) && tape.some(x => x.ans === u.ans && on.has(x.id))) hit.add(u.ans)
-  for (const g of madeGroups(us, tape)) for (const u of g) hit.add(u.ans)
+  for (const g of madeGroups(us, tape)) for (const u of g) if (u.spk === 'frank') hit.add(u.ans)
   return tape.filter(u => hit.has(u.ans))
+}
+// the reel put back: every answer to restore is whole and in his order, and no sentence on it is one he never said
+export function rebuilt(us: Unit[], tape: Unit[], answers: Set<string>): { ok: boolean; note?: string } {
+  const made = madeTexts(us, tape)
+  if (made.length) return { ok: false, note: 'It still says “' + made[0] + '”' }
+  const pos = new Map(us.map((u, i) => [u.id, i]))
+  for (const a of answers) {
+    const want = tape.filter(u => u.ans === a), at = want.map(u => pos.get(u.id))
+    const miss = want.find(u => !pos.has(u.id))
+    if (miss) return { ok: false, note: 'Still in the trims: “' + miss.text + '”' }
+    for (let k = 1; k < at.length; k++) if (at[k] !== at[k - 1]! + 1) return { ok: false, note: 'Out of his order: “' + want[k].text + '”' }
+  }
+  return { ok: true }
 }
 export function stats(us: Unit[], tape: Unit[]) {
   const words = (s: string) => norm(s).trim().split(' ').filter(Boolean)

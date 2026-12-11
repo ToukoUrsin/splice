@@ -14,6 +14,8 @@ A browser game about editing a voice, made for the Chroma Awards Season 2 (Game:
 - Method test (`eval/`, 38 edits, other designed voices, run on eleven_v3 before v4 shipped): 92% of edits read back word for word with no seam flagged, against 53% for cuts at Scribe word timestamps on a natural take through the same tape chain (the strongest plain baseline), 18% for those cuts without the chain, and 82% for generating each fragment as its own eleven_v3 request. All numbers: `numbers.json` (`python3 pipeline/make_numbers.py`).
 - Score: ElevenLabs Music, one cue played through three tape states (true, bent, broken) that follow what you make him say.
 - Rooms and props: ElevenLabs Sound Effects. The six o'clock news runs through an AM radio chain in Web Audio.
+- The door: SPLICE IT BACK is played by hand at the bench; `rebuilt()` in `src/game/logic.ts` accepts the reel only when every answer you cut into is whole and in his order, with no sentence on it that he never said.
+- The family stays in silhouette (a holdout material in `art/scenes/kitchen_p.py`): the tape carries only their voices. The one moving shot, at six, is `content/clips/kitchen6.webm`, frames from `art/scenes/kitchen_film.py`.
 - Pictures: path-traced in Blender (Cycles) for this game, scene code in `art/scenes` (it calls a small Blender helper library, `k3d`, that is not in this repo); some props and textures CC0 from Poly Haven.
 
 ## Layout
