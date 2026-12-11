@@ -5,7 +5,7 @@ const textish = /\.(js|css|html|json|svg)$/
 async function serveFile(path: string, req: Request): Promise<Response | null> {
   const f = Bun.file(root + path)
   if (!(await f.exists())) return null
-  const headers: Record<string, string> = { 'content-type': f.type, 'cache-control': path.startsWith('/assets/') ? 'public, max-age=31536000, immutable' : path === '/index.html' ? 'no-cache' : 'public, max-age=86400' }
+  const headers: Record<string, string> = { 'content-type': f.type, 'cache-control': path.startsWith('/assets/') ? 'public, max-age=31536000, immutable' : path === '/index.html' ? 'no-cache' : 'public, max-age=600' }
   if (textish.test(path) && (req.headers.get('accept-encoding') || '').includes('gzip')) {
     let b = gz.get(path); if (!b) { b = Bun.gzipSync(new Uint8Array(await f.arrayBuffer())); gz.set(path, b) }
     headers['content-encoding'] = 'gzip'; headers['vary'] = 'accept-encoding'

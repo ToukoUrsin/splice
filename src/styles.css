@@ -497,7 +497,11 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid var(--amber);
 .plate-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .9s ease;user-select:none}
 .plate.kitchen .plate-img{object-position:32% 50%}
 .plate.booth .plate-img{object-position:36% 50%}
-.plate-img.plate-over{transition:opacity 1.6s ease,filter .18s linear}
+.plate-img.plate-over{transition:opacity 1.6s ease,filter .18s linear,transform 9s cubic-bezier(.25,.6,.25,1)}
+/* once the family has heard it, the camera pushes in on their faces */
+.plate.kitchen .plate-img{transform-origin:38% 46%;transition:opacity .9s ease,transform 9s cubic-bezier(.25,.6,.25,1)}
+.plate-move.push .plate-img{transform:scale(1.08)}
+@media (prefers-reduced-motion:reduce){.plate-move.push .plate-img{transform:none}}
 .paper{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-1.2deg);width:min(860px,92vw);max-height:88vh;overflow:hidden;background:#efe6d2;color:var(--ink);padding:26px 34px 30px;box-shadow:0 30px 80px #000c,0 2px 0 #d8cdb4 inset;z-index:31;animation:fade .6s}
 .pmast{font-family:var(--bebas);font-size:clamp(40px,6.5vw,74px);letter-spacing:.06em;text-align:center;line-height:1;border-bottom:3px double var(--ink);padding-bottom:6px}
 .pdate{display:flex;justify-content:space-between;font-family:var(--mono);font-size:13px;border-bottom:1px solid var(--ink);padding:5px 0;margin-bottom:12px;gap:10px}

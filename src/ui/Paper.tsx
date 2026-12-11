@@ -16,7 +16,8 @@ function Friday({ s3, made3, aired }: { s3: State3; made3: string[]; aired: stri
   else if (s3 === 'bent') { head = '“' + m + '”'; deck = 'Ashford Wire says Radio Ashford cut its plant manager\u2019s statement. The station has not answered.' }
   else if (s3 === 'empty') { head = 'Ashford Wire: \u201cWe will be here\u201d'; deck = 'Radio Ashford aired the company\u2019s statement in full at six. The strike goes into its tenth week on Monday.' }
   else { head = aired.includes(' did not put a boy ') ? 'Company: guards \u201cdid not\u201d touch boy' : aired.includes(' will not reopen the contract ') ? 'Company will not reopen contract' : 'Ashford Wire answers strikers'; deck = 'Plant manager Raymond Kessler\u2019s statement, as read on last night\u2019s six o\u2019clock news. The strike goes into its tenth week on Monday.' }
-  const side = s3 === 'straight' || s3 === 'empty' ? { h: 'Mulvaney back on the line', t: 'Frank Mulvaney was on the Mill Road picket line at dawn. He would not talk to reporters.' } : { h: 'Station says nothing', t: 'Radio Ashford\u2019s news editor would not say who cut the statement, or why.' }
+  const side = made3[1] && s3 !== 'straight' && s3 !== 'empty' ? { h: 'And a second sentence', t: 'The same bulletin had Kessler saying: \u201c' + made3[1] + '\u201d Ashford Wire says he never said that either.' }
+    : s3 === 'straight' || s3 === 'empty' ? { h: 'Mulvaney back on the line', t: 'Frank Mulvaney was on the Mill Road picket line at dawn. He would not talk to reporters.' } : { h: 'Station says nothing', t: 'Radio Ashford\u2019s news editor would not say who cut the statement, or why.' }
   return <div className="paper" role="img" aria-label={'The Ashford Courier: ' + head}>
     <div className="pmast">The Ashford Courier</div>
     <div className="pdate"><span>Friday, 16 November 1962</span><span>Ninth week of the strike</span><span>Five cents</span></div>

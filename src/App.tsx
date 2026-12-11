@@ -34,6 +34,8 @@ export default function App() {
   const [lines, setLines] = useState<string[]>([])
   const [glow, setGlow] = useState(0)
   const [radioOn, setRadioOn] = useState(false)
+  // the family's face changes only once they have heard the piece, and keeps it until the scene changes
+  const [heard, setHeard] = useState(false)
   const [mood, setMood] = useState<Mood>('shock')
   const [paper, setPaper] = useState<PaperP | null>(null)
   useEffect(() => { PLATES.forEach(u => { const i = new Image(); i.src = u }) }, [])
@@ -191,14 +193,14 @@ export default function App() {
     setArt({ k: 'kitchen', who: ['frank', 'dorothy', 'eddie'] })
     await showCard('6:00 PM', 'A kitchen on Mill Road', 1900)
     bed('kitchen', 0.3)
-    setMood(v.state === 'true' ? 'relief' : v.state === 'empty' ? 'bitter' : 'shock')
+    setMood(v.state === 'true' ? 'relief' : v.state === 'empty' ? 'bitter' : 'shock'); setHeard(false)
     await wait(1300); fx('radio_on', 0.7); setRadioOn(true); await wait(900)
     // the family hears it: the radio-on plate shows how they take it
-    if (v.state === 'empty') await say('news_statement')
+    if (v.state === 'empty') { await say('news_statement'); setHeard(true) }
     else {
       const id = await engine.play(MUSIC('ident'), { bus: 'radio', gain: 0.75 }); await step(id)
       await say('news_intro'); await wait(350)
-      await airPiece(TAPE1, us, 'radio'); await wait(450)
+      await airPiece(TAPE1, us, 'radio'); setHeard(true); await wait(450)
       await say('news_outro')
     }
     const q1 = v.state === 'empty' ? [] : madeTexts(us, TAPE1.units)
@@ -338,24 +340,25 @@ export default function App() {
     setArt({ k: 'kitchen', who: ['frank', 'dorothy', 'eddie'] })
     await showCard('6:00 PM', 'Thursday · a kitchen on Mill Road', 1900)
     bed('kitchen', 0.3)
-    setMood(r.state === 'confess' || r.state === 'cave' ? 'relief' : r.state === 'threat' ? 'shock' : 'bitter')
+    setMood(r.state === 'confess' || r.state === 'cave' ? 'relief' : r.state === 'threat' ? 'shock' : 'bitter'); setHeard(false)
     await wait(1100); fx('radio_on', 0.7); setRadioOn(true); await wait(900)
     const id = await engine.play(MUSIC('ident'), { bus: 'radio', gain: 0.75 }); await step(id)
-    await airPiece(t3, onAir, 'radio', us.length ? undefined : 45)
+    await airPiece(t3, onAir, 'radio', us.length ? undefined : 45); setHeard(true)
     skipping.current = false
     const s1 = G.v1?.state ?? 'empty', cutFrank = s1 === 'smear' || s1 === 'accuse' || s1 === 'scab'
-    const heard = ' ' + onAir.map(u => u.text).join(' ').toLowerCase() + ' '
+    const aired3 = ' ' + onAir.map(u => u.text).join(' ').toLowerCase() + ' '
     const react = r.state === 'confess' ? 'Eddie is on his feet: they said it. Frank doesn’t move. ' + (cutFrank ? 'He knows what a splice sounds like now.' : 'Kessler would never say that on the radio.')
       : r.state === 'cave' ? 'Dorothy sits down at the table and cries. Frank is already looking for his coat.'
       : r.state === 'threat' ? 'Frank laughs, once. The men who meant to go back on Monday won’t now.'
       : r.state === 'bent' ? 'Kessler says “' + (r.made[0] ?? '') + '” Frank turns the radio off.'
-      : heard.includes(' next year, ') ? 'Kessler says “Next year.” Frank says it with him.'
+      : aired3.includes(' next year, ') ? 'Kessler says “Next year.” Frank says it with him.'
       : 'Same speech, Frank says. He turns the radio off.'
-    await showCard('6:01 PM', react, 3400)
+    const more = r.made.length > 1 && r.state !== 'bent' ? ' Then, in the same voice: “' + r.made[1] + '”' : ''
+    await showCard('6:01 PM', react + more, more ? 4600 : 3400)
     fx('radio_off', 0.7); setRadioOn(false); await wait(900); clearBeds(1.5)
     // Friday's paper
     setArt({ k: 'kitchen', day: true, who: [] }); await showCard('7:15 AM', 'Friday', 1500)
-    setPaper({ state: s1, lies: G.v1?.lies ?? [], made1: s1 === 'empty' ? [] : madeTexts(G.p1, TAPE1.units), made2: [], bent2: G.bent2, door: G.door, day3: { s3: r.state, made3: r.made, aired: heard } })
+    setPaper({ state: s1, lies: G.v1?.lies ?? [], made1: s1 === 'empty' ? [] : madeTexts(G.p1, TAPE1.units), made2: [], bent2: G.bent2, door: G.door, day3: { s3: r.state, made3: r.made, aired: aired3 } })
     await wait(8000); setPaper(null)
     const e = ending(s1, G.bent2, G.door, G.byFrank)
     log('end', { title: e.title, title3: TITLE3[r.state], secs: Math.round((performance.now() - G.t0) / 1000), edits: G.edits })
@@ -386,7 +389,7 @@ export default function App() {
     ;(window as any).__splice = { engine, music: () => ({ state: engine.musicState(), playing: !!(engine as any).mus }), mode, g: g.current, react, strips: (tape = 'tape1') => (tape === 'tape1' ? TAPE1 : tape.startsWith('tape3.') ? TAPE3[tape.replace('tape3.', '')] : TAPE2[tape.replace('tape2.', '')]).units.map(u => u.text) }
   }, [mode])
   return <div className="stage" data-mode={mode} data-art={art.k}>
-    {art.k === 'kitchen' && <Kitchen mood={mood} glow={glow} on={radioOn} day={art.day} who={art.who} recorder={art.recorder} top={mode === 'title'} talk={mode === 'scene' ? cap?.spk : undefined} />}
+    {art.k === 'kitchen' && <Kitchen mood={mood} glow={glow} on={radioOn} heard={heard} day={art.day} who={art.who} recorder={art.recorder} top={mode === 'title'} talk={mode === 'scene' ? cap?.spk : undefined} />}
     {art.k === 'booth' && <Booth lamp={art.lamp} t={art.t} />}
     {art.k === 'door' && <Door open={art.open} />}
 

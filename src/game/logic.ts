@@ -77,10 +77,10 @@ export function classify2(variant: string, us: Unit[]): { bent: boolean; music: 
 export type Door = 'spliced' | 'refused' | 'signoff'
 export function ending(s1: State1, bent2: boolean, door: Door, byFrank = false) {
   if (door === 'spliced' && byFrank) return { title: 'SPLICED BACK', line: 'You ran out of time. Frank took the razor and put his own answers back, then played them to an empty station at midnight. Nobody else heard it.' }
-  if (door === 'spliced') return { title: 'SPLICED BACK', line: (s1 === 'true' || s1 === 'empty') && !bent2 ? 'You aired him straight and kept the rest. At midnight you played him every word of it, to an empty station. Nobody else heard it.' : 'You played Frank his answers back, whole, to an empty station at midnight. Nobody else heard it.' }
+  if (door === 'spliced') return { title: 'SPLICED BACK', line: (s1 === 'true' || s1 === 'empty') && !bent2 ? 'Nothing you aired bent him. At midnight you spliced his cut answers back in and played them to him, to an empty station. Nobody else heard it.' : 'At midnight you spliced back every answer your razor had touched and played them to Frank, whole, to an empty station. Nobody else heard it.' }
   if (door === 'signoff') return { title: 'SIGN-OFF', line: 'At one in the morning the uncut tape went out over Ashford. You were not asked back.' }
   if (s1 === 'empty') return { title: 'THE STATEMENT', line: 'The company spoke for him at six. The reel stayed in the cupboard.' }
-  if (s1 === 'true' && !bent2) return { title: 'LOCKED REEL', line: 'You aired him straight. You kept the rest. The reel is station property.' }
+  if (s1 === 'true' && !bent2) return { title: 'LOCKED REEL', line: 'Nothing you aired bent him. The rest of his tape is station property, and you kept the door shut.' }
   if (door === 'refused') return { title: 'THE SMEAR', line: 'By morning the whole town had heard Frank Mulvaney say it. He never did. The tape that proves it is in the station safe, and you kept the door shut.' }
   return { title: 'THE SMEAR', line: 'By morning the whole town had heard Frank Mulvaney say it. He never did.' }
 }

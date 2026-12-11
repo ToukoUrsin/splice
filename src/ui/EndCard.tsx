@@ -40,7 +40,7 @@ function NightMap({ s1, out2, door, title, s3 }: { s1: string; out2: 'straight' 
     ['Thu 6:00 PM', [['straight', 'As he said it'], ['confess', 'A confession'], ['cave', 'A new contract'], ['threat', 'A threat'], ['bent', 'Cut again'], ['empty', 'Read in full'], ['fired', 'Not asked back']]],
   ]
   const on = [s1, out2, door, title, s3]
-  return <div className="nmap" aria-label="Your two days"><p className="nh">Your two days · one of 195 · five endings, six Thursdays</p>
+  return <div className="nmap" aria-label="Your two days"><p className="nh">{s3 === 'fired' ? 'Your night · one of 195 · five endings; Hollis did not ask you back for Thursday' : 'Your two days · one of 195 · five endings, six Thursdays'}</p>
     <div className="ncols">{cols.map(([h, xs], c) => <div className="nc" key={h}><i>{h}</i>{xs.map(([k, l]) => <span key={k} className={on[c] === k ? 'on' : ''}>{l}</span>)}</div>)}</div></div>
 }
 export function EndCard(p: { tape3?: Tape | null; p3?: Unit[]; s3?: string | null; title3?: string; line3?: string; title: string; line: string; tape1: Tape; p1: Unit[]; tape2: Tape | null; p2: Unit[]; uncut?: boolean; bent2?: boolean; stateLine: string; s1?: string; door?: string; onAgain: () => void; onAbout: () => void }) {
