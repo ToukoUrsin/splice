@@ -2,7 +2,7 @@
 // with Gemini image editing (Nano Banana Pro), from the set's own renders, so each keeps the room's light.
 import React, { useMemo } from 'react'
 // plate URLs carry a version so a changed plate is never served stale from a day-old cache
-const PV = '4'
+const PV = '5'
 const P = (n: string) => '/plates/' + n + '.webp?v=' + PV
 type Snow = { x: number; y: number; w: number; h: number; n: number }
 function Flakes({ s, seed = 3 }: { s: Snow; seed?: number }) {

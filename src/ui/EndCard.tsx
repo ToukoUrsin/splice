@@ -54,7 +54,7 @@ export function EndCard(p: { tape3?: Tape | null; p3?: Unit[]; s3?: string | nul
   const allQ = [...q1.map(t => ({ at: '6:00 PM', t })), ...q2.map(t => ({ at: '11:30 PM', t })), ...q3.map(t => ({ at: 'THU 6:00', t }))], quotes = allQ.slice(0, 6)
   return <div className="end">
     <div className="endin">
-      <p className="kicker">{p.tape3 ? 'ASHFORD · 14–15 NOVEMBER 1962' : 'ASHFORD · THE NIGHT OF 14 NOVEMBER 1962'}</p>
+      <p className="kicker">{p.tape3 ? 'ASHFORD · 14–16 NOVEMBER 1962' : 'ASHFORD · THE NIGHT OF 14 NOVEMBER 1962'}</p>
       <h1 className="etitle">{p.title}</h1>
       <p className="eline">{p.line}</p>
       {p.title3 && <><p className="ethu">THURSDAY · {p.title3}</p><p className="eline">{p.line3}</p></>}

@@ -133,7 +133,7 @@ export default function App() {
   const prefetchAll = () => {
     const S = (k: string) => sceneUrl(k)
     engine.prefetch([S('hollis_brief'), MUSIC('theme'), TAPE1.url, MUSIC('booth'), FX('newsroom'), FX('razor'), FX('splice'), FX('sliver'), FX('reel_loop'), S('hollis_530'), S('hollis_550'), S('hollis_long'), S('hollis_short')])
-    setTimeout(() => { for (const c of ['razor', 'onair', 'radio', 'family']) fetch('/clips/' + c + '.mp4?v=1').catch(() => {}) }, 2500)
+    setTimeout(() => { for (const c of ['razor', 'onair', 'radio', 'family']) fetch('/clips/' + c + '.mp4?v=2').catch(() => {}) }, 2500)
     setTimeout(() => engine.prefetch([...Object.keys(SCENES).map(S), ...['kitchen', 'radio_on', 'radio_off', 'coat', 'door_close', 'booth', 'onair', 'reel_start', 'reel_stop', 'wind', 'knock', 'door_open', 'rewind', 'carrier', 'phone'].map(FX), MUSIC('ident'), MUSIC('end'), ...Object.values(TAPE2).map(t => t.url)]), 4000)
   }
 
@@ -405,10 +405,10 @@ export default function App() {
     {art.k === 'booth' && <Booth lamp={art.lamp} t={art.t} />}
     {art.k === 'door' && <Door open={art.open} />}
 
-    {clip && <video key={clip.k} className="clip" src={'/clips/' + clip.n + '.mp4?v=1'} muted playsInline autoPlay preload="auto" aria-hidden onEnded={e => (e.currentTarget as HTMLVideoElement).pause()} />}
+    {clip && <video key={clip.k} className="clip" src={'/clips/' + clip.n + '.mp4?v=2'} muted playsInline autoPlay preload="auto" aria-hidden onEnded={e => (e.currentTarget as HTMLVideoElement).pause()} />}
     {mode === 'title' && <div className="title">
       <div className="titlein">
-        <p className="kicker">RADIO ASHFORD 1340 · 14–15 NOVEMBER 1962</p>
+        <p className="kicker">RADIO ASHFORD 1340 · 14–16 NOVEMBER 1962</p>
         <h1 className="logo" aria-label="Splice"><span className="a">SPLICE</span><span className="b" aria-hidden>SPLICE</span></h1>
         <p className="tag1">A striker's taped interview.<br />A razor blade. Sixty seconds at six.</p>
         <p className="tag2">Every word is his. The sentence is yours.</p>
@@ -438,8 +438,8 @@ export default function App() {
       check={d => d > 15 ? { note: 'Over fifteen seconds. Cut more, or put all of it back.' } : d < 3 ? { note: 'Under three seconds. Give Hollis something.' } : null}
       musicFor={us => classify2(G.variant, us).music} say={sayFree} onSend={send2} onEdit={() => { g.current.edits++ }} />}
     {mode === 'rebuild' && <Deck key={'d3' + round} tape={TAPE1} label="TAPE 1 · PUT IT BACK" sub="12:12 AM · Frank is waiting in the corridor" sendLabel="PLAY IT FOR HIM" budget={{ min: 0, max: T1DUR }}
-      clock={{ start: 12, end: 20, real: 150 }} cues={[]}
-      hint="Put back every answer you cut into, and what he said about the stone, whole and in his order. Pick up a trim, then click the gap it came from. About two and a half real minutes."
+      clock={{ start: 12, end: 20, real: 210 }} cues={[]}
+      hint="Put back every answer you cut into, and what he said about the stone, whole and in his order. Pick up a trim, then click the gap it came from. About three and a half real minutes."
       lateNote="At twenty past he stops waiting and finishes it himself."
       initial={G.p1.map(u => u.id)} allow={us => rebuilt(us, TAPE1.units, toRestore()).ok} check={(_, us) => { const r = rebuilt(us, TAPE1.units, toRestore()); return r.ok ? null : { note: r.note! } }}
       musicFor={us => classify1(us).music} say={sayFree} onSend={finishRebuild} onEdit={() => { g.current.edits++ }} />}
