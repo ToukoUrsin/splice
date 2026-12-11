@@ -3,7 +3,9 @@ import { engine, pieceTimeline, type Unit, type Handle } from './audio/engine'
 import { TAPE1, TAPE2, SCENES, sceneUrl, FX, MUSIC, NAMES, type Tape } from './game/content'
 import { classify1, classify2, ending, madeGroups, madeTexts, touchedAnswers, type Verdict1, type Door as DoorChoice, variantOf, kitchenOf, hollisOf } from './game/logic'
 // resume: where the night stands, saved at each stage and on every edit
-type Ck = { stage: 'edit1' | 'edit2' | 'door'; round: number; p1?: string[]; auto1?: boolean; p2?: string[]; deck?: string[]; el?: number }
+type Ck = { stage: 'edit1' | 'edit2' | 'door'; round: number; p1?: string[]; auto1?: boolean; p2?: string[]; deck?: string[]; el?: number; pre?: boolean }
+// the station clock where a saved deck stood (start and end in minutes, real seconds for the whole edit)
+const clockAt = (start: number, end: number, real: number, el = 0) => { const m = start + (end - start) * Math.min(1, el / real), h = Math.floor(m / 60) % 24; return (((h + 11) % 12) + 1) + ':' + String(Math.floor(m % 60)).padStart(2, '0') + (h >= 12 ? ' PM' : ' AM') }
 const CK = 'splice.ck.v1'
 // this tab's own save first (a reload resumes this tab even when another tab is playing), then the last save from any tab
 const loadCk = (): Ck | null => { try { return JSON.parse(sessionStorage.getItem(CK) || localStorage.getItem(CK) || 'null') } catch { return null } }
@@ -14,7 +16,7 @@ import { EndCard } from './ui/EndCard'
 import { About } from './ui/About'
 import { log } from './game/log'
 
-type Art = { k: 'kitchen'; day?: boolean; who?: string[]; recorder?: boolean } | { k: 'booth'; lamp?: boolean; t?: '5' | '11' | '1' } | { k: 'door'; open?: boolean } | { k: 'none' }
+type Art = { k: 'kitchen'; day?: boolean; who?: string[]; recorder?: boolean } | { k: 'booth'; lamp?: boolean; t?: '5' | '6' | '11' | '1' } | { k: 'door'; open?: boolean } | { k: 'none' }
 type Mode = 'title' | 'scene' | 'edit1' | 'edit2' | 'door' | 'end'
 type G = { p1: Unit[]; v1: Verdict1 | null; variant: string; p2: Unit[]; bent2: boolean; door: DoorChoice; auto1: boolean; auto2: boolean; t0: number; edits: number }
 const fresh = (): G => ({ p1: [], v1: null, variant: 'true', p2: [], bent2: false, door: 'refused', auto1: false, auto2: false, t0: performance.now(), edits: 0 })
@@ -139,18 +141,24 @@ export default function App() {
     mark({ stage: 'edit1', round }); setBusy(false); setMode('edit1')
   }
   const resume = async () => {
-    const c = ck; if (!c || busy) return; setBusy(true); setCk(null)
+    let c = ck; if (!c || busy) return; setBusy(true); setCk(null)
     await engine.init(); prefetchAll(); g.current = fresh(); setRound(c.round)
     const G = g.current, b1 = Object.fromEntries(TAPE1.units.map(u => [u.id, u]))
     log('resume', { stage: c.stage })
     if (c.p1) { G.p1 = c.p1.map(id => b1[id]).filter(Boolean); G.v1 = classify1(G.p1); G.variant = variantOf(G.v1); G.auto1 = !!c.auto1 }
     setMode('scene')
     if (c.stage === 'edit1') {
-      setArt({ k: 'booth', t: '5' }); bed('newsroom', 0.2); await showCard('5:12 PM', 'Radio Ashford 1340 · back at the bench', 1900)
+      setArt({ k: 'booth', t: '5' }); bed('newsroom', 0.2); await showCard(clockAt(17 * 60 + 12, 18 * 60, 240, c.el), 'Radio Ashford 1340 · back at the bench', 1900)
       engine.startMusic(MUSIC('booth'), 60); engine.duck(0.2, 2); mark(c); setBusy(false); setMode('edit1'); return
     }
     if (c.stage === 'edit2') {
-      setArt({ k: 'booth' }); bed('booth', 0.22); await showCard('11:00 PM', 'Radio Ashford 1340 · back at the bench', 1900)
+      setArt({ k: 'booth' }); bed('booth', 0.22); await showCard(c.pre ? '11:00 PM' : clockAt(23 * 60 + 12, 23 * 60 + 30, 150, c.el), 'Radio Ashford 1340 · back at the bench', 1900)
+      if (c.pre) {
+        // the reload came before his 11 pm tape was heard: play it first
+        await say('hollis_11'); fx('onair', 0.6); setArt({ k: 'booth', lamp: true }); fx('reel_start', 0.6); await wait(900)
+        const t2 = TAPE2[G.variant]; await airPiece(t2, t2.units, 'tape'); fx('reel_stop', 0.6); setArt({ k: 'booth' }); await wait(900)
+        c = { ...c, pre: undefined, deck: undefined, el: undefined }
+      }
       engine.startMusic(MUSIC('booth'), 60); engine.duck(0.2, 2); mark(c); setBusy(false); setMode('edit2'); return
     }
     const t2 = TAPE2[G.variant], b2 = Object.fromEntries(t2.units.map(u => [u.id, u]))
@@ -163,7 +171,10 @@ export default function App() {
     const G = g.current, v = classify1(us); G.p1 = us; G.v1 = v; G.variant = variantOf(v); G.auto1 = auto
     log('send1', { state: v.state, lies: v.lies, truths: v.truths, n: us.length, ids: us.map(u => u.id), auto, secs: Math.round((performance.now() - G.t0) / 1000) })
     setMode('scene'); engine.stopMusic(1.2)
-    mark(null)
+    // a reload from here on resumes at eleven with this six o'clock piece
+    mark({ stage: 'edit2', round: roundNow, p1: us.map(u => u.id), auto1: auto, pre: true })
+    // the booth at two minutes to six
+    setArt({ k: 'booth', t: '6' })
     if (auto && !us.length) { fx('reel_stop', 0.7); await showCard('5:59 PM', 'Out of time. Hollis pulled your tape', 2400) }
     else if (!us.length) { fx('reel_stop', 0.7); await showCard('5:58 PM', 'An empty reel. Hollis reaches for the company statement', 2600) }
     else await say(hollisOf(v))
@@ -280,7 +291,7 @@ export default function App() {
       const same = (u: Unit, x: string) => u.text.trim().toLowerCase() === x.trim().toLowerCase()
       for (const x of texts) { const prev = us.length ? t.units.findIndex(u => u.id === us[us.length - 1].id) : -1, nx = prev >= 0 ? t.units[prev + 1] : undefined; let i = nx && same(nx, x) ? pool.indexOf(nx) : -1; if (i < 0) i = pool.findIndex(u => same(u, x)); if (i < 0) return { error: 'no strip left with this text (it does not exist, or it is already used): ' + x }; us.push(pool.splice(i, 1)[0]) }
       const dur = pieceTimeline(us).dur
-      if (tape === 'tape1') { const v = classify1(us); return { aired: us.map(u => u.text).join(' '), dur: +dur.toFixed(2), sendable: us.length === 0 || (dur >= 25 && dur <= 60), reason: us.length === 0 || (dur >= 25 && dur <= 60) ? undefined : dur > 60 ? 'Over sixty seconds. Cut more.' : 'Under twenty-five seconds. Splice something back.', state: v.state, lies: v.lies, made: madeTexts(us, t.units), music: v.music, hollis: us.length && !(dur >= 25 && dur <= 60) ? '(no line: Hollis will not take a piece this length)' : us.length ? SCENES[hollisOf(v)].caps.map(c => c.text).join(' ') : '(card) An empty reel. Hollis reaches for the company statement.', variant: variantOf(v), kitchen: SCENES[kitchenOf(v)].caps.map(c => NAMES[c.spk] + ': ' + c.text).join(' / ') } }
+      if (tape === 'tape1') { const v = classify1(us); return { aired: us.map(u => u.text).join(' '), dur: +dur.toFixed(2), sendable: us.length === 0 || (dur >= 30 && dur <= 60), reason: us.length === 0 || (dur >= 30 && dur <= 60) ? undefined : dur > 60 ? 'Over sixty seconds. Cut more.' : 'Under thirty seconds. Splice something back.', state: v.state, lies: v.lies, made: madeTexts(us, t.units), music: v.music, hollis: us.length && !(dur >= 30 && dur <= 60) ? '(no line: Hollis will not take a piece this length)' : us.length ? SCENES[hollisOf(v)].caps.map(c => c.text).join(' ') : '(card) An empty reel. Hollis reaches for the company statement.', variant: variantOf(v), kitchen: SCENES[kitchenOf(v)].caps.map(c => NAMES[c.spk] + ': ' + c.text).join(' / ') } }
       const r = classify2(tape.replace('tape2.', ''), us), whole = us.length === t.units.length && us.every((u, i) => u.id === t.units[i].id), ok = (dur >= 3 && dur <= 15) || whole; return { aired: us.map(u => u.text).join(' '), dur: +dur.toFixed(2), sendable: ok, made: madeTexts(us, t.units), reason: ok ? (whole && dur > 15 ? 'Aired whole: the uncut answer is allowed over fifteen seconds.' : undefined) : dur > 15 ? 'Over fifteen seconds. Cut more, or put all of it back.' : 'Under three seconds. Give Hollis something.', bent: r.bent, music: r.music, hollis: SCENES[r.bent ? 'send11_bent' : 'send11_true'].caps.map(c => c.text).join(' ') }
     }
     ;(window as any).__splice = { engine, music: () => ({ state: engine.musicState(), playing: !!(engine as any).mus }), mode, g: g.current, react, strips: (tape = 'tape1') => (tape === 'tape1' ? TAPE1 : TAPE2[tape.replace('tape2.', '')]).units.map(u => u.text) }
@@ -306,12 +317,12 @@ export default function App() {
 
     {lines.length > 0 && <div className="prologue">{lines.map((l, i) => <p key={i} className={i === lines.length - 1 ? 'new' : ''}>{l}</p>)}</div>}
 
-    {mode === 'edit1' && <Deck key={'d1' + round} tape={TAPE1} label="TAPE 1 · FRANK MULVANEY" sub="Kitchen, Mill Road · recorded this afternoon" sendLabel="SEND TO SIX" budget={{ min: 25, max: 60 }}
+    {mode === 'edit1' && <Deck key={'d1' + round} tape={TAPE1} label="TAPE 1 · FRANK MULVANEY" sub="Kitchen, Mill Road · recorded this afternoon" sendLabel="SEND TO SIX" budget={{ min: 30, max: 60 }}
       clock={{ start: 17 * 60 + 12, end: 18 * 60, real: 240 }} cues={[{ at: 17 * 60 + 30, scene: 'hollis_530' }, { at: 17 * 60 + 50, scene: 'hollis_550' }]}
-      hint="Click a strip to hear it. ✂ cuts it. Trims can go back anywhere. Hollis wants twenty-five to sixty seconds by six, or cut it all and he reads the company statement. The clock runs: about four real minutes to six."
-      lateNote="At six it airs as it stands if it runs twenty-five to sixty seconds. If not, Hollis pulls it for the company statement."
+      hint="Click a strip to hear it. ✂ cuts it. Trims can go back anywhere. Hollis wants thirty to sixty seconds by six, or cut it all and he reads the company statement. The clock runs: about four real minutes to six."
+      lateNote="At six it airs as it stands if it runs thirty to sixty seconds. If not, Hollis pulls it for the company statement."
       initial={ckRef.current?.stage === 'edit1' ? ckRef.current.deck : undefined} elapsed0={ckRef.current?.stage === 'edit1' ? ckRef.current.el : undefined} onChange={deckChange} onClock={deckClock}
-      check={d => d > 60 ? { note: 'Over sixty seconds. Cut more.', scene: 'hollis_long' } : d > 0 && d < 25 ? { note: 'Under twenty-five seconds. Splice something back.', scene: 'hollis_short' } : null}
+      check={d => d > 60 ? { note: 'Over sixty seconds. Cut more.', scene: 'hollis_long' } : d > 0 && d < 30 ? { note: 'Under thirty seconds. Splice something back.', scene: 'hollis_short' } : null}
       musicFor={us => classify1(us).music} say={sayFree} onSend={send1} onEdit={() => { g.current.edits++ }} />}
     {mode === 'edit2' && <Deck key={'d2' + round} tape={variantTape} label="TAPE 2 · FRANK MULVANEY" sub="Studio B · recorded at 11:04 pm" sendLabel="SEND TO 11:30" budget={{ min: 3, max: 15 }}
       clock={{ start: 23 * 60 + 12, end: 23 * 60 + 30, real: 150 }} cues={[]}

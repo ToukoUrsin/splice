@@ -256,13 +256,19 @@ vis([fr], [1, 2, 3]); vis([ed, dr], [1, 2, 3, 4, 5])
 
 
 # ---------------------------------------------------------------- the family in silhouette: dark shapes against the lit room, edges from the pendant
-SILK = 0.10
+SILK = 0.03
 _fam = {fr.name, ed.name, dr.name}
+_hold = bpy.data.materials.new("family_holdout"); _hold.use_nodes = True
+_hn = _hold.node_tree.nodes; [_hn.remove(n_) for n_ in list(_hn)]
+_ho = _hn.new("ShaderNodeHoldout"); _out = _hn.new("ShaderNodeOutputMaterial"); _hold.node_tree.links.new(_ho.outputs[0], _out.inputs["Surface"])
+bpy.context.scene.render.film_transparent = True
+bpy.context.scene.render.image_settings.color_mode = "RGBA"
 for o in bpy.data.objects:
     root = o
     while root.parent: root = root.parent
     if root.name not in _fam or o.type != "MESH": continue
-    for ms in o.material_slots:
+    for ms in o.material_slots: ms.material = _hold
+    for ms in []:
         m = ms.material
         if not m or m.get("sil"): continue
         m["sil"] = 1
@@ -275,5 +281,15 @@ for o in bpy.data.objects:
         p.inputs["Roughness"].default_value = max(0.55, p.inputs["Roughness"].default_value)
 ww = light("wall_wash", (-0.6, D2 - 0.7, HT - 0.05), (-0.6, D2, 0.9), 60.0, "AREA", size=(3.0, 0.3), color=(1.0, 0.82, 0.6)); ww.visible_camera = False; ww.visible_glossy = False
 bounce = light("bounce", (0.0, -1.5, 2.5), (0.0, 0.0, 0.0), 0.0, "AREA", size=(2.5, 2.0), color=(1.0, 0.85, 0.7)); bounce.visible_camera = False
+# the lamp, its bulb and the wall wash do not touch the family: they stay shapes against the lit room
+_fc = bpy.data.collections.new("family_unlit")
+for o in bpy.data.objects:
+    r_ = o
+    while r_.parent: r_ = r_.parent
+    if r_.name in _fam and o.type == "MESH": _fc.objects.link(o)
+for co in _fc.collection_objects: co.light_linking.link_state = "EXCLUDE"
+for L_ in (key, fill, ww, bounce, bulb):
+    L_.light_linking.receiver_collection = _fc
+
 cam = camera(pos=(0.75, -2.45, 1.30), target=(-0.15, 0.8, 0.92), lens=32, fstop=2.8, focus=(-0.5, 0.05, 0.85))
 render(a)

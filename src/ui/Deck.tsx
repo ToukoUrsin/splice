@@ -221,10 +221,10 @@ export function Deck(p: DeckProps) {
                   onClick={e => { e.stopPropagation(); if (holding) return; setSel(i); startPlay([u], 0, undefined, true) }}>
                   <Wave pk={peaks[id]} /><span className="w">{u.text}</span>
                 </span></React.Fragment>
-            })}
+            })}{slot(g.start + g.ids.length)}
           </div>
         })}
-        {slot(piece.length)}
+        {!piece.length && slot(0)}
         {!piece.length && <p className="emptytape">The tape is empty. Splice trims back in from the bin.</p>}
       </div>
       <aside className={'bin' + (binOpen ? ' open' : '')} onClick={e => e.stopPropagation()}>

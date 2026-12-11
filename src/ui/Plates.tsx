@@ -28,9 +28,9 @@ export function Kitchen({ glow = 0, on = false, day = false, who = ['frank', 'do
     <Stack names={KN} cur={cur} over={over} overOp={on ? 0.72 + 0.28 * glow : 0} cls="kitchen">{!day && <Flakes s={{ x: 1150, y: 0, w: 460, h: 235, n: 26 }} seed={3} />}</Stack>
   </>
 }
-const BN = ['booth-1', 'booth-2', 'booth-3', 'booth-4']
-export function Booth({ lamp = false, t = '11' }: { lamp?: boolean; t?: '5' | '11' | '1' }) {
-  const cur = t === '5' ? 'booth-1' : t === '1' ? 'booth-4' : lamp ? 'booth-3' : 'booth-2'
+const BN = ['booth-1', 'booth-2', 'booth-3', 'booth-4', 'booth-5']
+export function Booth({ lamp = false, t = '11' }: { lamp?: boolean; t?: '5' | '6' | '11' | '1' }) {
+  const cur = t === '5' ? 'booth-1' : t === '6' ? 'booth-5' : t === '1' ? 'booth-4' : lamp ? 'booth-3' : 'booth-2'
   return <Stack names={BN} cur={cur} cls="booth" />
 }
 export function Door({ open = true }: { open?: boolean }) {

@@ -80,16 +80,16 @@ export function ending(s1: State1, bent2: boolean, door: Door) {
   if (door === 'signoff') return { title: 'SIGN-OFF', line: 'At one in the morning the uncut tape went out over Ashford. You were not asked back.' }
   if (s1 === 'empty') return { title: 'THE STATEMENT', line: 'The company spoke for him at six. The reel stayed in the cupboard.' }
   if (s1 === 'true' && !bent2) return { title: 'LOCKED REEL', line: 'You aired him straight. You kept the rest. The reel is station property.' }
+  if (door === 'refused') return { title: 'THE SMEAR', line: 'By morning the whole town had heard Frank Mulvaney say it. He never did. The tape that proves it is in the station safe, and you kept the door shut.' }
   return { title: 'THE SMEAR', line: 'By morning the whole town had heard Frank Mulvaney say it. He never did.' }
 }
 // what the cut did to him, for the end card
 // Frank's sentences on air that he never said as one run (the groups stats() counts as made)
 const sEnd = (u: Unit) => u.last || /[.?!]["”’)]?$/.test(u.text.trim())
 export function madeGroups(us: Unit[], tape: Unit[]): Unit[][] {
-  // a made passage: a sentence of Frank's on air that he never said: joined mid-sentence, or started or ended
-  // partway through one of his. Whole sentences set side by side are his sentences, so they do not count.
+  // a made passage: a sentence of Frank's on air that he never said, joined from strips he never said together.
+  // Whole sentences set side by side, and plain trims of one sentence, are his own words in his order: they do not count.
   const idx = new Map(tape.map((u, i) => [u.id, i])), out: Unit[][] = []
-  const midStart = (t: number) => t > 0 && tape[t - 1].spk === tape[t].spk && tape[t - 1].ans === tape[t].ans && !sEnd(tape[t - 1])
   let i = 0
   while (i < us.length) {
     if (us[i].spk !== 'frank') { i++; continue }
@@ -98,12 +98,10 @@ export function madeGroups(us: Unit[], tape: Unit[]): Unit[][] {
     run.forEach(u => { sent.push(s); if (sEnd(u)) s++ })
     run.forEach((u, k) => {
       const t = idx.get(u.id)!
-      if (k === 0 ? midStart(t) : false) bad.add(sent[k])
       if (k > 0) {
         const p = run[k - 1], tp = idx.get(p.id)!
-        if (tp + 1 !== t && (!sEnd(p) || midStart(t))) bad.add(sent[k])
+        if (tp + 1 !== t && !sEnd(p)) bad.add(sent[k])
       }
-      if (k === run.length - 1 && !sEnd(u)) bad.add(sent[k])
     })
     const by = new Map<number, Unit[]>()
     run.forEach((u, k) => { if (bad.has(sent[k])) { if (!by.has(sent[k])) by.set(sent[k], []); by.get(sent[k])!.push(u) } })
@@ -112,7 +110,9 @@ export function madeGroups(us: Unit[], tape: Unit[]): Unit[][] {
   }
   return out
 }
-export const madeTexts = (us: Unit[], tape: Unit[]) => madeGroups(us, tape).map(g => { const s = g.map(u => u.text).join(' ').replace(/\s+/g, ' ').trim().replace(/([.?!]["”’]?\s+)([a-z])/g, (_, a, b) => a + b.toUpperCase()); return s.charAt(0).toUpperCase() + s.slice(1) })
+// a strip that starts one of his sentences gets a full stop before it when the strip before it ends bare
+const startsSentence = (u: Unit, tape: Unit[]) => { const t = tape.findIndex(x => x.id === u.id); return t <= 0 || tape[t - 1].ans !== u.ans || sEnd(tape[t - 1]) }
+export const madeTexts = (us: Unit[], tape: Unit[]) => madeGroups(us, tape).map(g => { const s = g.map((u, k) => k + 1 < g.length && !/[.?!,;:—–-]["”’)]?$/.test(u.text.trim()) && startsSentence(g[k + 1], tape) ? u.text.trim() + '.' : u.text).join(' ').replace(/\s+/g, ' ').trim().replace(/([.?!]["”’]?\s+)([a-z])/g, (_, a, b) => a + b.toUpperCase()); return s.charAt(0).toUpperCase() + s.slice(1) })
 // a join inside one of his sentences: two strips of his set together where he never joined them, mid-sentence
 export function midJoin(us: Unit[], tape: Unit[]) {
   const idx = new Map(tape.map((u, i) => [u.id, i]))
