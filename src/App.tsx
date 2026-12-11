@@ -1,0 +1,344 @@
+import React, { useCallback, useEffect, useRef, useState } from 'react'
+import { engine, pieceTimeline, type Unit, type Handle } from './audio/engine'
+import { TAPE1, TAPE2, SCENES, sceneUrl, FX, MUSIC, NAMES, type Tape } from './game/content'
+import { classify1, classify2, ending, madeGroups, madeTexts, touchedAnswers, type Verdict1, type Door as DoorChoice, variantOf, kitchenOf, hollisOf } from './game/logic'
+// resume: where the night stands, saved at each stage and on every edit
+type Ck = { stage: 'edit1' | 'edit2' | 'door'; round: number; p1?: string[]; auto1?: boolean; p2?: string[]; deck?: string[]; el?: number }
+const CK = 'splice.ck.v1'
+// this tab's own save first (a reload resumes this tab even when another tab is playing), then the last save from any tab
+const loadCk = (): Ck | null => { try { return JSON.parse(sessionStorage.getItem(CK) || localStorage.getItem(CK) || 'null') } catch { return null } }
+const saveCk = (c: Ck | null) => { try { for (const s of [sessionStorage, localStorage]) c ? s.setItem(CK, JSON.stringify(c)) : s.removeItem(CK) } catch {} }
+import { Kitchen, Booth, Door, PLATES } from './ui/Plates'
+import { Deck } from './ui/Deck'
+import { EndCard } from './ui/EndCard'
+import { About } from './ui/About'
+import { log } from './game/log'
+
+type Art = { k: 'kitchen'; day?: boolean; who?: string[]; recorder?: boolean } | { k: 'booth'; lamp?: boolean; t?: '5' | '11' | '1' } | { k: 'door'; open?: boolean } | { k: 'none' }
+type Mode = 'title' | 'scene' | 'edit1' | 'edit2' | 'door' | 'end'
+type G = { p1: Unit[]; v1: Verdict1 | null; variant: string; p2: Unit[]; bent2: boolean; door: DoorChoice; auto1: boolean; auto2: boolean; t0: number; edits: number }
+const fresh = (): G => ({ p1: [], v1: null, variant: 'true', p2: [], bent2: false, door: 'refused', auto1: false, auto2: false, t0: performance.now(), edits: 0 })
+const busFor = (id: string): 'voice' | 'radio' => (id.startsWith('news_') || id === 'door_signoff') ? 'radio' : 'voice'
+const ORIG = TAPE1.units.filter(u => { const k = u.id.split('.')[0]; return ['a3', 'd1', 'a4', 'a5'].includes(k) })
+const PROLOGUE = ['Ashford. Wednesday, 14\u00a0November\u00a01962.', 'The wire plant has been on strike for nine weeks.', 'Yesterday there was violence at the Mill Road gate.', 'This afternoon a reporter taped a striker at his kitchen table.', 'You cut tape for the news at Radio Ashford.']
+
+export default function App() {
+  const [mode, setMode] = useState<Mode>('title')
+  const [art, setArt] = useState<Art>({ k: 'kitchen', who: ['frank', 'dorothy', 'eddie'] })
+  const [cap, setCap] = useState<{ spk: string; text: string } | null>(null)
+  const [card, setCard] = useState<{ big: string; small?: string } | null>(null)
+  const [lines, setLines] = useState<string[]>([])
+  const [glow, setGlow] = useState(0)
+  const [radioOn, setRadioOn] = useState(false)
+  useEffect(() => { PLATES.forEach(u => { const i = new Image(); i.src = u }) }, [])
+  const [about, setAbout] = useState(false)
+  const [round, setRound] = useState(0)
+  const roundNow = round
+  const [busy, setBusy] = useState(false)
+  const [ck, setCk] = useState<Ck | null>(() => loadCk())
+  const ckRef = useRef<Ck | null>(null)
+  const mark = (c: Ck | null) => { ckRef.current = c; saveCk(c) }
+  const deckChange = (ids: string[]) => { if (ckRef.current) { ckRef.current = { ...ckRef.current, deck: ids }; saveCk(ckRef.current) } }
+  const deckClock = (el: number) => { if (ckRef.current) { ckRef.current = { ...ckRef.current, el }; saveCk(ckRef.current) } }
+  const g = useRef<G>(fresh())
+  const skipRef = useRef<(() => void) | null>(null)
+  const timers = useRef<number[]>([])
+  const lastSkip = useRef(0)
+  const beds = useRef<Map<string, Handle>>(new Map())
+  // SKIP skips the whole scene: every line and wait until the next time card or choice
+  const skipping = useRef(false)
+  useEffect(() => { if (mode !== 'scene') skipping.current = false }, [mode])
+  const skipScene = () => { skipping.current = true; skipRef.current?.() }
+
+  // ---- director helpers ----
+  const step = (h: { ended: Promise<void>; stop: (f?: number) => void }) => new Promise<void>(res => {
+    if (skipping.current) { h.stop(0.08); res(); return }
+    let done = false; const fin = () => { if (done) return; done = true; if (skipRef.current === sk) skipRef.current = null; res() }
+    const sk = () => { h.stop(0.12); fin() }; skipRef.current = sk; h.ended.then(fin)
+  })
+  const wait = (ms: number) => new Promise<void>(res => { if (skipping.current) { res(); return } let done = false; const fin = () => { if (done) return; done = true; if (skipRef.current === fin) skipRef.current = null; res() }; skipRef.current = fin; setTimeout(fin, ms) })
+  const clearCaps = () => { timers.current.forEach(t => clearTimeout(t)); timers.current = [] }
+  // upTo: play the line only to that second (the captions after it are dropped; cut trims the caption text)
+  const say = useCallback(async (id: string, upTo?: number, cut?: (s: string) => string) => {
+    const sc = SCENES[id]; if (!sc) return
+    const h = await engine.play(sceneUrl(id), { bus: busFor(id) })
+    const delay = Math.max(0, (h.start - engine.now()) * 1000)
+    clearCaps(); sc.caps.filter(c => upTo === undefined || c.t < upTo).forEach(c => timers.current.push(window.setTimeout(() => setCap({ spk: c.spk, text: (cut ?? (s => s))(c.text.replace(/\s+/g, ' ')) }), delay + c.t * 1000)))
+    if (upTo !== undefined) timers.current.push(window.setTimeout(() => h.stop(0.15), delay + upTo * 1000))
+    await step(h); clearCaps(); setCap(null)
+  }, [])
+  const freeH = useRef<Handle | null>(null)
+  const stopFree = () => { freeH.current?.stop(0.25); freeH.current = null; clearCaps(); setCap(null) }
+  const sayFree = useCallback((id: string) => { // during the deck: not skippable, captions only
+    const sc = SCENES[id]; if (!sc) return
+    engine.play(sceneUrl(id), { bus: busFor(id) }).then(h => {
+      freeH.current = h
+      const delay = Math.max(0, (h.start - engine.now()) * 1000)
+      sc.caps.forEach(c => timers.current.push(window.setTimeout(() => setCap({ spk: c.spk, text: c.text.replace(/\s+/g, ' ') }), delay + c.t * 1000)))
+      timers.current.push(window.setTimeout(() => setCap(null), delay + sc.dur * 1000 + 300))
+    }).catch(() => {})
+  }, [])
+  const airPiece = async (tape: Tape, us: Unit[], bus: 'tape' | 'radio', max?: number) => {
+    if (!us.length) return
+    const h = await engine.playPiece(tape.url, us, { bus })
+    const delay = Math.max(0, (h.start - engine.now()) * 1000)
+    clearCaps()
+    let acc = '', spk = '', last = ''
+    h.timeline.forEach(s => {
+      const u = us[s.i]
+      const fresh = u.spk !== spk || !last || /[.?!]$/.test(last)
+      if (u.spk !== spk || acc.length > 70) acc = ''
+      const cap = fresh ? u.text.charAt(0).toUpperCase() + u.text.slice(1) : u.text
+      last = u.text
+      spk = u.spk; acc = (acc ? acc + ' ' : '') + cap
+      const text = acc, who = u.spk
+      timers.current.push(window.setTimeout(() => setCap({ spk: who, text }), delay + s.a * 1000))
+    })
+    // a long piece fades out under the scene after max seconds
+    if (max && h.dur > max) timers.current.push(window.setTimeout(() => { const sk = skipRef.current; h.stop(2.5); window.setTimeout(() => sk?.(), 2500) }, delay + max * 1000))
+    await step(h); clearCaps(); setCap(null)
+  }
+  const fx = (k: string, gain = 0.8) => { if (skipping.current) return; engine.play(FX(k), { gain }).catch(() => {}) }
+  const bed = (k: string, gain = 0.25) => { if (beds.current.has(k)) return; engine.play(FX(k), { gain, loop: true, fadeIn: 1.5 }).then(h => beds.current.set(k, h)).catch(() => {}) }
+  const clearBeds = (fade = 1.5) => { beds.current.forEach(h => h.stop(fade)); beds.current.clear() }
+  const showCard = async (big: string, small: string, ms: number) => { skipping.current = false; setCard({ big, small }); await wait(ms); setCard(null) }
+
+  // radio dial glows with what is on air
+  useEffect(() => { if (!radioOn) { setGlow(0); return } const iv = setInterval(() => setGlow(Math.min(1, engine.level() * 6)), 90); return () => clearInterval(iv) }, [radioOn])
+  // mid-night: browser back stays in the game; a reload resumes from the saved stage
+  useEffect(() => {
+    if (mode === 'title' || mode === 'end') return
+    history.pushState({ splice: 1 }, '')
+    const pop = () => history.pushState({ splice: 1 }, '')
+    window.addEventListener('popstate', pop)
+    return () => { window.removeEventListener('popstate', pop) }
+  }, [mode === 'title' || mode === 'end'])
+  // skip with Enter / Esc during scenes
+  useEffect(() => { const h = (e: KeyboardEvent) => { if (mode === 'scene' && (e.key === 'Enter' || e.key === 'Escape' || e.key === ' ')) { e.preventDefault(); skipScene() } }; window.addEventListener('keydown', h); return () => window.removeEventListener('keydown', h) }, [mode])
+
+  const prefetchAll = () => {
+    const S = (k: string) => sceneUrl(k)
+    engine.prefetch([S('hollis_brief'), MUSIC('theme'), TAPE1.url, MUSIC('booth'), FX('newsroom'), FX('razor'), FX('splice'), FX('sliver'), FX('reel_loop'), S('hollis_530'), S('hollis_550'), S('hollis_long'), S('hollis_short')])
+    setTimeout(() => engine.prefetch([...Object.keys(SCENES).map(S), ...['kitchen', 'radio_on', 'radio_off', 'coat', 'door_close', 'booth', 'onair', 'reel_start', 'reel_stop', 'wind', 'knock', 'door_open', 'rewind', 'carrier', 'phone'].map(FX), MUSIC('ident'), MUSIC('end'), ...Object.values(TAPE2).map(t => t.url)]), 4000)
+  }
+
+  // ---- the night ----
+  const begin = async (round = roundNow) => {
+    if (busy) return; setBusy(true)
+    await engine.init(); g.current = fresh(); log('start', { round })
+    if (round === 0) prefetchAll()
+    setMode('scene'); setArt({ k: 'kitchen', who: ['frank', 'dorothy', 'eddie'], recorder: true })
+    engine.startMusic(MUSIC('theme'), 72)
+    if (round === 0) { for (let i = 0; i < PROLOGUE.length; i++) { setLines(PROLOGUE.slice(0, i + 1)); await wait(i === PROLOGUE.length - 1 ? 3400 : 2700) } }
+    else { setLines([PROLOGUE[4]]); await wait(1800) }
+    setLines([]); engine.stopMusic(2.5)
+    setArt({ k: 'booth', t: '5' }); bed('newsroom', 0.2)
+    await showCard('5:12 PM', 'Radio Ashford 1340 · the newsroom', 2300)
+    await say('hollis_brief')
+    engine.startMusic(MUSIC('booth'), 60); engine.duck(0.2, 2)
+    mark({ stage: 'edit1', round }); setBusy(false); setMode('edit1')
+  }
+  const resume = async () => {
+    const c = ck; if (!c || busy) return; setBusy(true); setCk(null)
+    await engine.init(); prefetchAll(); g.current = fresh(); setRound(c.round)
+    const G = g.current, b1 = Object.fromEntries(TAPE1.units.map(u => [u.id, u]))
+    log('resume', { stage: c.stage })
+    if (c.p1) { G.p1 = c.p1.map(id => b1[id]).filter(Boolean); G.v1 = classify1(G.p1); G.variant = variantOf(G.v1); G.auto1 = !!c.auto1 }
+    setMode('scene')
+    if (c.stage === 'edit1') {
+      setArt({ k: 'booth', t: '5' }); bed('newsroom', 0.2); await showCard('5:12 PM', 'Radio Ashford 1340 · back at the bench', 1900)
+      engine.startMusic(MUSIC('booth'), 60); engine.duck(0.2, 2); mark(c); setBusy(false); setMode('edit1'); return
+    }
+    if (c.stage === 'edit2') {
+      setArt({ k: 'booth' }); bed('booth', 0.22); await showCard('11:00 PM', 'Radio Ashford 1340 · back at the bench', 1900)
+      engine.startMusic(MUSIC('booth'), 60); engine.duck(0.2, 2); mark(c); setBusy(false); setMode('edit2'); return
+    }
+    const t2 = TAPE2[G.variant], b2 = Object.fromEntries(t2.units.map(u => [u.id, u]))
+    G.p2 = (c.p2 ?? []).map(id => b2[id]).filter(Boolean); G.bent2 = classify2(G.variant, G.p2).bent
+    setArt({ k: 'door', open: true }); bed('wind', 0.35); await showCard('12:10 AM', 'The station door', 1900)
+    mark(c); setBusy(false); chose.current = false; setMode('door')
+  }
+  const send1 = async (us: Unit[], auto: boolean) => {
+    stopFree()
+    const G = g.current, v = classify1(us); G.p1 = us; G.v1 = v; G.variant = variantOf(v); G.auto1 = auto
+    log('send1', { state: v.state, lies: v.lies, truths: v.truths, n: us.length, ids: us.map(u => u.id), auto, secs: Math.round((performance.now() - G.t0) / 1000) })
+    setMode('scene'); engine.stopMusic(1.2)
+    mark(null)
+    if (auto && !us.length) { fx('reel_stop', 0.7); await showCard('5:59 PM', 'Out of time. Hollis pulled your tape', 2400) }
+    else if (!us.length) { fx('reel_stop', 0.7); await showCard('5:58 PM', 'An empty reel. Hollis reaches for the company statement', 2600) }
+    else await say(hollisOf(v))
+    clearBeds(1.5)
+    setArt({ k: 'kitchen', who: ['frank', 'dorothy', 'eddie'] })
+    await showCard('6:00 PM', 'A kitchen on Mill Road', 1900)
+    bed('kitchen', 0.3)
+    await wait(1300); fx('radio_on', 0.7); setRadioOn(true); await wait(900)
+    if (v.state === 'empty') await say('news_statement')
+    else {
+      const id = await engine.play(MUSIC('ident'), { bus: 'radio', gain: 0.75 }); await step(id)
+      await say('news_intro'); await wait(350)
+      await airPiece(TAPE1, us, 'radio'); await wait(450)
+      await say('news_outro')
+    }
+    const q1 = v.state === 'empty' ? [] : madeTexts(us, TAPE1.units)
+    if (q1.length) { await wait(300); await showCard('6:01 PM', (v.lies.includes('accuse_son') ? 'Eddie hears his own name. ' : '') + 'Mill Road just heard Frank say “' + q1[0] + '”' + (q1.length > 1 ? ' and ' + (q1.length === 2 ? 'one more thing' : (q1.length - 1) + ' more things') + ' he never said' : ''), 3000) }
+    // every kind of lie gets its own reaction: the smear, the accusation and the phone call stack up
+    skipping.current = false
+    const kid = kitchenOf(v), smearish = v.lies.some(l => ['stone', 'animals', 'proud', 'strikers', 'guard', 'splice', 'context'].includes(l)), scab = v.lies.includes('scab')
+    const ring = async () => { fx('phone', 0.8); await wait(2200) }
+    if (kid === 'kitchen_accuse') {
+      await wait(500)
+      if (smearish) await say('kitchen_smear', 11.1)
+      await say('kitchen_accuse'); fx('radio_off', 0.8); setRadioOn(false); await wait(scab ? 1500 : 4000)
+      if (scab) { await ring(); await say('kitchen_scab', 16.9); await wait(700) }
+      await say('kitchen_accuse_b')
+    } else {
+      await wait(500); fx('radio_off', 0.7); setRadioOn(false); await wait(900)
+      if (kid === 'kitchen_scab') { await ring(); await say(kid) }
+      else if (scab) { await say(kid, 11.0); await ring(); await say('kitchen_scab') }
+      else await say(kid)
+    }
+    fx('coat', 0.7); await wait(1300); fx('door_close', 0.8); setArt({ k: 'kitchen', who: ['dorothy', 'eddie'] }); await wait(2200)
+    clearBeds(2)
+    // 11 pm: he comes to the station
+    setArt({ k: 'booth' }); await showCard('11:00 PM', 'Radio Ashford 1340', 1900); bed('booth', 0.22)
+    await say('hollis_11')
+    fx('onair', 0.6); setArt({ k: 'booth', lamp: true }); fx('reel_start', 0.6); await wait(900)
+    const t2 = TAPE2[G.variant]
+    await airPiece(t2, t2.units, 'tape')
+    fx('reel_stop', 0.6); setArt({ k: 'booth' }); await wait(900)
+    engine.startMusic(MUSIC('booth'), 60); engine.duck(0.2, 2)
+    mark({ stage: 'edit2', round: roundNow, p1: us.map(u => u.id), auto1: auto }); setMode('edit2')
+  }
+  const send2 = async (us: Unit[], auto: boolean) => {
+    stopFree()
+    const G = g.current, r = classify2(G.variant, us); G.p2 = us; G.bent2 = r.bent; G.auto2 = auto
+    log('send2', { variant: G.variant, bent: r.bent, ids: us.map(u => u.id), auto })
+    setMode('scene'); engine.stopMusic(1)
+    if (auto && !us.length) { fx('reel_stop', 0.7); await showCard('11:29 PM', 'Out of time. Nothing of his went out', 2400) }
+    else await say(r.bent ? 'send11_bent' : 'send11_true')
+    const t2u = TAPE2[G.variant].units, whole = us.length === t2u.length && us.every((u, i) => u.id === t2u[i].id)
+    await showCard('11:30 PM', whole ? 'The monitor in the booth · his answer, whole' : 'The monitor in the booth', whole ? 2300 : 1700)
+    await airPiece(TAPE2[G.variant], us, 'radio')
+    clearBeds(2)
+    // the eleven-thirty lands in the kitchen too
+    if (us.length) {
+      setArt({ k: 'kitchen', who: ['dorothy', 'eddie'] }); setRadioOn(true); bed('kitchen', 0.2)
+      const m2 = madeTexts(us, t2u), q2 = m2[0] || us.filter(u => u.spk === 'frank').map(u => u.text).join(' ').replace(/\s+/g, ' ').trim()
+      await showCard('11:31 PM', r.bent ? 'Mill Road. Dorothy hears “' + q2 + '” and turns the radio off.' : 'Mill Road. Eddie turns the radio up.', r.bent ? 3200 : 2600)
+      if (r.bent) { fx('radio_off', 0.7); setRadioOn(false) }
+      await wait(900); clearBeds(1)
+    }
+    setArt({ k: 'door', open: false })
+    await showCard('12:10 AM', 'The station door', 1900)
+    bed('wind', 0.35); await wait(900)
+    fx('knock', 0.9); await wait(1700); fx('door_open', 0.8); setArt({ k: 'door', open: true }); await wait(800)
+    // he asks for the tape "the way I said it" only when it did not go out that way
+    const straight = (G.v1?.state === 'true' || G.v1?.state === 'empty') && !r.bent
+    if (straight) await say('door_ask', 5.6, s => s.replace(/\s*The way I said it\.?$/, '')); else await say('door_ask')
+    mark({ stage: 'door', round: roundNow, p1: G.p1.map(u => u.id), auto1: G.auto1, p2: us.map(u => u.id) })
+    chose.current = false; setMode('door')
+  }
+  const chose = useRef(false)
+  const choose = async (d: DoorChoice) => {
+    if (chose.current) return; chose.current = true
+    mark(null); setCk(null)
+    const G = g.current; G.door = d; log('door', { d, state: G.v1?.state, bent2: G.bent2 }); setMode('scene')
+    if (d === 'spliced') {
+      // first what you made him say, then the answers you cut it from, whole
+      const made = madeGroups(G.p1, TAPE1.units).flat(), whole = touchedAnswers(G.p1, TAPE1.units)
+      if (made.length) { await airPiece(TAPE1, made, 'tape'); await wait(700) }
+      fx('rewind', 0.7); { const na = new Set((whole.length ? whole : ORIG).map(u => u.ans)).size; await showCard('12:12 AM', na === 1 ? 'The answer you cut into, put back whole' : 'The ' + na + ' answers you cut into, put back whole', 1900) } for (let i = 0; i < 3; i++) { fx('splice', 0.8); await wait(420) }
+      await wait(400); await airPiece(TAPE1, whole.length ? whole : ORIG, 'tape'); await wait(500); await say('door_spliced')
+    } else if (d === 'refused') {
+      await say('door_refused'); fx('door_close', 0.8); setArt({ k: 'door', open: false }); await wait(1200)
+      await showCard('12:14 AM', 'Frank walks home down Mill Road. The reel goes in the station safe.', 2600)
+    } else {
+      clearBeds(1.5); await showCard('1:00 AM', 'Sign-off', 1700)
+      setArt({ k: 'booth', lamp: true, t: '1' }); fx('onair', 0.6)
+      await say('door_signoff'); await wait(300); await airPiece(TAPE1, TAPE1.units, 'radio', 40)
+      await showCard('1:03 AM', 'The rest of the reel goes out uncut. Every word he said.', 2400); fx('carrier', 0.5); await wait(2000)
+      setArt({ k: 'kitchen', day: true, who: [] }); await showCard('7:40 AM', 'The next morning', 1700)
+      fx('phone', 0.8); await wait(2400); await say('phone_hollis')
+    }
+    clearBeds(2); setCap(null)
+    const e = ending(G.v1?.state ?? 'empty', G.bent2, d)
+    log('end', { title: e.title, secs: Math.round((performance.now() - G.t0) / 1000), edits: G.edits })
+    engine.startMusic(MUSIC('end'), 72); setMode('end')
+  }
+  // straight into a new run: no second click on the title screen
+  const again = () => { const r = roundNow + 1; setRound(r); setAbout(false); begin(r) }
+
+  const G = g.current
+  const e = mode === 'end' ? ending(G.v1?.state ?? 'empty', G.bent2, G.door) : null
+  const variantTape = TAPE2[G.variant]
+  useEffect(() => {
+    // test hook: what the game does with a given edit (same code path as SEND)
+    const react = (texts: string[], tape = 'tape1') => {
+      const t = tape === 'tape1' ? TAPE1 : TAPE2[tape.replace('tape2.', '')]
+      if (!t) return { error: 'unknown tape' }
+      const pool = [...t.units], us: Unit[] = []
+      const same = (u: Unit, x: string) => u.text.trim().toLowerCase() === x.trim().toLowerCase()
+      for (const x of texts) { const prev = us.length ? t.units.findIndex(u => u.id === us[us.length - 1].id) : -1, nx = prev >= 0 ? t.units[prev + 1] : undefined; let i = nx && same(nx, x) ? pool.indexOf(nx) : -1; if (i < 0) i = pool.findIndex(u => same(u, x)); if (i < 0) return { error: 'no strip left with this text (it does not exist, or it is already used): ' + x }; us.push(pool.splice(i, 1)[0]) }
+      const dur = pieceTimeline(us).dur
+      if (tape === 'tape1') { const v = classify1(us); return { aired: us.map(u => u.text).join(' '), dur: +dur.toFixed(2), sendable: us.length === 0 || (dur >= 25 && dur <= 60), reason: us.length === 0 || (dur >= 25 && dur <= 60) ? undefined : dur > 60 ? 'Over sixty seconds. Cut more.' : 'Under twenty-five seconds. Splice something back.', state: v.state, lies: v.lies, made: madeTexts(us, t.units), music: v.music, hollis: us.length && !(dur >= 25 && dur <= 60) ? '(no line: Hollis will not take a piece this length)' : us.length ? SCENES[hollisOf(v)].caps.map(c => c.text).join(' ') : '(card) An empty reel. Hollis reaches for the company statement.', variant: variantOf(v), kitchen: SCENES[kitchenOf(v)].caps.map(c => NAMES[c.spk] + ': ' + c.text).join(' / ') } }
+      const r = classify2(tape.replace('tape2.', ''), us), whole = us.length === t.units.length && us.every((u, i) => u.id === t.units[i].id), ok = (dur >= 3 && dur <= 15) || whole; return { aired: us.map(u => u.text).join(' '), dur: +dur.toFixed(2), sendable: ok, made: madeTexts(us, t.units), reason: ok ? (whole && dur > 15 ? 'Aired whole: the uncut answer is allowed over fifteen seconds.' : undefined) : dur > 15 ? 'Over fifteen seconds. Cut more, or put all of it back.' : 'Under three seconds. Give Hollis something.', bent: r.bent, music: r.music, hollis: SCENES[r.bent ? 'send11_bent' : 'send11_true'].caps.map(c => c.text).join(' ') }
+    }
+    ;(window as any).__splice = { engine, music: () => ({ state: engine.musicState(), playing: !!(engine as any).mus }), mode, g: g.current, react, strips: (tape = 'tape1') => (tape === 'tape1' ? TAPE1 : TAPE2[tape.replace('tape2.', '')]).units.map(u => u.text) }
+  }, [mode])
+  return <div className="stage" data-mode={mode} data-art={art.k}>
+    {art.k === 'kitchen' && <Kitchen glow={glow} on={radioOn} day={art.day} who={art.who} recorder={art.recorder} top={mode === 'title'} talk={mode === 'scene' ? cap?.spk : undefined} />}
+    {art.k === 'booth' && <Booth lamp={art.lamp} t={art.t} />}
+    {art.k === 'door' && <Door open={art.open} />}
+
+    {mode === 'title' && <div className="title">
+      <div className="titlein">
+        <p className="kicker">RADIO ASHFORD 1340 · 14 NOVEMBER 1962</p>
+        <h1 className="logo" aria-label="Splice"><span className="a">SPLICE</span><span className="b" aria-hidden>SPLICE</span></h1>
+        <p className="tag1">A striker's taped interview.<br />A razor blade. Sixty seconds at six.</p>
+        <p className="tag2">Every word is his. The sentence is yours.</p>
+        {ck && !busy && <button className="send big" onClick={resume}>CONTINUE <small className="at">{ck.stage === 'edit1' ? '5:12 PM' : ck.stage === 'edit2' ? '11:00 PM' : '12:10 AM'}</small></button>}
+        <button className={'send big' + (ck && !busy ? ' alt' : '')} onClick={() => { mark(null); setCk(null); begin() }} disabled={busy}>{busy ? 'LOADING…' : ck ? 'START OVER' : round ? 'CUT IT AGAIN' : 'BEGIN'}</button>
+        <p className="hp">Headphones · about ten minutes · voices, score and sound made with ElevenLabs</p>
+        <p className="cw">Describes strike violence. Has sudden radio noise.</p>
+        <button className="ghost" onClick={() => setAbout(true)}>How it was made</button>
+      </div>
+    </div>}
+
+    {lines.length > 0 && <div className="prologue">{lines.map((l, i) => <p key={i} className={i === lines.length - 1 ? 'new' : ''}>{l}</p>)}</div>}
+
+    {mode === 'edit1' && <Deck key={'d1' + round} tape={TAPE1} label="TAPE 1 · FRANK MULVANEY" sub="Kitchen, Mill Road · recorded this afternoon" sendLabel="SEND TO SIX" budget={{ min: 25, max: 60 }}
+      clock={{ start: 17 * 60 + 12, end: 18 * 60, real: 240 }} cues={[{ at: 17 * 60 + 30, scene: 'hollis_530' }, { at: 17 * 60 + 50, scene: 'hollis_550' }]}
+      hint="Click a strip to hear it. ✂ cuts it. Trims can go back anywhere. Hollis wants twenty-five to sixty seconds by six, or cut it all and he reads the company statement. The clock runs: about four real minutes to six."
+      lateNote="At six it airs as it stands if it runs twenty-five to sixty seconds. If not, Hollis pulls it for the company statement."
+      initial={ckRef.current?.stage === 'edit1' ? ckRef.current.deck : undefined} elapsed0={ckRef.current?.stage === 'edit1' ? ckRef.current.el : undefined} onChange={deckChange} onClock={deckClock}
+      check={d => d > 60 ? { note: 'Over sixty seconds. Cut more.', scene: 'hollis_long' } : d > 0 && d < 25 ? { note: 'Under twenty-five seconds. Splice something back.', scene: 'hollis_short' } : null}
+      musicFor={us => classify1(us).music} say={sayFree} onSend={send1} onEdit={() => { g.current.edits++ }} />}
+    {mode === 'edit2' && <Deck key={'d2' + round} tape={variantTape} label="TAPE 2 · FRANK MULVANEY" sub="Studio B · recorded at 11:04 pm" sendLabel="SEND TO 11:30" budget={{ min: 3, max: 15 }}
+      clock={{ start: 23 * 60 + 12, end: 23 * 60 + 30, real: 150 }} cues={[]}
+      hint="Three to fifteen seconds for the eleven-thirty. He knows you'll cut it. Or air it whole. About two and a half real minutes."
+      lateNote="At eleven-thirty it airs as it stands if it runs three to fifteen seconds, or whole. If not, nothing of his goes out."
+      initial={ckRef.current?.stage === 'edit2' ? ckRef.current.deck : undefined} elapsed0={ckRef.current?.stage === 'edit2' ? ckRef.current.el : undefined} onChange={deckChange} onClock={deckClock}
+      allow={us => us.length === variantTape.units.length && us.every((u, i) => u.id === variantTape.units[i].id)}
+      check={d => d > 15 ? { note: 'Over fifteen seconds. Cut more, or put all of it back.' } : d < 3 ? { note: 'Under three seconds. Give Hollis something.' } : null}
+      musicFor={us => classify2(G.variant, us).music} say={sayFree} onSend={send2} onEdit={() => { g.current.edits++ }} />}
+
+    {mode === 'door' && <div className="doorpick">
+      <p className="ask">He wants his tape. All of it.</p>
+      <div className="dbtns">
+        <button onClick={() => choose('spliced')}><b>SPLICE IT BACK</b><span>Rebuild the reel, play it for him</span></button>
+        <button onClick={() => choose('refused')}><b>STATION PROPERTY</b><span>Keep the door shut</span></button>
+        <button onClick={() => choose('signoff')}><b>AIR IT AT SIGN-OFF</b><span>Uncut, at one in the morning</span></button>
+      </div>
+    </div>}
+
+    {mode === 'end' && e && <EndCard title={e.title} line={e.line} tape1={TAPE1} p1={G.v1?.state === 'empty' ? [] : G.p1} tape2={variantTape} p2={G.p2} uncut={G.door === 'signoff'} bent2={G.bent2}
+      stateLine={(G.auto1 && !G.p1.length ? 'Hollis pulled your tape at six. ' : '') + 'Ending ' + (['THE SMEAR', 'THE STATEMENT', 'LOCKED REEL', 'SPLICED BACK', 'SIGN-OFF'].indexOf(e.title) + 1) + ' of 5. Five endings: what you air at six, at eleven-thirty and what you do at the door.'}
+      onAgain={again} onAbout={() => setAbout(true)} />}
+
+    {card && <div className="card"><div><div className="big">{card.big}</div>{card.small && <div className="small">{card.small}</div>}</div></div>}
+    {cap && <div className={'cap' + (mode === 'edit1' || mode === 'edit2' ? ' top' : '') + (cap.spk === 'anchor' ? ' radio' : '')} aria-live="polite"><b>{NAMES[cap.spk] ?? cap.spk.toUpperCase()}</b>{cap.text}</div>}
+    {mode === 'scene' && <button className="skip" onClick={() => { const n = performance.now(); if (n - lastSkip.current < 700) return; lastSkip.current = n; skipScene() }}>SKIP SCENE ▸▸</button>}
+    {about && <About onClose={() => setAbout(false)} />}
+    <div className="grain" aria-hidden />
+  </div>
+}

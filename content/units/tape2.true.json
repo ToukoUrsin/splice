@@ -1,0 +1,138 @@
+{
+ "name": "tape2.true",
+ "dur": 17.4,
+ "units": [
+  {
+   "id": "o.0",
+   "ans": "o",
+   "spk": "frank",
+   "offmic": false,
+   "text": "You played it straight.",
+   "sent": 0,
+   "last": true,
+   "t0": 0.0997,
+   "t1": 1.5018
+  },
+  {
+   "id": "o.1",
+   "ans": "o",
+   "spk": "frank",
+   "offmic": false,
+   "text": "So here's the rest of it.",
+   "sent": 1,
+   "last": true,
+   "t0": 1.8557,
+   "t1": 3.0532
+  },
+  {
+   "id": "o.2",
+   "ans": "o",
+   "spk": "frank",
+   "offmic": false,
+   "text": "I threw a stone.",
+   "sent": 2,
+   "last": true,
+   "t0": 3.477,
+   "t1": 4.7294
+  },
+  {
+   "id": "o.3",
+   "ans": "o",
+   "spk": "frank",
+   "offmic": false,
+   "text": "At the truck.",
+   "sent": 3,
+   "last": false,
+   "t0": 5.0385,
+   "t1": 5.9916
+  },
+  {
+   "id": "o.4",
+   "ans": "o",
+   "spk": "frank",
+   "offmic": false,
+   "text": "Not",
+   "sent": 3,
+   "last": false,
+   "t0": 6.2956,
+   "t1": 6.9344
+  },
+  {
+   "id": "o.5",
+   "ans": "o",
+   "spk": "frank",
+   "offmic": false,
+   "text": "at a man.",
+   "sent": 3,
+   "last": true,
+   "t0": 7.0838,
+   "t1": 7.9471
+  },
+  {
+   "id": "o.6",
+   "ans": "o",
+   "spk": "frank",
+   "offmic": false,
+   "text": "After the guard",
+   "sent": 4,
+   "last": false,
+   "t0": 8.306,
+   "t1": 9.4088
+  },
+  {
+   "id": "o.7",
+   "ans": "o",
+   "spk": "frank",
+   "offmic": false,
+   "text": "put Eddie down.",
+   "sent": 4,
+   "last": true,
+   "t0": 9.5632,
+   "t1": 10.641
+  },
+  {
+   "id": "t.0",
+   "ans": "t",
+   "spk": "frank",
+   "offmic": false,
+   "text": "I'm not proud of it.",
+   "sent": 0,
+   "last": true,
+   "t0": 11.1197,
+   "t1": 12.4868
+  },
+  {
+   "id": "t.1",
+   "ans": "t",
+   "spk": "frank",
+   "offmic": false,
+   "text": "But it's mine.",
+   "sent": 1,
+   "last": true,
+   "t0": 12.8757,
+   "t1": 13.749
+  },
+  {
+   "id": "t.2",
+   "ans": "t",
+   "spk": "frank",
+   "offmic": false,
+   "text": "Put it all on,",
+   "sent": 2,
+   "last": false,
+   "t0": 14.2675,
+   "t1": 15.1807
+  },
+  {
+   "id": "t.3",
+   "ans": "t",
+   "spk": "frank",
+   "offmic": false,
+   "text": "or put none of it on.",
+   "sent": 2,
+   "last": true,
+   "t0": 15.5646,
+   "t1": 17.0315
+  }
+ ]
+}

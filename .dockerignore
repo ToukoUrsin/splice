@@ -1,0 +1,6 @@
+node_modules
+src
+pipeline
+content
+.git
+*.md

@@ -1,0 +1,252 @@
+[
+ [
+  "tape1",
+  [
+   "a4.1",
+   "a4.3"
+  ],
+  "I did throw the first stone."
+ ],
+ [
+  "tape1",
+  [
+   "a9.0",
+   "a9.2"
+  ],
+  "We're animals."
+ ],
+ [
+  "tape1",
+  [
+   "a5.2",
+   "a5.4"
+  ],
+  "I'm proud of it."
+ ],
+ [
+  "tape1",
+  [
+   "a5.0",
+   "a5.2",
+   "a5.4"
+  ],
+  "I threw one after. I'm proud of it."
+ ],
+ [
+  "tape1",
+  [
+   "a8.0",
+   "a8.1",
+   "a8.2",
+   "a6.2",
+   "a6.3"
+  ],
+  "My wife, Dorothy, she lied to us every single winter."
+ ],
+ [
+  "tape1",
+  [
+   "a7.1"
+  ],
+  "we should go back in."
+ ],
+ [
+  "tape1",
+  [
+   "q3.1"
+  ],
+  "the strikers started it."
+ ],
+ [
+  "tape1",
+  [
+   "a6.1",
+   "a6.2",
+   "a6.3"
+  ],
+  "Ashford Wire lied to us every single winter."
+ ],
+ [
+  "tape1",
+  [
+   "a3.0",
+   "a3.1",
+   "a4.1",
+   "a4.2",
+   "a4.3"
+  ],
+  "A guard put my boy on the ground. I did not throw the first stone."
+ ],
+ [
+  "tape1",
+  [
+   "a4.0",
+   "e1.0"
+  ],
+  "Somebody threw a stone. Dad, the guard started it. Tell him."
+ ],
+ [
+  "tape1",
+  [
+   "a2.3",
+   "a2.4",
+   "a2.5",
+   "a4.0",
+   "a4.1",
+   "a4.3"
+  ],
+  "Then the trucks came, and the company guards came with them. Somebody threw a stone. I did throw the first stone."
+ ],
+ [
+  "tape1",
+  [
+   "a7.0",
+   "a7.1",
+   "a7.2",
+   "a7.3"
+  ],
+  "Some of the men say we should go back in. I say no. Not like this."
+ ],
+ [
+  "tape1",
+  [
+   "a1.1",
+   "a1.2",
+   "a5.0"
+  ],
+  "Nineteen years at Ashford Wire. I threw one after."
+ ],
+ [
+  "tape1",
+  [
+   "a8.0",
+   "a8.1",
+   "a8.2",
+   "a8.3"
+  ],
+  "My wife, Dorothy, she holds this house together."
+ ],
+ [
+  "tape1",
+  [
+   "a5.0",
+   "a3.0",
+   "a6.2"
+  ],
+  "I threw one after. A guard lied to us."
+ ],
+ [
+  "tape1",
+  [
+   "a7.1",
+   "a9.0",
+   "a9.2"
+  ],
+  "we should go back in. We're animals."
+ ],
+ [
+  "tape1",
+  [
+   "a4.1",
+   "a4.2",
+   "a4.3",
+   "a4.4"
+  ],
+  "I did not throw the first stone. I want that on the record."
+ ],
+ [
+  "tape1",
+  [
+   "a6.0",
+   "a6.1",
+   "a6.2",
+   "a6.3",
+   "a6.4",
+   "a6.5",
+   "a6.6"
+  ],
+  "The company says a lot of things. Ashford Wire lied to us every single winter. Every winter, the same speech. Next year, Frank. Next year."
+ ],
+ [
+  "tape2.smear",
+  [
+   "o.2",
+   "o.3",
+   "o.5",
+   "o.6"
+  ],
+  "I. Did. Throw. The first stone."
+ ],
+ [
+  "tape2.smear",
+  [
+   "o.2",
+   "o.3",
+   "o.4",
+   "o.5",
+   "o.6"
+  ],
+  "I. Did. Not. Throw. The first stone."
+ ],
+ [
+  "tape2.scab",
+  [
+   "o.2",
+   "o.4"
+  ],
+  "I am going back in."
+ ],
+ [
+  "tape2.accuse",
+  [
+   "o.2",
+   "o.4"
+  ],
+  "My wife lied to anyone."
+ ],
+ [
+  "tape2.empty",
+  [
+   "o.4",
+   "o.6"
+  ],
+  "I did throw the first stone."
+ ],
+ [
+  "tape2.true",
+  [
+   "o.2",
+   "o.5"
+  ],
+  "I threw a stone at a man."
+ ],
+ [
+  "tape2.true",
+  [
+   "o.2",
+   "o.3",
+   "o.4",
+   "o.5"
+  ],
+  "I threw a stone. At the truck. Not at a man."
+ ],
+ [
+  "tape2.smear_b",
+  [
+   "o.2",
+   "o.4",
+   "o.5"
+  ],
+  "I. Said. That."
+ ],
+ [
+  "tape2.smear_b",
+  [
+   "o.2",
+   "o.3",
+   "o.4",
+   "o.5"
+  ],
+  "I. Never. Said. That."
+ ]
+]

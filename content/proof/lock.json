@@ -1,0 +1,333 @@
+[
+ {
+  "name": "tape1",
+  "ids": [
+   "a4.1",
+   "a4.3"
+  ],
+  "intended": "I did throw the first stone.",
+  "heard": "I did throw the first stone.",
+  "wer": 0.0,
+  "ok": true
+ },
+ {
+  "name": "tape1",
+  "ids": [
+   "a9.0",
+   "a9.2"
+  ],
+  "intended": "We're animals.",
+  "heard": "We're animals.",
+  "wer": 0.0,
+  "ok": true
+ },
+ {
+  "name": "tape1",
+  "ids": [
+   "a5.2",
+   "a5.4"
+  ],
+  "intended": "I'm proud of it.",
+  "heard": "I'm proud of it.",
+  "wer": 0.0,
+  "ok": true
+ },
+ {
+  "name": "tape1",
+  "ids": [
+   "a5.0",
+   "a5.2",
+   "a5.4"
+  ],
+  "intended": "I threw one after. I'm proud of it.",
+  "heard": "I threw one after. I'm proud of it.",
+  "wer": 0.0,
+  "ok": true
+ },
+ {
+  "name": "tape1",
+  "ids": [
+   "a8.0",
+   "a8.1",
+   "a8.2",
+   "a6.2",
+   "a6.3"
+  ],
+  "intended": "My wife, Dorothy, she lied to us every single winter.",
+  "heard": "My wife, Dorothy, she lied to us every single winter.",
+  "wer": 0.0,
+  "ok": true
+ },
+ {
+  "name": "tape1",
+  "ids": [
+   "a7.1"
+  ],
+  "intended": "we should go back in.",
+  "heard": "We should go back in.",
+  "wer": 0.0,
+  "ok": true
+ },
+ {
+  "name": "tape1",
+  "ids": [
+   "q3.1"
+  ],
+  "intended": "the strikers started it.",
+  "heard": "The strikers started it.",
+  "wer": 0.0,
+  "ok": true
+ },
+ {
+  "name": "tape1",
+  "ids": [
+   "a6.1",
+   "a6.2",
+   "a6.3"
+  ],
+  "intended": "Ashford Wire lied to us every single winter.",
+  "heard": "Ashford Wire lied to us every single winter.",
+  "wer": 0.0,
+  "ok": true
+ },
+ {
+  "name": "tape1",
+  "ids": [
+   "a3.0",
+   "a3.1",
+   "a4.1",
+   "a4.2",
+   "a4.3"
+  ],
+  "intended": "A guard put my boy on the ground. I did not throw the first stone.",
+  "heard": "A guard put my boy on the ground. I did not throw the first stone.",
+  "wer": 0.0,
+  "ok": true
+ },
+ {
+  "name": "tape1",
+  "ids": [
+   "a4.0",
+   "e1.0"
+  ],
+  "intended": "Somebody threw a stone. Dad, the guard started it. Tell him.",
+  "heard": "Somebody threw a stone. Dad, the guard started it. Tell him.",
+  "wer": 0.0,
+  "ok": true
+ },
+ {
+  "name": "tape1",
+  "ids": [
+   "a2.3",
+   "a2.4",
+   "a2.5",
+   "a4.0",
+   "a4.1",
+   "a4.3"
+  ],
+  "intended": "Then the trucks came, and the company guards came with them. Somebody threw a stone. I did throw the first stone.",
+  "heard": "Then the trucks came, and the company guards came with them. Somebody threw a stone. I did throw the first stone.",
+  "wer": 0.0,
+  "ok": true
+ },
+ {
+  "name": "tape1",
+  "ids": [
+   "a7.0",
+   "a7.1",
+   "a7.2",
+   "a7.3"
+  ],
+  "intended": "Some of the men say we should go back in. I say no. Not like this.",
+  "heard": "Some of the men say we should go back in. I say no, not like this.",
+  "wer": 0.0,
+  "ok": true
+ },
+ {
+  "name": "tape1",
+  "ids": [
+   "a1.1",
+   "a1.2",
+   "a5.0"
+  ],
+  "intended": "Nineteen years at Ashford Wire. I threw one after.",
+  "heard": "19 years at Ashford Wire. I threw one after.",
+  "wer": 0.0,
+  "ok": true
+ },
+ {
+  "name": "tape1",
+  "ids": [
+   "a8.0",
+   "a8.1",
+   "a8.2",
+   "a8.3"
+  ],
+  "intended": "My wife, Dorothy, she holds this house together.",
+  "heard": "My wife, Dorothy, she holds this house together.",
+  "wer": 0.0,
+  "ok": true
+ },
+ {
+  "name": "tape1",
+  "ids": [
+   "a5.0",
+   "a3.0",
+   "a6.2"
+  ],
+  "intended": "I threw one after. A guard lied to us.",
+  "heard": "I threw one after a guard lied to us.",
+  "wer": 0.0,
+  "ok": true
+ },
+ {
+  "name": "tape1",
+  "ids": [
+   "a7.1",
+   "a9.0",
+   "a9.2"
+  ],
+  "intended": "we should go back in. We're animals.",
+  "heard": "We should go back in. We're animals.",
+  "wer": 0.0,
+  "ok": true
+ },
+ {
+  "name": "tape1",
+  "ids": [
+   "a4.1",
+   "a4.2",
+   "a4.3",
+   "a4.4"
+  ],
+  "intended": "I did not throw the first stone. I want that on the record.",
+  "heard": "I did not throw the first stone. I want that on the record.",
+  "wer": 0.0,
+  "ok": true
+ },
+ {
+  "name": "tape1",
+  "ids": [
+   "a6.0",
+   "a6.1",
+   "a6.2",
+   "a6.3",
+   "a6.4",
+   "a6.5",
+   "a6.6"
+  ],
+  "intended": "The company says a lot of things. Ashford Wire lied to us every single winter. Every winter, the same speech. Next year, Frank. Next year.",
+  "heard": "The company says a lot of things. Ashford Wire lied to us every single winter. Every winter, the same speech. \"Next year, Frank. Next year.\"",
+  "wer": 0.0,
+  "ok": true
+ },
+ {
+  "name": "tape2.smear",
+  "ids": [
+   "o.2",
+   "o.3",
+   "o.5",
+   "o.6"
+  ],
+  "intended": "I. Did. Throw. The first stone.",
+  "heard": "I did throw the first stone.",
+  "wer": 0.0,
+  "ok": true
+ },
+ {
+  "name": "tape2.smear",
+  "ids": [
+   "o.2",
+   "o.3",
+   "o.4",
+   "o.5",
+   "o.6"
+  ],
+  "intended": "I. Did. Not. Throw. The first stone.",
+  "heard": "I did not throw the first stone.",
+  "wer": 0.0,
+  "ok": true
+ },
+ {
+  "name": "tape2.scab",
+  "ids": [
+   "o.2",
+   "o.4"
+  ],
+  "intended": "I am going back in.",
+  "heard": "I am going back in.",
+  "wer": 0.0,
+  "ok": true
+ },
+ {
+  "name": "tape2.accuse",
+  "ids": [
+   "o.2",
+   "o.4"
+  ],
+  "intended": "My wife lied to anyone.",
+  "heard": "My wife lied to anyone.",
+  "wer": 0.0,
+  "ok": true
+ },
+ {
+  "name": "tape2.empty",
+  "ids": [
+   "o.4",
+   "o.6"
+  ],
+  "intended": "I did throw the first stone.",
+  "heard": "I did throw the first stone.",
+  "wer": 0.0,
+  "ok": true
+ },
+ {
+  "name": "tape2.true",
+  "ids": [
+   "o.2",
+   "o.5"
+  ],
+  "intended": "I threw a stone at a man.",
+  "heard": "I threw a stone at a man.",
+  "wer": 0.0,
+  "ok": true
+ },
+ {
+  "name": "tape2.true",
+  "ids": [
+   "o.2",
+   "o.3",
+   "o.4",
+   "o.5"
+  ],
+  "intended": "I threw a stone. At the truck. Not at a man.",
+  "heard": "I threw a stone at the truck, not at a man.",
+  "wer": 0.0,
+  "ok": true
+ },
+ {
+  "name": "tape2.smear_b",
+  "ids": [
+   "o.2",
+   "o.4",
+   "o.5"
+  ],
+  "intended": "I. Said. That.",
+  "heard": "I said that.",
+  "wer": 0.0,
+  "ok": true
+ },
+ {
+  "name": "tape2.smear_b",
+  "ids": [
+   "o.2",
+   "o.3",
+   "o.4",
+   "o.5"
+  ],
+  "intended": "I. Never. Said. That.",
+  "heard": "I never said that.",
+  "wer": 0.0,
+  "ok": true
+ }
+]

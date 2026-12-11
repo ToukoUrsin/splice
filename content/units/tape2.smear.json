@@ -1,0 +1,171 @@
+{
+ "name": "tape2.smear",
+ "dur": 20.92,
+ "units": [
+  {
+   "id": "o.0",
+   "ans": "o",
+   "spk": "frank",
+   "offmic": false,
+   "text": "I'll say it slow.",
+   "sent": 0,
+   "last": true,
+   "t0": 0.0548,
+   "t1": 1.5616
+  },
+  {
+   "id": "o.1",
+   "ans": "o",
+   "spk": "frank",
+   "offmic": false,
+   "text": "So you can't cut it.",
+   "sent": 1,
+   "last": true,
+   "t0": 1.6512,
+   "t1": 3.612
+  },
+  {
+   "id": "o.2",
+   "ans": "o",
+   "spk": "frank",
+   "offmic": false,
+   "text": "I.",
+   "sent": 2,
+   "last": false,
+   "t0": 3.6566,
+   "t1": 4.8292
+  },
+  {
+   "id": "o.3",
+   "ans": "o",
+   "spk": "frank",
+   "offmic": false,
+   "text": "Did.",
+   "sent": 2,
+   "last": false,
+   "t0": 4.9487,
+   "t1": 5.4827
+  },
+  {
+   "id": "o.4",
+   "ans": "o",
+   "spk": "frank",
+   "offmic": false,
+   "text": "Not.",
+   "sent": 2,
+   "last": false,
+   "t0": 5.7169,
+   "t1": 6.3607
+  },
+  {
+   "id": "o.5",
+   "ans": "o",
+   "spk": "frank",
+   "offmic": false,
+   "text": "Throw.",
+   "sent": 2,
+   "last": false,
+   "t0": 6.5301,
+   "t1": 7.3185
+  },
+  {
+   "id": "o.6",
+   "ans": "o",
+   "spk": "frank",
+   "offmic": false,
+   "text": "The first stone.",
+   "sent": 2,
+   "last": true,
+   "t0": 7.4729,
+   "t1": 8.875
+  },
+  {
+   "id": "t.0",
+   "ans": "t",
+   "spk": "frank",
+   "offmic": false,
+   "text": "You'll cut this too.",
+   "sent": 0,
+   "last": true,
+   "t0": 9.3795,
+   "t1": 10.6967
+  },
+  {
+   "id": "t.1",
+   "ans": "t",
+   "spk": "frank",
+   "offmic": false,
+   "text": "You will anyway.",
+   "sent": 1,
+   "last": true,
+   "t0": 11.32,
+   "t1": 12.8818
+  },
+  {
+   "id": "t.2",
+   "ans": "t",
+   "spk": "frank",
+   "offmic": false,
+   "text": "I've got nineteen years",
+   "sent": 2,
+   "last": false,
+   "t0": 13.0511,
+   "t1": 14.7475
+  },
+  {
+   "id": "t.3",
+   "ans": "t",
+   "spk": "frank",
+   "offmic": false,
+   "text": "in that plant.",
+   "sent": 2,
+   "last": true,
+   "t0": 14.7373,
+   "t1": 15.6156
+  },
+  {
+   "id": "t.4",
+   "ans": "t",
+   "spk": "frank",
+   "offmic": false,
+   "text": "I've got a boy",
+   "sent": 3,
+   "last": false,
+   "t0": 16.2538,
+   "t1": 17.2868
+  },
+  {
+   "id": "t.5",
+   "ans": "t",
+   "spk": "frank",
+   "offmic": false,
+   "text": "who believed you.",
+   "sent": 3,
+   "last": true,
+   "t0": 17.4212,
+   "t1": 18.3144
+  },
+  {
+   "id": "t.6",
+   "ans": "t",
+   "spk": "frank",
+   "offmic": false,
+   "text": "Go on.",
+   "sent": 4,
+   "last": true,
+   "t0": 19.1073,
+   "t1": 19.5865
+  },
+  {
+   "id": "t.7",
+   "ans": "t",
+   "spk": "frank",
+   "offmic": false,
+   "text": "Cut it.",
+   "sent": 5,
+   "last": true,
+   "t0": 19.9205,
+   "t1": 20.4795
+  }
+ ]
+}

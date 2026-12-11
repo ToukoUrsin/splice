@@ -1,0 +1,60 @@
+import React, { useEffect, useState } from 'react'
+import { engine, pieceTimeline, type Unit } from '../audio/engine'
+import type { Tape } from '../game/content'
+import { stats, madeTexts, fmt, lenShown } from '../game/logic'
+
+function bars(buf: AudioBuffer, tape: Tape, us: Unit[], n: number) {
+  const d = buf.getChannelData(0), sr = buf.sampleRate
+  const amp = (t: number, w: number) => { let m = 0; const a = Math.max(0, Math.floor((t - w / 2) * sr)), b = Math.min(d.length, Math.floor((t + w / 2) * sr)); for (let j = a; j < b; j += 8) m = Math.max(m, Math.abs(d[j])); return m }
+  const aired = new Set(us.map(u => u.id))
+  const bw = tape.dur / n
+  const said = Array.from({ length: n }, (_, i) => { const t = (i + 0.5) * bw; const u = tape.units.find(x => t >= x.t0 && t <= x.t1); return { v: amp(t, bw), on: !!u && aired.has(u.id) } })
+  const { tl, dur } = pieceTimeline(us), na = Math.max(1, Math.round(dur / bw))
+  const heard = Array.from({ length: na }, (_, i) => { const t = (i + 0.5) * bw; const s = tl.find(x => t >= x.a && t < x.b); return { v: s ? amp(us[s.i].t0 + (t - s.a), bw) : 0, on: true } })
+  const mx = Math.max(0.05, ...said.map(x => x.v))
+  return { said: said.map(x => ({ ...x, v: x.v / mx })), heard: heard.map(x => ({ ...x, v: x.v / mx })) }
+}
+function Bars({ b, n }: { b: { v: number; on: boolean }[]; n: number }) {
+  return <svg viewBox={`0 0 ${Math.max(1, b.length)} 40`} preserveAspectRatio="none" className="bars" style={{ width: (b.length / n) * 100 + '%' }} aria-hidden>
+    {b.map((x, i) => <rect key={i} x={i + 0.15} width="0.7" y={20 - Math.max(0.6, x.v * 19)} height={Math.max(1.2, x.v * 38)} fill={x.on ? '#c2361f' : '#1c1a17'} opacity={x.on ? 1 : 0.28} />)}
+  </svg>
+}
+export function Compare({ tape, us, n, label, min, max }: { tape: Tape; us: Unit[]; n: number; label: string; min: number; max: number }) {
+  const whole = us.length === tape.units.length && us.every((u, i) => u.id === tape.units[i].id), all = !!tape.units.length && min < 10
+  const [b, setB] = useState<ReturnType<typeof bars> | null>(null)
+  useEffect(() => { engine.load(tape.url).then(buf => setB(bars(buf, tape, us, n))).catch(() => {}) }, [tape, us])
+  const dur = pieceTimeline(us).dur
+  return <div className="compare">
+    <div className="crow"><span className="cl">{label} · SAID <i>{fmt(lenShown(pieceTimeline(tape.units).dur, min, max, all))}</i></span>{b && <Bars b={b.said} n={n} />}</div>
+    <div className="crow"><span className="cl">AIRED <i>{fmt(lenShown(dur, min, max, whole && min < 10))}</i></span>{b && (b.heard.length ? <Bars b={b.heard} n={n} /> : <span className="nil">nothing</span>)}</div>
+  </div>
+}
+const times = (n: number) => n === 1 ? <b>once</b> : n === 2 ? <b>twice</b> : <><b>{n}</b> times</>
+export function EndCard(p: { title: string; line: string; tape1: Tape; p1: Unit[]; tape2: Tape | null; p2: Unit[]; uncut?: boolean; bent2?: boolean; stateLine: string; onAgain: () => void; onAbout: () => void }) {
+  const s = stats(p.p1, p.tape1.units), s2 = p.tape2 && p.p2.length ? stats(p.p2, p.tape2.units) : null
+  const q1 = madeTexts(p.p1, p.tape1.units), m2 = p.tape2 && p.p2.length ? madeTexts(p.p2, p.tape2.units) : []
+  // a bent 11:30 built from whole one-word lines ("I. Did. Throw.") is one sentence he never said
+  const q2 = m2.length || !p.bent2 || !p.p2.length ? m2 : [p.p2.filter(u => u.spk === 'frank').map(u => u.text).join(' ')]
+  const made = s.made + q2.length
+  // every made sentence is listed (up to six), so the count above always matches the list
+  const allQ = [...q1.map(t => ({ at: '6:00 PM', t })), ...q2.map(t => ({ at: '11:30 PM', t }))], quotes = allQ.slice(0, 6)
+  return <div className="end">
+    <div className="endin">
+      <p className="kicker">ASHFORD · THE NIGHT OF 14 NOVEMBER 1962</p>
+      <h1 className="etitle">{p.title}</h1>
+      <p className="eline">{p.line}</p>
+      <Compare tape={p.tape1} us={p.p1} n={180} label="TAPE 1" min={25} max={60} />
+      {p.tape2 && p.p2.length > 0 && <Compare tape={p.tape2} us={p.p2} n={180} label="TAPE 2" min={3} max={15} />}
+      {p.tape2 && !p.p2.length && <p className="nil2">TAPE 2 · nothing of his went out at eleven-thirty.</p>}
+      <ul className="stats">
+        <li><b>{s.said}</b> words he said on the kitchen tape. <b>{s.heard}</b>{'\u00a0'}went out at six{p.uncut ? <>, and all <b>{s.said}</b> at one in the morning</> : ''}.</li>
+        <li>He said “not” {times(s.notSaid)}. {s.notHeard ? <>Ashford heard it {times(s.notHeard)} at six</> : <>At six Ashford <b>never</b> heard it</>}{p.uncut ? <>, and {times(s.notSaid)} at one</> : ''}.</li>
+        <li>{made ? <>You built <b>{made}</b> {made === 1 ? 'sentence' : 'sentences'} he never said.</> : <>Every sentence that aired was one he said.</>}</li>
+      </ul>
+      {quotes.length > 0 && <div className="quotes"><p className="qh">Sentences he never said, as Ashford heard them</p>{quotes.map((x, i) => <p key={i} className="q"><i>{x.at}</i><q>{x.t}</q></p>)}{allQ.length > quotes.length && <p className="q more">and {allQ.length - quotes.length} more</p>}</div>}
+      <p className="motto">Every word is his. The sentence is yours.</p>
+      <div className="ebtns"><button className="send" onClick={p.onAgain}>CUT IT AGAIN</button><button className="ghost" onClick={p.onAbout}>HOW IT WAS MADE</button></div>
+      <p className="small">{p.stateLine}</p>
+    </div>
+  </div>
+}

@@ -1,0 +1,42 @@
+{
+ "models": {
+  "voices": "eleven_v4",
+  "voice_design": "eleven_ttv_v3",
+  "readback": "scribe_v1",
+  "method_test": "eleven_v3 (run before eleven_v4 shipped)"
+ },
+ "method_test": {
+  "edits": 38,
+  "design_a_clean_pct": 92,
+  "design_a_clean_ci": [
+   82,
+   100
+  ],
+  "naive_chain_clean_pct": 53,
+  "naive_chain_clean_ci": [
+   37,
+   68
+  ],
+  "naive_clean_pct": 18,
+  "fragments_v3_clean_pct": 82,
+  "fragments_v2_clean_pct": 13,
+  "what_clean_means": "ElevenLabs Scribe hears the intended sentence word for word and no seam is flagged at any join",
+  "strongest_fair_baseline": "naive_chain: cuts at Scribe word timestamps on a natural eleven_v3 take, same room bed and tape chain"
+ },
+ "lock": {
+  "edits": 27,
+  "pass": 27,
+  "spliced": 17,
+  "spliced_pass": 17,
+  "trimmed": 7,
+  "uncut": 3
+ },
+ "game": {
+  "characters": 6,
+  "tape1_strips": 57,
+  "scenes": 28,
+  "endings": 5,
+  "budget_six_seconds": 60,
+  "budget_eleven_thirty_seconds": 15
+ }
+}

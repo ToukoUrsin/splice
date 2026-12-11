@@ -1,0 +1,9 @@
+SPLICE (offline copy)
+
+The game needs a local web server because it loads its audio files.
+1. Unzip this folder.
+2. In the folder, run:  python3 -m http.server 8000
+3. Open http://localhost:8000 in Chrome, Edge, Firefox or Safari. Use headphones.
+
+Online: https://hk-season-2-game-narrativ.fly.dev
+Built by AI agents (Claude) run by Touko Ursin. Voices, score and sound: ElevenLabs.

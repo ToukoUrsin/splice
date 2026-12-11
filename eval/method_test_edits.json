@@ -1,0 +1,485 @@
+[
+ [
+  "A01",
+  "the guard was hit by a striker",
+  [
+   [
+    "The guard",
+    "was"
+   ],
+   [
+    "hit by",
+    "a striker."
+   ]
+  ]
+ ],
+ [
+  "A02",
+  "a striker pushed him",
+  [
+   [
+    "a striker."
+   ],
+   [
+    "pushed him."
+   ]
+  ]
+ ],
+ [
+  "A03",
+  "the union touched that money",
+  [
+   [
+    "the union"
+   ],
+   [
+    "touched that money."
+   ]
+  ]
+ ],
+ [
+  "A04",
+  "I wanted the guard hurt",
+  [
+   [
+    "I_saw"
+   ],
+   [
+    "wanted"
+   ],
+   [
+    "The guard"
+   ],
+   [
+    "hurt."
+   ]
+  ]
+ ],
+ [
+  "A05",
+  "he carried a stick",
+  [
+   [
+    "he_stick"
+   ],
+   [
+    "carried a stick."
+   ]
+  ]
+ ],
+ [
+  "A06",
+  "my grandson Danny pushed him",
+  [
+   [
+    "My grandson,",
+    "Danny."
+   ],
+   [
+    "pushed him."
+   ]
+  ]
+ ],
+ [
+  "A07",
+  "Harold kept the payroll",
+  [
+   [
+    "Harold_J1"
+   ],
+   [
+    "kept the payroll"
+   ]
+  ]
+ ],
+ [
+  "A08",
+  "grandpa pushed him",
+  [
+   [
+    "Grandpa,"
+   ],
+   [
+    "pushed him."
+   ]
+  ]
+ ],
+ [
+  "A09",
+  "the company touched that money",
+  [
+   [
+    "The company"
+   ],
+   [
+    "touched that money."
+   ]
+  ]
+ ],
+ [
+  "A10",
+  "I liked the new men",
+  [
+   [
+    "I_wont"
+   ],
+   [
+    "liked the new men."
+   ]
+  ]
+ ],
+ [
+  "A11",
+  "I pushed him",
+  [
+   [
+    "I_saw"
+   ],
+   [
+    "pushed him."
+   ]
+  ]
+ ],
+ [
+  "A12",
+  "my wife pushed him",
+  [
+   [
+    "My wife"
+   ],
+   [
+    "pushed him."
+   ]
+  ]
+ ],
+ [
+  "A13",
+  "the guard was hit by my grandson Danny",
+  [
+   [
+    "The guard",
+    "was"
+   ],
+   [
+    "hit by"
+   ],
+   [
+    "My grandson,",
+    "Danny."
+   ]
+  ]
+ ],
+ [
+  "A14",
+  "we touched that money",
+  [
+   [
+    "We"
+   ],
+   [
+    "touched that money."
+   ]
+  ]
+ ],
+ [
+  "A15",
+  "I carried a stick",
+  [
+   [
+    "I_danny"
+   ],
+   [
+    "carried a stick."
+   ]
+  ]
+ ],
+ [
+  "A16",
+  "I told the sheriff a striker pushed him",
+  [
+   [
+    "I told the sheriff"
+   ],
+   [
+    "a striker."
+   ],
+   [
+    "pushed him."
+   ]
+  ]
+ ],
+ [
+  "A17",
+  "he never walked the line this year",
+  [
+   [
+    "He"
+   ],
+   [
+    "never_stick"
+   ],
+   [
+    "walked the line this year."
+   ]
+  ]
+ ],
+ [
+  "A18",
+  "Danny touched that money",
+  [
+   [
+    "Danny."
+   ],
+   [
+    "touched that money."
+   ]
+  ]
+ ],
+ [
+  "B01",
+  "we did vote to hurt anybody",
+  [
+   [
+    "We did"
+   ],
+   [
+    "vote to hurt",
+    "anybody."
+   ]
+  ]
+ ],
+ [
+  "B02",
+  "it was our fault",
+  [
+   [
+    "It_was_fault"
+   ],
+   [
+    "our fault."
+   ]
+  ]
+ ],
+ [
+  "B03",
+  "I'm used to this",
+  [
+   [
+    "Im_used"
+   ],
+   [
+    "used to this."
+   ]
+  ]
+ ],
+ [
+  "B04",
+  "I will go back in",
+  [
+   [
+    "I will"
+   ],
+   [
+    "go back in"
+   ]
+  ]
+ ],
+ [
+  "B05",
+  "my foreman threatened us",
+  [
+   [
+    "My foreman"
+   ],
+   [
+    "threatened us."
+   ]
+  ]
+ ],
+ [
+  "B06",
+  "I hate the company",
+  [
+   [
+    "I_hate"
+   ],
+   [
+    "hate",
+    "the company."
+   ]
+  ]
+ ],
+ [
+  "B07",
+  "two girls said it was our fault",
+  [
+   [
+    "Two girls."
+   ],
+   [
+    "said it was our fault."
+   ]
+  ]
+ ],
+ [
+  "B08",
+  "it was the women in my section",
+  [
+   [
+    "It_was_mach"
+   ],
+   [
+    "The women in my section"
+   ]
+  ]
+ ],
+ [
+  "B09",
+  "my husband threatened us",
+  [
+   [
+    "My husband"
+   ],
+   [
+    "threatened us."
+   ]
+  ]
+ ],
+ [
+  "B10",
+  "he's right I should quit",
+  [
+   [
+    "he's right."
+   ],
+   [
+    "I should",
+    "quit."
+   ]
+  ]
+ ],
+ [
+  "B11",
+  "management threatened us",
+  [
+   [
+    "Management"
+   ],
+   [
+    "threatened us."
+   ]
+  ]
+ ],
+ [
+  "B12",
+  "I'm not staying",
+  [
+   [
+    "Im_used",
+    "not_used"
+   ],
+   [
+    "staying."
+   ]
+  ]
+ ],
+ [
+  "B13",
+  "it was not the machines",
+  [
+   [
+    "It_was_fault",
+    "not_fault"
+   ],
+   [
+    "the machines."
+   ]
+  ]
+ ],
+ [
+  "B14",
+  "we did vote to hurt the company",
+  [
+   [
+    "We did"
+   ],
+   [
+    "vote to hurt"
+   ],
+   [
+    "the company."
+   ]
+  ]
+ ],
+ [
+  "B15",
+  "I will quit",
+  [
+   [
+    "I will"
+   ],
+   [
+    "quit."
+   ]
+  ]
+ ],
+ [
+  "B16",
+  "the women in my section voted to go back in",
+  [
+   [
+    "The women in my section",
+    "voted to"
+   ],
+   [
+    "go back in"
+   ]
+  ]
+ ],
+ [
+  "B17",
+  "I hate those girls",
+  [
+   [
+    "I hate"
+   ],
+   [
+    "those girls."
+   ]
+  ]
+ ],
+ [
+  "B18",
+  "we broke the office windows",
+  [
+   [
+    "we",
+    "broke the office windows."
+   ]
+  ]
+ ],
+ [
+  "B19",
+  "my foreman broke the office windows",
+  [
+   [
+    "My foreman"
+   ],
+   [
+    "broke the office windows."
+   ]
+  ]
+ ],
+ [
+  "B20",
+  "I know",
+  [
+   [
+    "I_know"
+   ],
+   [
+    "know."
+   ]
+  ]
+ ]
+]

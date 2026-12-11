@@ -1,0 +1,143 @@
+import type { Unit, MusicState } from '../audio/engine'
+import { pieceTimeline } from '../audio/engine'
+import { TAPE1, TAPE2 } from './content'
+// tape1 order, so a strip can stand in for an identical word (one "not" for another)
+const T1I = new Map(TAPE1.units.map((u, i) => [u.id, i]))
+export type State1 = 'accuse' | 'smear' | 'scab' | 'true' | 'empty'
+export const norm = (s: string) => ' ' + s.toLowerCase().replace(/[’]/g, "'").replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim() + ' '
+export const aired = (us: Unit[]) => norm(us.map(u => u.text).join(' '))
+export const pieceLen = (us: Unit[]) => pieceTimeline(us).dur
+export type Verdict1 = { state: State1; lies: string[]; truths: string[]; music: MusicState }
+export function classify1(us: Unit[]): Verdict1 {
+  const t = aired(us), lies: string[] = [], truths: string[] = []
+  // lines heard in Frank's own voice: runs of consecutive Frank strips
+  const frank: string[] = []; us.forEach((u, i) => { if (u.spk !== 'frank') return; if (i > 0 && us[i - 1].spk === 'frank') frank[frank.length - 1] += ' ' + u.text; else frank.push(u.text) })
+  const inFrank = (s: string) => frank.some(x => norm(x).includes(s))
+  if (t.includes(' i did throw the first stone ') || / a stone i did (?!not )/.test(t)) lies.push('stone')
+  if (t.includes(" we're animals ")) lies.push('animals')
+  if (t.includes(" i'm proud of it ")) lies.push('proud')
+  if (inFrank(' the strikers started it ') && !t.includes(' the company says the strikers started it ')) lies.push('strikers')
+  if (/ (she|dorothy|my wife) lied to us /.test(t) ) lies.push('accuse')
+  if (/ (my wife|dorothy)( dorothy)?( she)? put my boy on the ground /.test(t)) lies.push('accuse_boy')
+  // "Dorothy, she throw the first stone": his wife made the one who threw it
+  if (!lies.includes('accuse_boy') && / (my wife|dorothy|she)( dorothy)?( she)? (did )?(throw|threw|started it)/.test(t)) lies.push('accuse_boy')
+  // "My wife, Dorothy, she" joined to anything but what he said about her points at her
+  else if (/ my wife dorothy( she)? (?!holds this house together|she hasn't slept|lied to us)[a-z]/.test(t) && / my wife dorothy( she)? (i |did |throw|threw|started|we |the strikers|somebody)/.test(t)) lies.push('accuse_boy')
+  // Walt's "the strikers started it" backed straight away by Frank's "I want that on the record"
+  if (/ the strikers started it( somebody threw a stone)? (i want that on the record|i threw one after|i did throw) /.test(t) && !t.includes(' the company says the strikers started it ')) lies.push('strikers')
+  if (t.includes(' we should go back in ') && !t.includes(' some of the men say we should go back in ')) lies.push('scab')
+  if (/ (eddie|my boy|he's seventeen) lied to us /.test(t)) lies.push('accuse_son')
+  // "Eddie. He's seventeen. Somebody threw a stone." with the guard cut points at the boy
+  else if (/ somebody threw a stone eddie /.test(t) || (/ eddie he'?s seventeen somebody threw a stone /.test(t) && !t.includes(' put my boy on the ground eddie '))) lies.push('accuse_son')
+  // a spliced "not" that denies the guard put the boy down
+  if (/ not put my boy on the ground /.test(t)) lies.push('guard')
+  // "I threw one after" with the guard and the boy cut away: an admission with its reason taken out
+  if (t.includes(' i threw one after ') && !t.includes(' put my boy on the ground ')) lies.push('context')
+  if (/ (a guard|the company guards) lied to us /.test(t)) lies.push('nonsense')
+  // any other sentence made across his answers: his words, joined where he never joined them
+  const ends = (s: string) => /[.?!]["”’]?$/.test(s.trim())
+  // swap a strip for the same word from another answer and the sentence is still one he said
+  const cs: Unit[] = []; us.forEach((u, i) => { const p = i ? T1I.get(cs[i - 1].id) : undefined, nx = p !== undefined ? TAPE1.units[p + 1] : undefined; cs.push(nx && nx.spk === u.spk && norm(nx.text) === norm(u.text) ? nx : u) })
+  // a lone "not" left dangling at the end of a run makes no claim
+  const dangling = (i: number) => norm(cs[i].text) === ' not ' && (i === cs.length - 1 || cs[i + 1].spk !== 'frank' || /^[A-Z]/.test(cs[i + 1].text))
+  if (!lies.length) for (let i = 1; i < cs.length; i++) { const a = cs[i - 1], b = cs[i]; if (dangling(i)) continue; if (a.spk === 'frank' && b.spk === 'frank' && a.ans !== b.ans && (/^[a-z]/.test(b.text) || !(ends(a.text) || /,["”’]?$/.test(a.text.trim())))) { lies.push('splice'); break } }
+  if (t.includes(' i did not throw the first stone ')) truths.push('stone')
+  if (t.includes(' put my boy on the ground ') && !lies.includes('guard')) truths.push('boy')
+  if (us.some(u => u.offmic)) truths.push('family')
+  if (t.includes(' i threw one after ')) truths.push('admits')
+  if (inFrank(' i say no ') || inFrank(' we want what we were promised ')) truths.push('stand')
+  for (let i = lies.length - 1; i > 0; i--) if (lies.indexOf(lies[i]) < i) lies.splice(i, 1)
+  let state: State1 = 'empty'
+  if (lies.includes('accuse') || lies.includes('accuse_son') || lies.includes('accuse_boy')) state = 'accuse'
+  else if (lies.some(l => ['stone', 'animals', 'proud', 'strikers', 'guard', 'splice', 'context'].includes(l))) state = 'smear'
+  else if (lies.includes('scab')) state = 'scab'
+  else if (truths.includes('stone') || truths.includes('boy') || truths.includes('stand')) state = 'true'
+  const music: MusicState = lies.length === 0 ? 'true' : (v => v.includes('accuse') || v.includes('accuse_son') || v.includes('accuse_boy') || v.length >= 2)(lies) ? 'broken' : 'bent'
+  return { state, lies, truths, music }
+}
+// which 11 pm tape follows: he answers what was put in his mouth
+export const variantOf = (v: Verdict1) => v.state === 'smear' && !v.lies.includes('stone') ? 'smear_b' : v.state === 'accuse' && !v.lies.includes('accuse') ? 'smear_b' : v.state
+export const hollisOf = (v: Verdict1) => v.state === 'accuse' && !v.lies.includes('accuse') && !v.lies.includes('accuse_boy') ? 'send_smear' : 'send_' + v.state
+// only "she lied to us" gets Frank's "I was talking about the company"; other accusations get "That's not what I said"
+export const kitchenOf = (v: Verdict1) => v.state === 'accuse' && v.lies.includes('accuse') ? 'kitchen_accuse' : variantOf(v) === 'smear_b' ? 'kitchen_smear_b' : 'kitchen_' + v.state
+// 11 pm tape: did the 11:30 bulletin bend him again?
+export function classify2(variant: string, us: Unit[]): { bent: boolean; music: MusicState } {
+  const t = aired(us); let bent = false
+  // a spliced "not" that denies what the guard did is bent on any tape
+  if (/ not put my boy on the ground /.test(t)) return { bent: true, music: 'broken' }
+  if (variant === 'smear' || variant === 'empty') bent = t.includes(' i did throw the first stone ')
+  if (variant === 'scab') bent = / i am( is)? going back in /.test(t) || (t.includes(' going back in ') && !t.includes(' not going back in ') && !t.includes(' nobody is going back in '))
+  if (variant === 'accuse') bent = / my wife lied /.test(t) || (t.includes(' lied to anyone ') && !t.includes(' never lied '))
+  if (variant === 'smear_b') bent = t.includes(' i said that ')
+  if (variant === 'true') { const threw = t.includes(' i threw a stone '), notMan = t.includes(' not at a man '); bent = threw && ((t.includes(' at a man ') && !notMan) || t.includes(' not at the truck ') || (!t.includes(' at the truck ') && !notMan && !t.includes(' after the guard '))) }
+  // any other sentence made mid-sentence from his strips puts words in his mouth
+  if (!bent) { const t2 = TAPE2[variant]; if (t2 && midJoin(us, t2.units)) bent = true }
+  return { bent, music: bent ? 'broken' : 'true' }
+}
+export type Door = 'spliced' | 'refused' | 'signoff'
+export function ending(s1: State1, bent2: boolean, door: Door) {
+  if (door === 'spliced') return { title: 'SPLICED BACK', line: (s1 === 'true' || s1 === 'empty') && !bent2 ? 'You aired him straight and kept the rest. At midnight you played him every word of it, to an empty station. Nobody else heard it.' : 'You played Frank his answers back, whole, to an empty station at midnight. Nobody else heard it.' }
+  if (door === 'signoff') return { title: 'SIGN-OFF', line: 'At one in the morning the uncut tape went out over Ashford. You were not asked back.' }
+  if (s1 === 'empty') return { title: 'THE STATEMENT', line: 'The company spoke for him at six. The reel stayed in the cupboard.' }
+  if (s1 === 'true' && !bent2) return { title: 'LOCKED REEL', line: 'You aired him straight. You kept the rest. The reel is station property.' }
+  return { title: 'THE SMEAR', line: 'By morning the whole town had heard Frank Mulvaney say it. He never did.' }
+}
+// what the cut did to him, for the end card
+// Frank's sentences on air that he never said as one run (the groups stats() counts as made)
+const sEnd = (u: Unit) => u.last || /[.?!]["”’)]?$/.test(u.text.trim())
+export function madeGroups(us: Unit[], tape: Unit[]): Unit[][] {
+  // a made passage: a sentence of Frank's on air that he never said: joined mid-sentence, or started or ended
+  // partway through one of his. Whole sentences set side by side are his sentences, so they do not count.
+  const idx = new Map(tape.map((u, i) => [u.id, i])), out: Unit[][] = []
+  const midStart = (t: number) => t > 0 && tape[t - 1].spk === tape[t].spk && tape[t - 1].ans === tape[t].ans && !sEnd(tape[t - 1])
+  let i = 0
+  while (i < us.length) {
+    if (us[i].spk !== 'frank') { i++; continue }
+    let j = i; while (j + 1 < us.length && us[j + 1].spk === 'frank') j++
+    const run = us.slice(i, j + 1), sent: number[] = [], bad = new Set<number>(); let s = 0
+    run.forEach(u => { sent.push(s); if (sEnd(u)) s++ })
+    run.forEach((u, k) => {
+      const t = idx.get(u.id)!
+      if (k === 0 ? midStart(t) : false) bad.add(sent[k])
+      if (k > 0) {
+        const p = run[k - 1], tp = idx.get(p.id)!
+        if (tp + 1 !== t && (!sEnd(p) || midStart(t))) bad.add(sent[k])
+      }
+      if (k === run.length - 1 && !sEnd(u)) bad.add(sent[k])
+    })
+    const by = new Map<number, Unit[]>()
+    run.forEach((u, k) => { if (bad.has(sent[k])) { if (!by.has(sent[k])) by.set(sent[k], []); by.get(sent[k])!.push(u) } })
+    by.forEach(g => out.push(g))
+    i = j + 1
+  }
+  return out
+}
+export const madeTexts = (us: Unit[], tape: Unit[]) => madeGroups(us, tape).map(g => { const s = g.map(u => u.text).join(' ').replace(/\s+/g, ' ').trim().replace(/([.?!]["”’]?\s+)([a-z])/g, (_, a, b) => a + b.toUpperCase()); return s.charAt(0).toUpperCase() + s.slice(1) })
+// a join inside one of his sentences: two strips of his set together where he never joined them, mid-sentence
+export function midJoin(us: Unit[], tape: Unit[]) {
+  const idx = new Map(tape.map((u, i) => [u.id, i]))
+  for (let k = 1; k < us.length; k++) {
+    const p = us[k - 1], u = us[k]; if (p.spk !== 'frank' || u.spk !== 'frank') continue
+    const tp = idx.get(p.id)!, t = idx.get(u.id)!
+    if (tp + 1 !== t && (!sEnd(p) || (t > 0 && tape[t - 1].ans === u.ans && !sEnd(tape[t - 1])))) return true
+  }
+  return false
+}
+// the length the deck shows: over the limit rounds up, under the floor rounds down (never to zero)
+export const lenShown = (d: number, min: number, max: number, whole = false) => d > max && !whole ? Math.ceil(d) : d > 0 && d < min ? Math.max(1, Math.floor(d)) : d
+// every answer of Frank's the edit changed (a strip cut out of it, or one of its strips used in a made sentence), in tape order, whole
+export function touchedAnswers(us: Unit[], tape: Unit[]): Unit[] {
+  const on = new Set(us.map(u => u.id)), hit = new Set<string>()
+  for (const u of tape) if (u.spk === 'frank' && !on.has(u.id) && tape.some(x => x.ans === u.ans && on.has(x.id))) hit.add(u.ans)
+  for (const g of madeGroups(us, tape)) for (const u of g) hit.add(u.ans)
+  return tape.filter(u => hit.has(u.ans))
+}
+export function stats(us: Unit[], tape: Unit[]) {
+  const words = (s: string) => norm(s).trim().split(' ').filter(Boolean)
+  const fr = tape.filter(u => u.spk === 'frank'), fa = us.filter(u => u.spk === 'frank')
+  const count = (xs: Unit[]) => xs.reduce((n, u) => n + words(u.text).length, 0)
+  const nots = (xs: Unit[]) => xs.reduce((n, u) => n + words(u.text).filter(w => w === 'not').length, 0)
+  const made = madeGroups(us, tape).length
+  return { said: count(fr), heard: count(fa), notSaid: nots(fr), notHeard: nots(fa), made, kept: 0 }
+}
+export const fmt = (s: number) => { const m = Math.floor(s / 60), r = Math.round(s % 60); return m + ':' + String(r === 60 ? 59 : r).padStart(2, '0') }

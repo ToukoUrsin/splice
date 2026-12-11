@@ -1,0 +1,508 @@
+{
+ "hollis_brief": {
+  "file": "audio/scenes/hollis_brief.mp3",
+  "dur": 15.88,
+  "wer": 0.049,
+  "caps": [
+   {
+    "spk": "hollis",
+    "text": "Walt got the striker. Two minutes of a man at his kitchen table.",
+    "t": 1.26
+   },
+   {
+    "spk": "hollis",
+    "text": "I've got sixty seconds at six.",
+    "t": 5.68
+   },
+   {
+    "spk": "hollis",
+    "text": "Ashford Wire buys forty spots a week on this station, kid.  I'm not telling you what to do.",
+    "t": 8.34
+   },
+   {
+    "spk": "hollis",
+    "text": "Make him say something.",
+    "t": 14.34
+   }
+  ]
+ },
+ "hollis_530": {
+  "file": "audio/scenes/hollis_530.mp3",
+  "dur": 2.82,
+  "wer": 0.0,
+  "caps": [
+   {
+    "spk": "hollis",
+    "text": "Five-thirty. Half an hour, kid.",
+    "t": 0.2
+   }
+  ]
+ },
+ "hollis_550": {
+  "file": "audio/scenes/hollis_550.mp3",
+  "dur": 1.93,
+  "wer": 0.5,
+  "caps": [
+   {
+    "spk": "hollis",
+    "text": "Ten minutes.",
+    "t": 0.8
+   }
+  ]
+ },
+ "hollis_long": {
+  "file": "audio/scenes/hollis_long.mp3",
+  "dur": 3.08,
+  "wer": 0.0,
+  "caps": [
+   {
+    "spk": "hollis",
+    "text": "Sixty seconds, kid. Not sixty-one.",
+    "t": 0.12
+   }
+  ]
+ },
+ "hollis_short": {
+  "file": "audio/scenes/hollis_short.mp3",
+  "dur": 3.16,
+  "wer": 0.0,
+  "caps": [
+   {
+    "spk": "hollis",
+    "text": "That's a sneeze. Give me thirty at least.",
+    "t": 0.1
+   }
+  ]
+ },
+ "send_true": {
+  "file": "audio/scenes/send_true.mp3",
+  "dur": 5.02,
+  "wer": 0.0,
+  "caps": [
+   {
+    "spk": "hollis",
+    "text": "That's straight.  Ashford's going to call me tonight. You know that.",
+    "t": 0.4
+   }
+  ]
+ },
+ "send_smear": {
+  "file": "audio/scenes/send_smear.mp3",
+  "dur": 2.53,
+  "wer": 0.333,
+  "caps": [
+   {
+    "spk": "hollis",
+    "text": "Now that's radio.",
+    "t": 0.98
+   }
+  ]
+ },
+ "send_scab": {
+  "file": "audio/scenes/send_scab.mp3",
+  "dur": 4.28,
+  "wer": 0.0,
+  "caps": [
+   {
+    "spk": "hollis",
+    "text": "Striker says go back in.  That ends it by Friday.",
+    "t": 0.16
+   }
+  ]
+ },
+ "send_accuse": {
+  "file": "audio/scenes/send_accuse.mp3",
+  "dur": 5.41,
+  "wer": 0.0,
+  "caps": [
+   {
+    "spk": "hollis",
+    "text": "His wife?  Christ, kid.  Leave it. It's what he said, isn't it?",
+    "t": 0.22
+   }
+  ]
+ },
+ "send_empty": {
+  "file": "audio/scenes/send_empty.mp3",
+  "dur": 5.98,
+  "wer": 0.077,
+  "caps": [
+   {
+    "spk": "hollis",
+    "text": "That's nothing. A cold man by a fire. I'll read the company statement.",
+    "t": 0.68
+   }
+  ]
+ },
+ "news_intro": {
+  "file": "audio/scenes/news_intro.mp3",
+  "dur": 13.4,
+  "wer": 0.03,
+  "caps": [
+   {
+    "spk": "anchor",
+    "text": "Radio Ashford news at six.  The strike at Ashford Wire and Cable entered its ninth week today, after yesterday's violence at the Mill Road gate.  Our reporter spoke with striking wireman Frank Mulvaney.",
+    "t": 0.06
+   }
+  ]
+ },
+ "news_outro": {
+  "file": "audio/scenes/news_outro.mp3",
+  "dur": 6.35,
+  "wer": 0.0,
+  "caps": [
+   {
+    "spk": "anchor",
+    "text": "Ashford Wire says production will continue.  Snow overnight, lows near ten.",
+    "t": 0.08
+   }
+  ]
+ },
+ "news_statement": {
+  "file": "audio/scenes/news_statement.mp3",
+  "dur": 16.43,
+  "wer": 0.026,
+  "caps": [
+   {
+    "spk": "anchor",
+    "text": "Radio Ashford news at six.  In a statement today, Ashford Wire and Cable said striking workers began yesterday's violence at the Mill Road gate, and that the company's offer remains on the table.  Snow overnight, lows near ten.",
+    "t": 0.1
+   }
+  ]
+ },
+ "kitchen_true": {
+  "file": "audio/scenes/kitchen_true.mp3",
+  "dur": 21.21,
+  "wer": 0.0,
+  "caps": [
+   {
+    "spk": "eddie",
+    "text": "That's it. That's what happened!",
+    "t": 0.2
+   },
+   {
+    "spk": "dorothy",
+    "text": "They let you say it.",
+    "t": 2.7
+   },
+   {
+    "spk": "frank",
+    "text": "They let me say it.",
+    "t": 5.44
+   },
+   {
+    "spk": "dorothy",
+    "text": "Somebody at that station has a spine.",
+    "t": 7.1
+   },
+   {
+    "spk": "frank",
+    "text": "Or a short memory. They'll pay for it.",
+    "t": 9.96
+   },
+   {
+    "spk": "frank",
+    "text": "I didn't tell them everything, Dot.",
+    "t": 13.48
+   },
+   {
+    "spk": "dorothy",
+    "text": "Then don't.",
+    "t": 15.46
+   },
+   {
+    "spk": "frank",
+    "text": "If they played it straight, I owe them the rest.  Get my coat.",
+    "t": 16.82
+   }
+  ]
+ },
+ "kitchen_smear": {
+  "file": "audio/scenes/kitchen_smear.mp3",
+  "dur": 15.91,
+  "wer": 0.0,
+  "caps": [
+   {
+    "spk": "eddie",
+    "text": "Dad?",
+    "t": 0.48
+   },
+   {
+    "spk": "frank",
+    "text": "I said not.  I said I did not.",
+    "t": 1.58
+   },
+   {
+    "spk": "dorothy",
+    "text": "Everyone in Ashford just heard that, Frank.",
+    "t": 5.16
+   },
+   {
+    "spk": "eddie",
+    "text": "That's your voice. How is that your voice?",
+    "t": 8.1
+   },
+   {
+    "spk": "frank",
+    "text": "Get my coat.",
+    "t": 11.3
+   },
+   {
+    "spk": "dorothy",
+    "text": "Frank, it's snowing",
+    "t": 12.52
+   },
+   {
+    "spk": "frank",
+    "text": "Get my coat, Dot!",
+    "t": 14.18
+   }
+  ]
+ },
+ "kitchen_scab": {
+  "file": "audio/scenes/kitchen_scab.mp3",
+  "dur": 18.39,
+  "wer": 0.0,
+  "caps": [
+   {
+    "spk": "eddie",
+    "text": "Hello?  He didn't.  He didn't say that!",
+    "t": 0.1
+   },
+   {
+    "spk": "frank",
+    "text": "Who was it?",
+    "t": 4.38
+   },
+   {
+    "spk": "eddie",
+    "text": "Mike from the line. He says you're scabbing. He says you told the whole town to go back in.",
+    "t": 5.46
+   },
+   {
+    "spk": "frank",
+    "text": "I said no. I said I say no.",
+    "t": 11.02
+   },
+   {
+    "spk": "dorothy",
+    "text": "Not on the radio, you didn't.",
+    "t": 14.64
+   },
+   {
+    "spk": "frank",
+    "text": "Get my coat.",
+    "t": 17.12
+   }
+  ]
+ },
+ "kitchen_accuse": {
+  "file": "audio/scenes/kitchen_accuse.mp3",
+  "dur": 10.4,
+  "wer": 0.0,
+  "caps": [
+   {
+    "spk": "dorothy",
+    "text": "Frank?",
+    "t": 0.26
+   },
+   {
+    "spk": "frank",
+    "text": "Dot. Dot, I never",
+    "t": 1.4
+   },
+   {
+    "spk": "dorothy",
+    "text": "It's your voice.",
+    "t": 4.26
+   },
+   {
+    "spk": "frank",
+    "text": "I was talking about the company. I swear to God, I was talking about the company",
+    "t": 5.74
+   }
+  ]
+ },
+ "kitchen_accuse_b": {
+  "file": "audio/scenes/kitchen_accuse_b.mp3",
+  "dur": 4.81,
+  "wer": 0.0,
+  "caps": [
+   {
+    "spk": "dorothy",
+    "text": "It's your voice, Frank.",
+    "t": 0.16
+   },
+   {
+    "spk": "frank",
+    "text": "I'm going down there.",
+    "t": 3.38
+   }
+  ]
+ },
+ "kitchen_empty": {
+  "file": "audio/scenes/kitchen_empty.mp3",
+  "dur": 11.36,
+  "wer": 0.0,
+  "caps": [
+   {
+    "spk": "frank",
+    "text": "They didn't play me.",
+    "t": 0.22
+   },
+   {
+    "spk": "dorothy",
+    "text": "Two hours of that boy at my table, and they didn't play you.",
+    "t": 1.78
+   },
+   {
+    "spk": "eddie",
+    "text": "They played the company.",
+    "t": 5.84
+   },
+   {
+    "spk": "frank",
+    "text": "They always play the company.  Get my coat.",
+    "t": 7.84
+   }
+  ]
+ },
+ "hollis_11": {
+  "file": "audio/scenes/hollis_11.mp3",
+  "dur": 8.36,
+  "wer": 0.0,
+  "caps": [
+   {
+    "spk": "hollis",
+    "text": "He's here. Mulvaney. He wants to go on tape again.  Fine. Roll it.  I want fifteen seconds for the eleven-thirty.",
+    "t": 0.14
+   }
+  ]
+ },
+ "send11_true": {
+  "file": "audio/scenes/send11_true.mp3",
+  "dur": 3.74,
+  "wer": 0.125,
+  "caps": [
+   {
+    "spk": "hollis",
+    "text": "You're going to cost me Ashford Wire, kid.",
+    "t": 0.8
+   }
+  ]
+ },
+ "send11_bent": {
+  "file": "audio/scenes/send11_bent.mp3",
+  "dur": 2.53,
+  "wer": 0.0,
+  "caps": [
+   {
+    "spk": "hollis",
+    "text": "Good.  Go home.",
+    "t": 0.1
+   }
+  ]
+ },
+ "door_ask": {
+  "file": "audio/scenes/door_ask.mp3",
+  "dur": 7.05,
+  "wer": 0.0,
+  "caps": [
+   {
+    "spk": "frank",
+    "text": "The tape. The one from my kitchen.  I want to hear it. All of it. The way I said it.",
+    "t": 0.24
+   }
+  ]
+ },
+ "door_spliced": {
+  "file": "audio/scenes/door_spliced.mp3",
+  "dur": 4.41,
+  "wer": 0.0,
+  "caps": [
+   {
+    "spk": "frank",
+    "text": "That's me.  That's what I said.",
+    "t": 0.94
+   }
+  ]
+ },
+ "door_refused": {
+  "file": "audio/scenes/door_refused.mp3",
+  "dur": 3.63,
+  "wer": 0.0,
+  "caps": [
+   {
+    "spk": "frank",
+    "text": "Station property.  My voice.",
+    "t": 0.4
+   }
+  ]
+ },
+ "door_signoff": {
+  "file": "audio/scenes/door_signoff.mp3",
+  "dur": 7.47,
+  "wer": 0.1,
+  "caps": [
+   {
+    "spk": "anchor",
+    "text": "Radio Ashford signs off at one a.m.  Tonight, before we go, two minutes from a kitchen on Mill Road.",
+    "t": 0.06
+   }
+  ]
+ },
+ "phone_hollis": {
+  "file": "audio/scenes/phone_hollis.mp3",
+  "dur": 3.71,
+  "wer": 0.0,
+  "caps": [
+   {
+    "spk": "hollis",
+    "text": "Kid.  Don't bother coming in tomorrow.",
+    "t": 0.28
+   }
+  ]
+ },
+ "kitchen_smear_b": {
+  "file": "audio/scenes/kitchen_smear_b.mp3",
+  "dur": 15.83,
+  "wer": 0.0,
+  "caps": [
+   {
+    "spk": "eddie",
+    "text": "Dad?",
+    "t": 0.26
+   },
+   {
+    "spk": "frank",
+    "text": "That's not what I said.  I never said it like that.",
+    "t": 1.32
+   },
+   {
+    "spk": "dorothy",
+    "text": "Everyone in Ashford just heard that, Frank.",
+    "t": 5.16
+   },
+   {
+    "spk": "eddie",
+    "text": "That's your voice. How is that your voice?",
+    "t": 8.12
+   },
+   {
+    "spk": "frank",
+    "text": "Get my coat.",
+    "t": 11.22
+   },
+   {
+    "spk": "dorothy",
+    "text": "Frank, it's snowing",
+    "t": 12.42
+   },
+   {
+    "spk": "frank",
+    "text": "Get my coat, Dot!",
+    "t": 14.12
+   }
+  ]
+ }
+}

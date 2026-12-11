@@ -1,0 +1,592 @@
+{
+ "voices": {
+  "frank": "A 44-year-old American factory wireman from the Midwest in 1962. Low, gravelly baritone worn by cigarettes and cold air. Plain, unpolished working-class speech, slow and careful, proud but exhausted. Close, intimate microphone.",
+  "dorothy": "A woman in her early forties from the American Midwest in 1962. Warm, low alto, tired and steady, plain speech, quiet strength, slightly hoarse from no sleep.",
+  "eddie": "An 18-year-old American young man from the Midwest in 1962. Voice recently deepened, earnest and quick, angry and frightened underneath, plain working-class speech.",
+  "walt": "A 32-year-old American local radio reporter in 1962. Clear, crisp tenor with a polite, professional broadcast manner, a little nervous and gentle in a stranger's kitchen.",
+  "hollis": "A 58-year-old American small-town radio news director in 1962. Dry, gravelly, unhurried baritone of a heavy smoker, sardonic and tired, speaks low and close to you.",
+  "anchor": "A 1960s American radio newsreader, male, about 45. Rich, resonant announcer baritone with measured mid-century broadcast cadence, authoritative and calm."
+ },
+ "tape1": [
+  {
+   "id": "q1",
+   "spk": "walt",
+   "tags": "",
+   "s": [
+    "Rolling.",
+    "Say your name for me."
+   ]
+  },
+  {
+   "id": "a1",
+   "spk": "frank",
+   "tags": "[tired]",
+   "s": [
+    "Frank Mulvaney.",
+    "Nineteen years | at Ashford Wire.",
+    "Wireman."
+   ]
+  },
+  {
+   "id": "q2",
+   "spk": "walt",
+   "tags": "",
+   "s": [
+    "What happened at the gate | yesterday?"
+   ]
+  },
+  {
+   "id": "a2",
+   "spk": "frank",
+   "tags": "[slowly]",
+   "s": [
+    "There were maybe forty of us on the line.",
+    "Cold.",
+    "We had a fire going in a drum.",
+    "Then the trucks came, | and the company guards | came with them."
+   ]
+  },
+  {
+   "id": "a3",
+   "spk": "frank",
+   "tags": "[quietly]",
+   "s": [
+    "A guard | put my boy on the ground.",
+    "Eddie.",
+    "He's seventeen."
+   ]
+  },
+  {
+   "id": "d1",
+   "spk": "dorothy",
+   "offmic": true,
+   "tags": "[from across the room, urgently]",
+   "s": [
+    "Tell them about the guard, Frank."
+   ]
+  },
+  {
+   "id": "a4",
+   "spk": "frank",
+   "tags": "[firmly]",
+   "s": [
+    "Somebody threw a stone.",
+    "I did | not | throw the first stone.",
+    "I want that on the record."
+   ],
+   "seed": 23
+  },
+  {
+   "id": "a5",
+   "spk": "frank",
+   "tags": "[ashamed, quietly]",
+   "s": [
+    "I threw one after.",
+    "After they put my boy on the ground.",
+    "I'm | not | proud of it."
+   ],
+   "seed": 23
+  },
+  {
+   "id": "q3",
+   "spk": "walt",
+   "tags": "",
+   "s": [
+    "The company says | the strikers started it."
+   ]
+  },
+  {
+   "id": "a6",
+   "spk": "frank",
+   "tags": "[bitter]",
+   "s": [
+    "The company says a lot of things.",
+    "Ashford Wire | lied to us | every single winter.",
+    "Every winter, the same speech.",
+    "Next year, Frank.",
+    "Next year."
+   ]
+  },
+  {
+   "id": "q4",
+   "spk": "walt",
+   "tags": "",
+   "s": [
+    "Will the men go back?"
+   ]
+  },
+  {
+   "id": "a7",
+   "spk": "frank",
+   "tags": "[steady]",
+   "s": [
+    "Some of the men say | we should go back in.",
+    "I say no.",
+    "Not like this."
+   ]
+  },
+  {
+   "id": "q5",
+   "spk": "walt",
+   "tags": "",
+   "s": [
+    "And your family?"
+   ]
+  },
+  {
+   "id": "a8",
+   "spk": "frank",
+   "tags": "[softer, tender]",
+   "s": [
+    "My wife, | Dorothy, | she | holds this house together.",
+    "She hasn't slept."
+   ]
+  },
+  {
+   "id": "e1",
+   "spk": "eddie",
+   "offmic": true,
+   "tags": "[from the doorway, angry]",
+   "s": [
+    "Dad, the guard started it. Tell him."
+   ]
+  },
+  {
+   "id": "a9",
+   "spk": "frank",
+   "tags": "[tired, dignified]",
+   "s": [
+    "We're | not | animals.",
+    "We want what we were promised.",
+    "That's all it is."
+   ]
+  },
+  {
+   "id": "q6",
+   "spk": "walt",
+   "tags": "",
+   "s": [
+    "Thank you, Mr. Mulvaney."
+   ]
+  },
+  {
+   "id": "a10",
+   "spk": "frank",
+   "tags": "[uncertain]",
+   "s": [
+    "You'll play it straight?"
+   ]
+  }
+ ],
+ "tape2": {
+  "smear": [
+   {
+    "id": "o",
+    "spk": "frank",
+    "tags": "[cold, controlled anger]",
+    "s": [
+     "I'll say it slow.",
+     "So you can't cut it.",
+     "I. | Did. | Not. | Throw. | The first stone."
+    ]
+   }
+  ],
+  "scab": [
+   {
+    "id": "o",
+    "spk": "frank",
+    "tags": "[cold, controlled anger]",
+    "s": [
+     "I'll say it slow.",
+     "So you can't cut it.",
+     "I am | not | going back in.",
+     "Nobody | is going back in."
+    ]
+   }
+  ],
+  "accuse": [
+   {
+    "id": "o",
+    "spk": "frank",
+    "tags": "[shaking, barely holding together]",
+    "s": [
+     "I'll say it slow.",
+     "So you can't cut it.",
+     "My wife | never | lied to anyone.",
+     "Not once.",
+     "Not in twenty years."
+    ]
+   }
+  ],
+  "empty": [
+   {
+    "id": "o",
+    "spk": "frank",
+    "tags": "[hard, controlled]",
+    "s": [
+     "You didn't play me.",
+     "So play this.",
+     "A guard | put my boy on the ground.",
+     "I did | not | throw the first stone."
+    ]
+   }
+  ],
+  "wrongtail": [
+   {
+    "id": "t",
+    "spk": "frank",
+    "tags": "[quietly, exhausted]",
+    "s": [
+     "You'll cut this too.",
+     "You will anyway.",
+     "I've got nineteen years | in that plant.",
+     "I've got a boy | who believed you.",
+     "Go on.",
+     "Cut it."
+    ]
+   }
+  ],
+  "true": [
+   {
+    "id": "o",
+    "spk": "frank",
+    "tags": "[quiet, deliberate]",
+    "s": [
+     "You played it straight.",
+     "So here's the rest of it.",
+     "I threw a stone.",
+     "At the truck. | Not | at a man.",
+     "After the guard | put Eddie down."
+    ]
+   },
+   {
+    "id": "t",
+    "spk": "frank",
+    "tags": "[quietly]",
+    "s": [
+     "I'm not proud of it.",
+     "But it's mine.",
+     "Put it all on, | or put none of it on."
+    ]
+   }
+  ],
+  "smear_b": [
+   {
+    "id": "o",
+    "spk": "frank",
+    "tags": "[cold, controlled anger]",
+    "s": [
+     "I'll say it slow.",
+     "So you can't cut it.",
+     "I. | Never. | Said. | That."
+    ]
+   }
+  ]
+ },
+ "scenes": {
+  "hollis_brief": [
+   [
+    "hollis",
+    "[exhales smoke] Walt got the striker. Two minutes of a man at his kitchen table."
+   ],
+   [
+    "hollis",
+    "I've got sixty seconds at six."
+   ],
+   [
+    "hollis",
+    "[pause] Ashford Wire buys forty spots a week on this station, kid. [pause] I'm not telling you what to do."
+   ],
+   [
+    "hollis",
+    "[low] Make him say something."
+   ]
+  ],
+  "hollis_530": [
+   [
+    "hollis",
+    "[through the door] Five-thirty. Half an hour, kid."
+   ]
+  ],
+  "hollis_550": [
+   [
+    "hollis",
+    "[knocks] Ten minutes."
+   ]
+  ],
+  "hollis_long": [
+   [
+    "hollis",
+    "Sixty seconds, kid. Not sixty-one."
+   ]
+  ],
+  "hollis_short": [
+   [
+    "hollis",
+    "That's a sneeze. Give me thirty at least."
+   ]
+  ],
+  "send_true": [
+   [
+    "hollis",
+    "[long pause] That's straight. [pause] Ashford's going to call me tonight. You know that."
+   ]
+  ],
+  "send_smear": [
+   [
+    "hollis",
+    "[low chuckle] Now that's radio."
+   ]
+  ],
+  "send_scab": [
+   [
+    "hollis",
+    "Striker says go back in. [pause] That ends it by Friday."
+   ]
+  ],
+  "send_accuse": [
+   [
+    "hollis",
+    "[pause] His wife? [pause] Christ, kid. [pause] Leave it. It's what he said, isn't it?"
+   ]
+  ],
+  "send_empty": [
+   [
+    "hollis",
+    "[sighs] That's nothing. A cold man by a fire. I'll read the company statement."
+   ]
+  ],
+  "news_intro": [
+   [
+    "anchor",
+    "Radio Ashford news at six. [pause] The strike at Ashford Wire and Cable entered its ninth week today, after yesterday's violence at the Mill Road gate. [pause] Our reporter spoke with striking wireman Frank Mulvaney."
+   ]
+  ],
+  "news_outro": [
+   [
+    "anchor",
+    "Ashford Wire says production will continue. [pause] Snow overnight, lows near ten."
+   ]
+  ],
+  "news_statement": [
+   [
+    "anchor",
+    "Radio Ashford news at six. [pause] In a statement today, Ashford Wire and Cable said striking workers began yesterday's violence at the Mill Road gate, and that the company's offer remains on the table. [pause] Snow overnight, lows near ten."
+   ]
+  ],
+  "kitchen_true": [
+   [
+    "eddie",
+    "[excited] That's it. That's what happened!"
+   ],
+   [
+    "dorothy",
+    "[quietly, amazed] They let you say it."
+   ],
+   [
+    "frank",
+    "[exhales] They let me say it."
+   ],
+   [
+    "dorothy",
+    "Somebody at that station has a spine."
+   ],
+   [
+    "frank",
+    "[pause] Or a short memory. They'll pay for it."
+   ],
+   [
+    "frank",
+    "[pause, quietly] I didn't tell them everything, Dot."
+   ],
+   [
+    "dorothy",
+    "[warning] Then don't."
+   ],
+   [
+    "frank",
+    "If they played it straight, I owe them the rest. [pause] Get my coat."
+   ]
+  ],
+  "kitchen_smear": [
+   [
+    "eddie",
+    "[stunned, small] Dad?"
+   ],
+   [
+    "frank",
+    "[quietly] I said not. [pause] I said I did not."
+   ],
+   [
+    "dorothy",
+    "[shaking] Everyone in Ashford just heard that, Frank."
+   ],
+   [
+    "eddie",
+    "That's your voice. How is that your voice?"
+   ],
+   [
+    "frank",
+    "[pause, then hard] Get my coat."
+   ],
+   [
+    "dorothy",
+    "Frank, it's snowing—"
+   ],
+   [
+    "frank",
+    "[shouting] Get my coat, Dot!"
+   ]
+  ],
+  "kitchen_scab": [
+   [
+    "eddie",
+    "[into the phone] Hello? [pause] He didn't. [pause] He didn't say that!"
+   ],
+   [
+    "frank",
+    "Who was it?"
+   ],
+   [
+    "eddie",
+    "[upset] Mike from the line. He says you're scabbing. He says you told the whole town to go back in."
+   ],
+   [
+    "frank",
+    "[disbelief] I said no. I said I say no."
+   ],
+   [
+    "dorothy",
+    "[quietly] Not on the radio, you didn't."
+   ],
+   [
+    "frank",
+    "[pause] Get my coat."
+   ]
+  ],
+  "kitchen_accuse": [
+   [
+    "dorothy",
+    "[very quietly] Frank?"
+   ],
+   [
+    "frank",
+    "[pause] Dot. Dot, I never—"
+   ],
+   [
+    "dorothy",
+    "[voice breaking] It's your voice."
+   ],
+   [
+    "frank",
+    "[desperate] I was talking about the company. I swear to God, I was talking about the company—"
+   ]
+  ],
+  "kitchen_accuse_b": [
+   [
+    "dorothy",
+    "[whispering] It's your voice, Frank."
+   ],
+   [
+    "frank",
+    "[long pause, quietly] I'm going down there."
+   ]
+  ],
+  "kitchen_empty": [
+   [
+    "frank",
+    "[flat] They didn't play me."
+   ],
+   [
+    "dorothy",
+    "Two hours of that boy at my table, and they didn't play you."
+   ],
+   [
+    "eddie",
+    "They played the company."
+   ],
+   [
+    "frank",
+    "[pause] They always play the company. [pause] Get my coat."
+   ]
+  ],
+  "hollis_11": [
+   [
+    "hollis",
+    "[on the intercom] He's here. Mulvaney. He wants to go on tape again. [pause] Fine. Roll it. [pause] I want fifteen seconds for the eleven-thirty."
+   ]
+  ],
+  "send11_true": [
+   [
+    "hollis",
+    "[sighs] You're going to cost me Ashford Wire, kid."
+   ]
+  ],
+  "send11_bent": [
+   [
+    "hollis",
+    "Good. [pause] Go home."
+   ]
+  ],
+  "door_ask": [
+   [
+    "frank",
+    "[quietly, snow wind behind him] The tape. The one from my kitchen. [pause] I want to hear it. All of it. The way I said it."
+   ]
+  ],
+  "door_spliced": [
+   [
+    "frank",
+    "[long pause] That's me. [pause, voice thick] That's what I said."
+   ]
+  ],
+  "door_refused": [
+   [
+    "frank",
+    "[pause] Station property. [pause] My voice."
+   ]
+  ],
+  "door_signoff": [
+   [
+    "anchor",
+    "Radio Ashford signs off at one a.m. [pause] Tonight, before we go, two minutes from a kitchen on Mill Road."
+   ]
+  ],
+  "phone_hollis": [
+   [
+    "hollis",
+    "[on the phone, furious, low] Kid. [pause] Don't bother coming in tomorrow."
+   ]
+  ],
+  "kitchen_smear_b": [
+   [
+    "eddie",
+    "[stunned, small] Dad?"
+   ],
+   [
+    "frank",
+    "[quietly] That's not what I said. [pause] I never said it like that."
+   ],
+   [
+    "dorothy",
+    "[shaking] Everyone in Ashford just heard that, Frank."
+   ],
+   [
+    "eddie",
+    "That's your voice. How is that your voice?"
+   ],
+   [
+    "frank",
+    "[pause, then hard] Get my coat."
+   ],
+   [
+    "dorothy",
+    "Frank, it's snowing—"
+   ],
+   [
+    "frank",
+    "[shouting] Get my coat, Dot!"
+   ]
+  ]
+ }
+}

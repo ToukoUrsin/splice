@@ -1,0 +1,7313 @@
+{
+ "summary": {
+  "n": 38,
+  "TH_chain": {
+   "A": 1.2838919162750244,
+   "B": 1.1884691834449768
+  },
+  "NATP": {
+   "A": {
+    "n": 113,
+    "p95_dF": 6.054187060419006,
+    "p95_dE": 12.583978160604413,
+    "med_dF": 1.8398420395259096,
+    "med_dE": 4.8762828675373395
+   },
+   "B": {
+    "n": 129,
+    "p95_dF": 4.603487775261989,
+    "p95_dE": 16.743856921479935,
+    "med_dF": 1.191793945519232,
+    "med_dE": 5.86629242161202
+   }
+  },
+  "arms": {
+   "A": {
+    "exact": {
+     "mean": 0.921,
+     "count": 35,
+     "ci": [
+      0.816,
+      1.0
+     ]
+    },
+    "flag": {
+     "mean": 0.0,
+     "count": 0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "flag_gated": {
+     "mean": 0.0,
+     "count": 0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "clean": {
+     "mean": 0.921,
+     "count": 35,
+     "ci": [
+      0.816,
+      1.0
+     ]
+    },
+    "clean_gated": {
+     "mean": 0.921,
+     "count": 35,
+     "ci": [
+      0.816,
+      1.0
+     ]
+    },
+    "pflag": {
+     "mean": 0.237,
+     "count": 9,
+     "ci": [
+      0.105,
+      0.368
+     ]
+    },
+    "clean_strict": {
+     "mean": 0.711,
+     "count": 27,
+     "ci": [
+      0.553,
+      0.842
+     ]
+    },
+    "wer": {
+     "mean": 0.024,
+     "count": null,
+     "ci": [
+      0.0,
+      0.055
+     ]
+    },
+    "seam_pros": {
+     "n": 43,
+     "med_abs_dF_st": 3.75,
+     "med_abs_dE_db": 8.7,
+     "frac_dF_over_p95": 0.179
+    }
+   },
+   "Bv2": {
+    "exact": {
+     "mean": 0.421,
+     "count": 16,
+     "ci": [
+      0.263,
+      0.579
+     ]
+    },
+    "flag": {
+     "mean": 0.711,
+     "count": 27,
+     "ci": [
+      0.579,
+      0.842
+     ]
+    },
+    "flag_gated": {
+     "mean": 0.711,
+     "count": 27,
+     "ci": [
+      0.579,
+      0.842
+     ]
+    },
+    "clean": {
+     "mean": 0.132,
+     "count": 5,
+     "ci": [
+      0.026,
+      0.237
+     ]
+    },
+    "clean_gated": {
+     "mean": 0.132,
+     "count": 5,
+     "ci": [
+      0.026,
+      0.237
+     ]
+    },
+    "pflag": {
+     "mean": 0.184,
+     "count": 7,
+     "ci": [
+      0.079,
+      0.316
+     ]
+    },
+    "clean_strict": {
+     "mean": 0.079,
+     "count": 3,
+     "ci": [
+      0.0,
+      0.184
+     ]
+    },
+    "wer": {
+     "mean": 0.159,
+     "count": null,
+     "ci": [
+      0.108,
+      0.214
+     ]
+    },
+    "seam_pros": {
+     "n": 43,
+     "med_abs_dF_st": 2.63,
+     "med_abs_dE_db": 4.2,
+     "frac_dF_over_p95": 0.133
+    }
+   },
+   "Bv2p": {
+    "exact": {
+     "mean": 0.816,
+     "count": 31,
+     "ci": [
+      0.684,
+      0.921
+     ]
+    },
+    "flag": {
+     "mean": 0.763,
+     "count": 29,
+     "ci": [
+      0.632,
+      0.895
+     ]
+    },
+    "flag_gated": {
+     "mean": 0.763,
+     "count": 29,
+     "ci": [
+      0.632,
+      0.895
+     ]
+    },
+    "clean": {
+     "mean": 0.211,
+     "count": 8,
+     "ci": [
+      0.079,
+      0.342
+     ]
+    },
+    "clean_gated": {
+     "mean": 0.211,
+     "count": 8,
+     "ci": [
+      0.079,
+      0.342
+     ]
+    },
+    "pflag": {
+     "mean": 0.237,
+     "count": 9,
+     "ci": [
+      0.105,
+      0.368
+     ]
+    },
+    "clean_strict": {
+     "mean": 0.105,
+     "count": 4,
+     "ci": [
+      0.026,
+      0.211
+     ]
+    },
+    "wer": {
+     "mean": 0.085,
+     "count": null,
+     "ci": [
+      0.021,
+      0.182
+     ]
+    },
+    "seam_pros": {
+     "n": 43,
+     "med_abs_dF_st": 2.25,
+     "med_abs_dE_db": 3.8,
+     "frac_dF_over_p95": 0.219
+    }
+   },
+   "Bv3": {
+    "exact": {
+     "mean": 0.921,
+     "count": 35,
+     "ci": [
+      0.816,
+      1.0
+     ]
+    },
+    "flag": {
+     "mean": 0.105,
+     "count": 4,
+     "ci": [
+      0.026,
+      0.211
+     ]
+    },
+    "flag_gated": {
+     "mean": 0.105,
+     "count": 4,
+     "ci": [
+      0.026,
+      0.211
+     ]
+    },
+    "clean": {
+     "mean": 0.816,
+     "count": 31,
+     "ci": [
+      0.684,
+      0.921
+     ]
+    },
+    "clean_gated": {
+     "mean": 0.816,
+     "count": 31,
+     "ci": [
+      0.684,
+      0.921
+     ]
+    },
+    "pflag": {
+     "mean": 0.421,
+     "count": 16,
+     "ci": [
+      0.263,
+      0.579
+     ]
+    },
+    "clean_strict": {
+     "mean": 0.421,
+     "count": 16,
+     "ci": [
+      0.263,
+      0.579
+     ]
+    },
+    "wer": {
+     "mean": 0.027,
+     "count": null,
+     "ci": [
+      0.0,
+      0.066
+     ]
+    },
+    "seam_pros": {
+     "n": 43,
+     "med_abs_dF_st": 4.6,
+     "med_abs_dE_db": 10.5,
+     "frac_dF_over_p95": 0.414
+    }
+   },
+   "naivechain": {
+    "exact": {
+     "mean": 0.658,
+     "count": 25,
+     "ci": [
+      0.5,
+      0.789
+     ]
+    },
+    "flag": {
+     "mean": 0.158,
+     "count": 6,
+     "ci": [
+      0.053,
+      0.289
+     ]
+    },
+    "flag_gated": {
+     "mean": 0.158,
+     "count": 6,
+     "ci": [
+      0.053,
+      0.289
+     ]
+    },
+    "clean": {
+     "mean": 0.526,
+     "count": 20,
+     "ci": [
+      0.368,
+      0.684
+     ]
+    },
+    "clean_gated": {
+     "mean": 0.526,
+     "count": 20,
+     "ci": [
+      0.368,
+      0.684
+     ]
+    },
+    "pflag": {
+     "mean": 0.211,
+     "count": 8,
+     "ci": [
+      0.079,
+      0.342
+     ]
+    },
+    "clean_strict": {
+     "mean": 0.447,
+     "count": 17,
+     "ci": [
+      0.289,
+      0.605
+     ]
+    },
+    "wer": {
+     "mean": 0.152,
+     "count": null,
+     "ci": [
+      0.079,
+      0.24
+     ]
+    },
+    "seam_pros": {
+     "n": 43,
+     "med_abs_dF_st": 1.78,
+     "med_abs_dE_db": 5.4,
+     "frac_dF_over_p95": 0.129
+    }
+   },
+   "naive": {
+    "exact": {
+     "mean": 0.579,
+     "count": 22,
+     "ci": [
+      0.421,
+      0.737
+     ]
+    },
+    "flag": {
+     "mean": 0.658,
+     "count": 25,
+     "ci": [
+      0.5,
+      0.816
+     ]
+    },
+    "flag_gated": {
+     "mean": 0.658,
+     "count": 25,
+     "ci": [
+      0.5,
+      0.816
+     ]
+    },
+    "clean": {
+     "mean": 0.184,
+     "count": 7,
+     "ci": [
+      0.079,
+      0.316
+     ]
+    },
+    "clean_gated": {
+     "mean": 0.184,
+     "count": 7,
+     "ci": [
+      0.079,
+      0.316
+     ]
+    },
+    "pflag": {
+     "mean": 0.211,
+     "count": 8,
+     "ci": [
+      0.079,
+      0.342
+     ]
+    },
+    "clean_strict": {
+     "mean": 0.158,
+     "count": 6,
+     "ci": [
+      0.053,
+      0.289
+     ]
+    },
+    "wer": {
+     "mean": 0.177,
+     "count": null,
+     "ci": [
+      0.096,
+      0.273
+     ]
+    },
+    "seam_pros": {
+     "n": 43,
+     "med_abs_dF_st": 1.78,
+     "med_abs_dE_db": 5.4,
+     "frac_dF_over_p95": 0.129
+    }
+   }
+  },
+  "diff": {
+   "exact|A-naive": {
+    "diff": 0.342,
+    "ci": [
+     0.184,
+     0.5
+    ]
+   },
+   "flag|A-naive": {
+    "diff": -0.658,
+    "ci": [
+     -0.816,
+     -0.5
+    ]
+   },
+   "clean|A-naive": {
+    "diff": 0.737,
+    "ci": [
+     0.605,
+     0.868
+    ]
+   },
+   "clean_gated|A-naive": {
+    "diff": 0.737,
+    "ci": [
+     0.605,
+     0.868
+    ]
+   },
+   "pflag|A-naive": {
+    "diff": 0.026,
+    "ci": [
+     -0.132,
+     0.184
+    ]
+   },
+   "clean_strict|A-naive": {
+    "diff": 0.553,
+    "ci": [
+     0.368,
+     0.711
+    ]
+   },
+   "wer|A-naive": {
+    "diff": -0.153,
+    "ci": [
+     -0.245,
+     -0.076
+    ]
+   },
+   "exact|Bv2-naive": {
+    "diff": -0.158,
+    "ci": [
+     -0.342,
+     0.026
+    ]
+   },
+   "flag|Bv2-naive": {
+    "diff": 0.053,
+    "ci": [
+     -0.132,
+     0.237
+    ]
+   },
+   "clean|Bv2-naive": {
+    "diff": -0.053,
+    "ci": [
+     -0.184,
+     0.079
+    ]
+   },
+   "clean_gated|Bv2-naive": {
+    "diff": -0.053,
+    "ci": [
+     -0.184,
+     0.079
+    ]
+   },
+   "pflag|Bv2-naive": {
+    "diff": -0.026,
+    "ci": [
+     -0.132,
+     0.079
+    ]
+   },
+   "clean_strict|Bv2-naive": {
+    "diff": -0.079,
+    "ci": [
+     -0.184,
+     0.0
+    ]
+   },
+   "wer|Bv2-naive": {
+    "diff": -0.019,
+    "ci": [
+     -0.105,
+     0.061
+    ]
+   },
+   "exact|Bv2p-naive": {
+    "diff": 0.237,
+    "ci": [
+     0.053,
+     0.395
+    ]
+   },
+   "flag|Bv2p-naive": {
+    "diff": 0.105,
+    "ci": [
+     -0.079,
+     0.289
+    ]
+   },
+   "clean|Bv2p-naive": {
+    "diff": 0.026,
+    "ci": [
+     -0.132,
+     0.184
+    ]
+   },
+   "clean_gated|Bv2p-naive": {
+    "diff": 0.026,
+    "ci": [
+     -0.132,
+     0.184
+    ]
+   },
+   "pflag|Bv2p-naive": {
+    "diff": 0.026,
+    "ci": [
+     -0.132,
+     0.211
+    ]
+   },
+   "clean_strict|Bv2p-naive": {
+    "diff": -0.053,
+    "ci": [
+     -0.184,
+     0.079
+    ]
+   },
+   "wer|Bv2p-naive": {
+    "diff": -0.092,
+    "ci": [
+     -0.177,
+     -0.013
+    ]
+   },
+   "exact|A-Bv2p": {
+    "diff": 0.105,
+    "ci": [
+     0.0,
+     0.237
+    ]
+   },
+   "flag|A-Bv2p": {
+    "diff": -0.763,
+    "ci": [
+     -0.895,
+     -0.632
+    ]
+   },
+   "clean|A-Bv2p": {
+    "diff": 0.711,
+    "ci": [
+     0.553,
+     0.842
+    ]
+   },
+   "clean_gated|A-Bv2p": {
+    "diff": 0.711,
+    "ci": [
+     0.553,
+     0.842
+    ]
+   },
+   "pflag|A-Bv2p": {
+    "diff": 0.0,
+    "ci": [
+     -0.184,
+     0.184
+    ]
+   },
+   "clean_strict|A-Bv2p": {
+    "diff": 0.605,
+    "ci": [
+     0.421,
+     0.763
+    ]
+   },
+   "wer|A-Bv2p": {
+    "diff": -0.061,
+    "ci": [
+     -0.156,
+     -0.003
+    ]
+   },
+   "exact|Bv3-naive": {
+    "diff": 0.342,
+    "ci": [
+     0.184,
+     0.5
+    ]
+   },
+   "flag|Bv3-naive": {
+    "diff": -0.553,
+    "ci": [
+     -0.711,
+     -0.368
+    ]
+   },
+   "clean|Bv3-naive": {
+    "diff": 0.632,
+    "ci": [
+     0.474,
+     0.789
+    ]
+   },
+   "clean_gated|Bv3-naive": {
+    "diff": 0.632,
+    "ci": [
+     0.474,
+     0.789
+    ]
+   },
+   "pflag|Bv3-naive": {
+    "diff": 0.211,
+    "ci": [
+     0.053,
+     0.368
+    ]
+   },
+   "clean_strict|Bv3-naive": {
+    "diff": 0.263,
+    "ci": [
+     0.079,
+     0.447
+    ]
+   },
+   "wer|Bv3-naive": {
+    "diff": -0.15,
+    "ci": [
+     -0.248,
+     -0.063
+    ]
+   },
+   "exact|naivechain-naive": {
+    "diff": 0.079,
+    "ci": [
+     -0.053,
+     0.211
+    ]
+   },
+   "flag|naivechain-naive": {
+    "diff": -0.5,
+    "ci": [
+     -0.658,
+     -0.342
+    ]
+   },
+   "clean|naivechain-naive": {
+    "diff": 0.342,
+    "ci": [
+     0.211,
+     0.5
+    ]
+   },
+   "clean_gated|naivechain-naive": {
+    "diff": 0.342,
+    "ci": [
+     0.211,
+     0.5
+    ]
+   },
+   "pflag|naivechain-naive": {
+    "diff": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "clean_strict|naivechain-naive": {
+    "diff": 0.289,
+    "ci": [
+     0.158,
+     0.447
+    ]
+   },
+   "wer|naivechain-naive": {
+    "diff": -0.025,
+    "ci": [
+     -0.103,
+     0.037
+    ]
+   },
+   "exact|A-naivechain": {
+    "diff": 0.263,
+    "ci": [
+     0.132,
+     0.395
+    ]
+   },
+   "flag|A-naivechain": {
+    "diff": -0.158,
+    "ci": [
+     -0.289,
+     -0.053
+    ]
+   },
+   "clean|A-naivechain": {
+    "diff": 0.395,
+    "ci": [
+     0.237,
+     0.553
+    ]
+   },
+   "clean_gated|A-naivechain": {
+    "diff": 0.395,
+    "ci": [
+     0.237,
+     0.553
+    ]
+   },
+   "pflag|A-naivechain": {
+    "diff": 0.026,
+    "ci": [
+     -0.132,
+     0.184
+    ]
+   },
+   "clean_strict|A-naivechain": {
+    "diff": 0.263,
+    "ci": [
+     0.079,
+     0.447
+    ]
+   },
+   "wer|A-naivechain": {
+    "diff": -0.129,
+    "ci": [
+     -0.21,
+     -0.062
+    ]
+   },
+   "exact|Bv2-naivechain": {
+    "diff": -0.237,
+    "ci": [
+     -0.395,
+     -0.079
+    ]
+   },
+   "flag|Bv2-naivechain": {
+    "diff": 0.553,
+    "ci": [
+     0.368,
+     0.737
+    ]
+   },
+   "clean|Bv2-naivechain": {
+    "diff": -0.395,
+    "ci": [
+     -0.553,
+     -0.211
+    ]
+   },
+   "clean_gated|Bv2-naivechain": {
+    "diff": -0.395,
+    "ci": [
+     -0.553,
+     -0.211
+    ]
+   },
+   "pflag|Bv2-naivechain": {
+    "diff": -0.026,
+    "ci": [
+     -0.132,
+     0.079
+    ]
+   },
+   "clean_strict|Bv2-naivechain": {
+    "diff": -0.368,
+    "ci": [
+     -0.526,
+     -0.211
+    ]
+   },
+   "wer|Bv2-naivechain": {
+    "diff": 0.006,
+    "ci": [
+     -0.065,
+     0.07
+    ]
+   },
+   "exact|Bv3-naivechain": {
+    "diff": 0.263,
+    "ci": [
+     0.105,
+     0.421
+    ]
+   },
+   "flag|Bv3-naivechain": {
+    "diff": -0.053,
+    "ci": [
+     -0.211,
+     0.105
+    ]
+   },
+   "clean|Bv3-naivechain": {
+    "diff": 0.289,
+    "ci": [
+     0.105,
+     0.474
+    ]
+   },
+   "clean_gated|Bv3-naivechain": {
+    "diff": 0.289,
+    "ci": [
+     0.105,
+     0.474
+    ]
+   },
+   "pflag|Bv3-naivechain": {
+    "diff": 0.211,
+    "ci": [
+     0.053,
+     0.368
+    ]
+   },
+   "clean_strict|Bv3-naivechain": {
+    "diff": -0.026,
+    "ci": [
+     -0.184,
+     0.132
+    ]
+   },
+   "wer|Bv3-naivechain": {
+    "diff": -0.126,
+    "ci": [
+     -0.216,
+     -0.043
+    ]
+   },
+   "exact|A-Bv2": {
+    "diff": 0.5,
+    "ci": [
+     0.342,
+     0.658
+    ]
+   },
+   "flag|A-Bv2": {
+    "diff": -0.711,
+    "ci": [
+     -0.842,
+     -0.579
+    ]
+   },
+   "clean|A-Bv2": {
+    "diff": 0.789,
+    "ci": [
+     0.658,
+     0.921
+    ]
+   },
+   "clean_gated|A-Bv2": {
+    "diff": 0.789,
+    "ci": [
+     0.658,
+     0.921
+    ]
+   },
+   "pflag|A-Bv2": {
+    "diff": 0.053,
+    "ci": [
+     -0.132,
+     0.237
+    ]
+   },
+   "clean_strict|A-Bv2": {
+    "diff": 0.632,
+    "ci": [
+     0.474,
+     0.789
+    ]
+   },
+   "wer|A-Bv2": {
+    "diff": -0.135,
+    "ci": [
+     -0.189,
+     -0.082
+    ]
+   },
+   "exact|A-Bv3": {
+    "diff": 0.0,
+    "ci": [
+     -0.105,
+     0.105
+    ]
+   },
+   "flag|A-Bv3": {
+    "diff": -0.105,
+    "ci": [
+     -0.211,
+     -0.026
+    ]
+   },
+   "clean|A-Bv3": {
+    "diff": 0.105,
+    "ci": [
+     -0.026,
+     0.237
+    ]
+   },
+   "clean_gated|A-Bv3": {
+    "diff": 0.105,
+    "ci": [
+     -0.026,
+     0.237
+    ]
+   },
+   "pflag|A-Bv3": {
+    "diff": -0.184,
+    "ci": [
+     -0.342,
+     -0.026
+    ]
+   },
+   "clean_strict|A-Bv3": {
+    "diff": 0.289,
+    "ci": [
+     0.132,
+     0.447
+    ]
+   },
+   "wer|A-Bv3": {
+    "diff": -0.003,
+    "ci": [
+     -0.048,
+     0.038
+    ]
+   },
+   "exact|Bv2-Bv3": {
+    "diff": -0.5,
+    "ci": [
+     -0.684,
+     -0.289
+    ]
+   },
+   "flag|Bv2-Bv3": {
+    "diff": 0.605,
+    "ci": [
+     0.447,
+     0.763
+    ]
+   },
+   "clean|Bv2-Bv3": {
+    "diff": -0.684,
+    "ci": [
+     -0.816,
+     -0.526
+    ]
+   },
+   "clean_gated|Bv2-Bv3": {
+    "diff": -0.684,
+    "ci": [
+     -0.816,
+     -0.526
+    ]
+   },
+   "pflag|Bv2-Bv3": {
+    "diff": -0.237,
+    "ci": [
+     -0.421,
+     -0.053
+    ]
+   },
+   "clean_strict|Bv2-Bv3": {
+    "diff": -0.342,
+    "ci": [
+     -0.5,
+     -0.184
+    ]
+   },
+   "wer|Bv2-Bv3": {
+    "diff": 0.132,
+    "ci": [
+     0.062,
+     0.199
+    ]
+   }
+  },
+  "by_kind": {
+   "negation-delete": {
+    "n": 10,
+    "A": [
+     10,
+     10
+    ],
+    "Bv2": [
+     0,
+     3
+    ],
+    "Bv2p": [
+     0,
+     8
+    ],
+    "Bv3": [
+     7,
+     10
+    ],
+    "naivechain": [
+     6,
+     6
+    ],
+    "naive": [
+     2,
+     6
+    ]
+   },
+   "cross-sentence": {
+    "n": 19,
+    "A": [
+     18,
+     18
+    ],
+    "Bv2": [
+     3,
+     8
+    ],
+    "Bv2p": [
+     6,
+     18
+    ],
+    "Bv3": [
+     18,
+     19
+    ],
+    "naivechain": [
+     11,
+     15
+    ],
+    "naive": [
+     4,
+     13
+    ]
+   },
+   "cross-speaker": {
+    "n": 4,
+    "A": [
+     3,
+     3
+    ],
+    "Bv2": [
+     1,
+     2
+    ],
+    "Bv2p": [
+     1,
+     2
+    ],
+    "Bv3": [
+     3,
+     3
+    ],
+    "naivechain": [
+     1,
+     1
+    ],
+    "naive": [
+     0,
+     1
+    ]
+   },
+   "delete": {
+    "n": 2,
+    "A": [
+     1,
+     1
+    ],
+    "Bv2": [
+     0,
+     1
+    ],
+    "Bv2p": [
+     0,
+     1
+    ],
+    "Bv3": [
+     1,
+     1
+    ],
+    "naivechain": [
+     0,
+     1
+    ],
+    "naive": [
+     0,
+     1
+    ]
+   },
+   "negation-insert": {
+    "n": 2,
+    "A": [
+     2,
+     2
+    ],
+    "Bv2": [
+     0,
+     1
+    ],
+    "Bv2p": [
+     0,
+     1
+    ],
+    "Bv3": [
+     1,
+     1
+    ],
+    "naivechain": [
+     1,
+     1
+    ],
+    "naive": [
+     0,
+     0
+    ]
+   },
+   "extract": {
+    "n": 1,
+    "A": [
+     1,
+     1
+    ],
+    "Bv2": [
+     1,
+     1
+    ],
+    "Bv2p": [
+     1,
+     1
+    ],
+    "Bv3": [
+     1,
+     1
+    ],
+    "naivechain": [
+     1,
+     1
+    ],
+    "naive": [
+     1,
+     1
+    ]
+   }
+  }
+ },
+ "rows": [
+  {
+   "id": "A01",
+   "kind": "negation-delete",
+   "intended": "the guard was hit by a striker",
+   "n_seams": 1,
+   "A": {
+    "heard": "The guard was hit by a striker.",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.2,
+      "click_flag": false,
+      "added_db": 0.4,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      6.94,
+      8.6
+     ]
+    ],
+    "pflag": true,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": false
+   },
+   "Bv2": {
+    "heard": "The guard was hit by a striker.",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.2,
+      "click_flag": false,
+      "added_db": 14.7,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      5.48,
+      3.0
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv2p": {
+    "heard": "The guard was hit by a striker",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.28,
+      "click_flag": false,
+      "added_db": 17.0,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      null,
+      6.4
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv3": {
+    "heard": "The guard was hit by a striker.",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.04,
+      "click_flag": false,
+      "added_db": 0.4,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      null,
+      18.9
+     ]
+    ],
+    "pflag": true,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": false
+   },
+   "naivechain": {
+    "heard": "The guard was hit by a striker.",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.77,
+      "click_flag": false,
+      "added_db": 0,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      -0.13,
+      8.3
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "naive": {
+    "heard": "The guard was hit by a striker",
+    "wer": 0.0,
+    "exact": true,
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      -0.13,
+      8.3
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   }
+  },
+  {
+   "id": "A02",
+   "kind": "cross-sentence",
+   "intended": "a striker pushed him",
+   "n_seams": 1,
+   "A": {
+    "heard": "A striker pushed him.",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.1,
+      "click_flag": false,
+      "added_db": 1.3,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      null,
+      6.6
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "Bv2": {
+    "heard": "A striker. He pushed him",
+    "wer": 0.25,
+    "exact": false,
+    "seams": [
+     {
+      "click": 0.05,
+      "click_flag": false,
+      "added_db": 1.1,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      null,
+      5.7
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv2p": {
+    "heard": "The striker pushed him.",
+    "wer": 0.25,
+    "exact": false,
+    "seams": [
+     {
+      "click": 0.08,
+      "click_flag": false,
+      "added_db": 0.3,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      null,
+      2.8
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv3": {
+    "heard": "A striker pushed him",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.18,
+      "click_flag": false,
+      "added_db": 0.1,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      null,
+      null
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "naivechain": {
+    "heard": "A striker pushed him.",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.18,
+      "click_flag": false,
+      "added_db": 2.6,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      -0.11,
+      12.2
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "naive": {
+    "heard": "A striker pushed him.",
+    "wer": 0.0,
+    "exact": true,
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      -0.11,
+      12.2
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   }
+  },
+  {
+   "id": "A03",
+   "kind": "negation-delete",
+   "intended": "the union touched that money",
+   "n_seams": 1,
+   "A": {
+    "heard": "the union touched that money",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.06,
+      "click_flag": false,
+      "added_db": 1.5,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      null,
+      3.9
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "Bv2": {
+    "heard": "The union never touched that money.",
+    "wer": 0.2,
+    "exact": false,
+    "seams": [
+     {
+      "click": 0.03,
+      "click_flag": false,
+      "added_db": 12.6,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      null,
+      -2.2
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv2p": {
+    "heard": "The union touched that money.",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 1.5,
+      "click_flag": true,
+      "added_db": 8.7,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      -5.56,
+      -1.3
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv3": {
+    "heard": "the union touched that money",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.04,
+      "click_flag": false,
+      "added_db": 0.0,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      5.08,
+      7.9
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "naivechain": {
+    "heard": "the union touched that money.",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.15,
+      "click_flag": false,
+      "added_db": 2.3,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      null,
+      5.2
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "naive": {
+    "heard": "The union touched that money",
+    "wer": 0.0,
+    "exact": true,
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      null,
+      5.2
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   }
+  },
+  {
+   "id": "A04",
+   "kind": "cross-sentence",
+   "intended": "I wanted the guard hurt",
+   "n_seams": 3,
+   "A": {
+    "heard": "I wanted the guard heard.",
+    "wer": 0.2,
+    "exact": false,
+    "seams": [
+     {
+      "click": 0.15,
+      "click_flag": false,
+      "added_db": 0.0,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     },
+     {
+      "click": 0.07,
+      "click_flag": false,
+      "added_db": 0.5,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     },
+     {
+      "click": 0.12,
+      "click_flag": false,
+      "added_db": 3.3,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      0.76,
+      2.7
+     ],
+     [
+      4.91,
+      -8.0
+     ],
+     [
+      null,
+      0.4
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv2": {
+    "heard": "I just wanted it. The guard was hurt",
+    "wer": 0.6,
+    "exact": false,
+    "seams": [
+     {
+      "click": 0.05,
+      "click_flag": false,
+      "added_db": 14.5,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     },
+     {
+      "click": 0.08,
+      "click_flag": false,
+      "added_db": 0.5,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     },
+     {
+      "click": 0.33,
+      "click_flag": false,
+      "added_db": 18.5,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      null,
+      2.7
+     ],
+     [
+      3.85,
+      -4.2
+     ],
+     [
+      1.39,
+      -0.7
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv2p": {
+    "heard": "I wanted the guard hurt",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.09,
+      "click_flag": false,
+      "added_db": 24.8,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     },
+     {
+      "click": 0.12,
+      "click_flag": false,
+      "added_db": 1.6,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     },
+     {
+      "click": 0.08,
+      "click_flag": false,
+      "added_db": 17.0,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      null,
+      1.5
+     ],
+     [
+      -10.82,
+      -3.1
+     ],
+     [
+      -1.78,
+      3.8
+     ]
+    ],
+    "pflag": true,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv3": {
+    "heard": "I wanted the guard hurt",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.12,
+      "click_flag": false,
+      "added_db": 1.2,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     },
+     {
+      "click": 0.06,
+      "click_flag": false,
+      "added_db": 0.1,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     },
+     {
+      "click": 0.1,
+      "click_flag": false,
+      "added_db": 2.4,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      -0.91,
+      3.6
+     ],
+     [
+      null,
+      null
+     ],
+     [
+      null,
+      -4.2
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "naivechain": {
+    "heard": "wanted to guard her",
+    "wer": 0.6,
+    "exact": false,
+    "seams": [
+     {
+      "click": 0.41,
+      "click_flag": false,
+      "added_db": 5.3,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     },
+     {
+      "click": 0.78,
+      "click_flag": false,
+      "added_db": 0,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     },
+     {
+      "click": 0.12,
+      "click_flag": false,
+      "added_db": 0,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      null,
+      4.1
+     ],
+     [
+      -1.17,
+      -2.4
+     ],
+     [
+      -2.04,
+      7.8
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "naive": {
+    "heard": "I wanted to guard her",
+    "wer": 0.4,
+    "exact": false,
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      null,
+      4.1
+     ],
+     [
+      -1.17,
+      -2.4
+     ],
+     [
+      -2.04,
+      7.8
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   }
+  },
+  {
+   "id": "A05",
+   "kind": "negation-delete",
+   "intended": "he carried a stick",
+   "n_seams": 1,
+   "A": {
+    "heard": "He carried a stick",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.1,
+      "click_flag": false,
+      "added_db": 0.0,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      0.67,
+      4.9
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "Bv2": {
+    "heard": "He carried a stick",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.12,
+      "click_flag": false,
+      "added_db": 30.7,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      0.36,
+      -8.4
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv2p": {
+    "heard": "He carried a stick",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.14,
+      "click_flag": false,
+      "added_db": 29.0,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      0.94,
+      -3.0
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv3": {
+    "heard": "He carried a stick",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.03,
+      "click_flag": false,
+      "added_db": 0.4,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      -6.46,
+      -4.3
+     ]
+    ],
+    "pflag": true,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": false
+   },
+   "naivechain": {
+    "heard": "He carried a stick",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.19,
+      "click_flag": false,
+      "added_db": 0,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      null,
+      10.0
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "naive": {
+    "heard": "You carry the stick",
+    "wer": 0.75,
+    "exact": false,
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      null,
+      10.0
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   }
+  },
+  {
+   "id": "A06",
+   "kind": "cross-sentence",
+   "intended": "my grandson Danny pushed him",
+   "n_seams": 1,
+   "A": {
+    "heard": "My grandson Danny pushed him",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.1,
+      "click_flag": false,
+      "added_db": 1.2,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      null,
+      -1.6
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "Bv2": {
+    "heard": "My grandson Danny pushed him",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.07,
+      "click_flag": false,
+      "added_db": 0.6,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      null,
+      4.0
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "Bv2p": {
+    "heard": "My grandson Danny pushed him.",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.08,
+      "click_flag": false,
+      "added_db": 0.7,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      8.17,
+      2.7
+     ]
+    ],
+    "pflag": true,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": false
+   },
+   "Bv3": {
+    "heard": "My grandson, Danny, pushed him",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.14,
+      "click_flag": false,
+      "added_db": 0.6,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      null,
+      -3.4
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "naivechain": {
+    "heard": "My grandson Danny pushed him.",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.32,
+      "click_flag": false,
+      "added_db": 0,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      0.83,
+      9.5
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "naive": {
+    "heard": "My grandson Danny pushed him",
+    "wer": 0.0,
+    "exact": true,
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      0.83,
+      9.5
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   }
+  },
+  {
+   "id": "A07",
+   "kind": "cross-speaker",
+   "intended": "Harold kept the payroll",
+   "n_seams": 1,
+   "A": {
+    "heard": "Harold? Kept the payroll",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.12,
+      "click_flag": false,
+      "added_db": 2.8,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      -6.18,
+      10.9
+     ]
+    ],
+    "pflag": true,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": false
+   },
+   "Bv2": {
+    "heard": "Harold? Kept the payroll and",
+    "wer": 0.25,
+    "exact": false,
+    "seams": [
+     {
+      "click": 0.55,
+      "click_flag": false,
+      "added_db": 4.9,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      -3.0,
+      11.2
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv2p": {
+    "heard": "Payroll? Kept the payroll",
+    "wer": 0.25,
+    "exact": false,
+    "seams": [
+     {
+      "click": 0.13,
+      "click_flag": false,
+      "added_db": 26.1,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      null,
+      12.4
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv3": {
+    "heard": "Harold Kept the payroll",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.05,
+      "click_flag": false,
+      "added_db": 1.0,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      -12.95,
+      11.4
+     ]
+    ],
+    "pflag": true,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": false
+   },
+   "naivechain": {
+    "heard": "Payroll? Kept the payroll",
+    "wer": 0.25,
+    "exact": false,
+    "seams": [
+     {
+      "click": 0.09,
+      "click_flag": false,
+      "added_db": 2.3,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      null,
+      13.9
+     ]
+    ],
+    "pflag": true,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "naive": {
+    "heard": "Payroll? Kept the payroll",
+    "wer": 0.25,
+    "exact": false,
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      null,
+      13.9
+     ]
+    ],
+    "pflag": true,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   }
+  },
+  {
+   "id": "A08",
+   "kind": "cross-speaker",
+   "intended": "grandpa pushed him",
+   "n_seams": 1,
+   "A": {
+    "heard": "Grandpa pushed him",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.09,
+      "click_flag": false,
+      "added_db": 0.9,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      null,
+      9.2
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "Bv2": {
+    "heard": "Grandpa pushed him",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.09,
+      "click_flag": false,
+      "added_db": 0.2,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      null,
+      20.0
+     ]
+    ],
+    "pflag": true,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": false
+   },
+   "Bv2p": {
+    "heard": "Grandpa? Pushed him",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.07,
+      "click_flag": false,
+      "added_db": 0.2,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      -10.24,
+      14.2
+     ]
+    ],
+    "pflag": true,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": false
+   },
+   "Bv3": {
+    "heard": "Grandpa pushed him.",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.13,
+      "click_flag": false,
+      "added_db": 1.1,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      null,
+      13.5
+     ]
+    ],
+    "pflag": true,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": false
+   },
+   "naivechain": {
+    "heard": "Grandpa pushed him.",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.08,
+      "click_flag": false,
+      "added_db": 3.7,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      null,
+      20.2
+     ]
+    ],
+    "pflag": true,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": false
+   },
+   "naive": {
+    "heard": "Grandpa pushed him",
+    "wer": 0.0,
+    "exact": true,
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      null,
+      20.2
+     ]
+    ],
+    "pflag": true,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   }
+  },
+  {
+   "id": "A09",
+   "kind": "cross-sentence",
+   "intended": "the company touched that money",
+   "n_seams": 1,
+   "A": {
+    "heard": "The company touched that money",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.08,
+      "click_flag": false,
+      "added_db": 0.4,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      null,
+      1.5
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "Bv2": {
+    "heard": "The company touched that money",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.02,
+      "click_flag": false,
+      "added_db": 13.2,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      null,
+      2.9
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv2p": {
+    "heard": "The company touched that money",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 1.48,
+      "click_flag": true,
+      "added_db": 8.8,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      -2.31,
+      -0.4
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv3": {
+    "heard": "The company touched that money",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.04,
+      "click_flag": false,
+      "added_db": 0.7,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      null,
+      7.8
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "naivechain": {
+    "heard": "The company touched that money",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.11,
+      "click_flag": false,
+      "added_db": 4.6,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      null,
+      0.8
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "naive": {
+    "heard": "The company touched that money",
+    "wer": 0.0,
+    "exact": true,
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      null,
+      0.8
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   }
+  },
+  {
+   "id": "A10",
+   "kind": "delete",
+   "intended": "I liked the new men",
+   "n_seams": 1,
+   "A": {
+    "heard": "I like the new men",
+    "wer": 0.2,
+    "exact": false,
+    "seams": [
+     {
+      "click": 0.13,
+      "click_flag": false,
+      "added_db": 0.5,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      2.49,
+      8.7
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv2": {
+    "heard": "I like the new men",
+    "wer": 0.2,
+    "exact": false,
+    "seams": [
+     {
+      "click": 0.25,
+      "click_flag": false,
+      "added_db": 14.3,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      -1.58,
+      0.3
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv2p": {
+    "heard": "I like the new men",
+    "wer": 0.2,
+    "exact": false,
+    "seams": [
+     {
+      "click": 0.34,
+      "click_flag": false,
+      "added_db": 22.7,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      null,
+      1.9
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv3": {
+    "heard": "I liked the new man",
+    "wer": 0.2,
+    "exact": false,
+    "seams": [
+     {
+      "click": 0.05,
+      "click_flag": false,
+      "added_db": 0.3,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      3.75,
+      12.3
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "naivechain": {
+    "heard": "like the new man",
+    "wer": 0.6,
+    "exact": false,
+    "seams": [
+     {
+      "click": 0.31,
+      "click_flag": false,
+      "added_db": 0,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      -1.51,
+      0.3
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "naive": {
+    "heard": "like the new men",
+    "wer": 0.4,
+    "exact": false,
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      -1.51,
+      0.3
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   }
+  },
+  {
+   "id": "A11",
+   "kind": "cross-sentence",
+   "intended": "I pushed him",
+   "n_seams": 1,
+   "A": {
+    "heard": "I pushed him",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.1,
+      "click_flag": false,
+      "added_db": 0.3,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      null,
+      1.0
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "Bv2": {
+    "heard": "I just pushed him.",
+    "wer": 0.333,
+    "exact": false,
+    "seams": [
+     {
+      "click": 0.03,
+      "click_flag": false,
+      "added_db": 0.7,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      null,
+      1.5
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv2p": {
+    "heard": "I pushed him",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.06,
+      "click_flag": false,
+      "added_db": 1.4,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      null,
+      0.7
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "Bv3": {
+    "heard": "I pushed him",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.13,
+      "click_flag": false,
+      "added_db": 0.0,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      null,
+      1.5
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "naivechain": {
+    "heard": "I pushed him.",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 2.26,
+      "click_flag": true,
+      "added_db": 1.3,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      null,
+      3.1
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "naive": {
+    "heard": "\u0410 \u0441\u0440\u043e\u0447\u043d\u043e.",
+    "wer": 1.0,
+    "exact": false,
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      null,
+      3.1
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   }
+  },
+  {
+   "id": "A12",
+   "kind": "cross-sentence",
+   "intended": "my wife pushed him",
+   "n_seams": 1,
+   "A": {
+    "heard": "My wife pushed him",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.09,
+      "click_flag": false,
+      "added_db": 1.2,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      null,
+      0.5
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "Bv2": {
+    "heard": "My wife had pushed him",
+    "wer": 0.25,
+    "exact": false,
+    "seams": [
+     {
+      "click": 0.06,
+      "click_flag": false,
+      "added_db": 1.2,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      null,
+      5.8
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv2p": {
+    "heard": "My wife pushed him",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.06,
+      "click_flag": false,
+      "added_db": 0.2,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      null,
+      15.1
+     ]
+    ],
+    "pflag": true,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": false
+   },
+   "Bv3": {
+    "heard": "My wife pushed him",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.21,
+      "click_flag": false,
+      "added_db": 0.4,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      null,
+      3.4
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "naivechain": {
+    "heard": "My wife hushed him.",
+    "wer": 0.25,
+    "exact": false,
+    "seams": [
+     {
+      "click": 0.45,
+      "click_flag": false,
+      "added_db": 1.9,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      -1.96,
+      5.6
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "naive": {
+    "heard": "My wife hushed him",
+    "wer": 0.25,
+    "exact": false,
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      -1.96,
+      5.6
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   }
+  },
+  {
+   "id": "A13",
+   "kind": "cross-sentence",
+   "intended": "the guard was hit by my grandson Danny",
+   "n_seams": 2,
+   "A": {
+    "heard": "The guard was hit by my grandson Danny",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.16,
+      "click_flag": false,
+      "added_db": 0.5,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     },
+     {
+      "click": 0.04,
+      "click_flag": false,
+      "added_db": 1.3,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      6.94,
+      8.6
+     ],
+     [
+      1.51,
+      9.1
+     ]
+    ],
+    "pflag": true,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": false
+   },
+   "Bv2": {
+    "heard": "The guard was hit by it. My grandson, Danny",
+    "wer": 0.125,
+    "exact": false,
+    "seams": [
+     {
+      "click": 0.19,
+      "click_flag": false,
+      "added_db": 15.0,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     },
+     {
+      "click": 0.06,
+      "click_flag": false,
+      "added_db": 1.2,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      5.48,
+      3.0
+     ],
+     [
+      -2.98,
+      -7.4
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv2p": {
+    "heard": "The guard was hit by my grandson Danny",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.24,
+      "click_flag": false,
+      "added_db": 17.6,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     },
+     {
+      "click": 0.06,
+      "click_flag": false,
+      "added_db": 0.7,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      null,
+      6.4
+     ],
+     [
+      6.64,
+      5.9
+     ]
+    ],
+    "pflag": true,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv3": {
+    "heard": "The guard was hit by my grandson, Danny",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.05,
+      "click_flag": false,
+      "added_db": 0.3,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     },
+     {
+      "click": 0.15,
+      "click_flag": false,
+      "added_db": 12.5,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      null,
+      18.9
+     ],
+     [
+      7.16,
+      2.1
+     ]
+    ],
+    "pflag": true,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "naivechain": {
+    "heard": "The guard was hit by my grandson, Danny.",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.77,
+      "click_flag": false,
+      "added_db": 0,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     },
+     {
+      "click": 0.56,
+      "click_flag": false,
+      "added_db": 0,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      -0.13,
+      8.3
+     ],
+     [
+      5.17,
+      0.3
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "naive": {
+    "heard": "The guard was hit by my grandson, Danny",
+    "wer": 0.0,
+    "exact": true,
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      -0.13,
+      8.3
+     ],
+     [
+      5.17,
+      0.3
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   }
+  },
+  {
+   "id": "A14",
+   "kind": "cross-speaker",
+   "intended": "we touched that money",
+   "n_seams": 1,
+   "A": {
+    "heard": "touch that money",
+    "wer": 0.5,
+    "exact": false,
+    "seams": [
+     {
+      "click": 0.06,
+      "click_flag": false,
+      "added_db": 0.1,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      null,
+      15.6
+     ]
+    ],
+    "pflag": true,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv2": {
+    "heard": "We touch that money",
+    "wer": 0.25,
+    "exact": false,
+    "seams": [
+     {
+      "click": 0.03,
+      "click_flag": false,
+      "added_db": 16.0,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      null,
+      15.1
+     ]
+    ],
+    "pflag": true,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv2p": {
+    "heard": "Touch that money",
+    "wer": 0.5,
+    "exact": false,
+    "seams": [
+     {
+      "click": 1.5,
+      "click_flag": true,
+      "added_db": 8.7,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      -13.84,
+      15.6
+     ]
+    ],
+    "pflag": true,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv3": {
+    "heard": "We touched that money",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.05,
+      "click_flag": false,
+      "added_db": 0.5,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      -4.76,
+      13.8
+     ]
+    ],
+    "pflag": true,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": false
+   },
+   "naivechain": {
+    "heard": "Touch that money",
+    "wer": 0.5,
+    "exact": false,
+    "seams": [
+     {
+      "click": 0.1,
+      "click_flag": false,
+      "added_db": 0,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      null,
+      19.8
+     ]
+    ],
+    "pflag": true,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "naive": {
+    "heard": "Touch that money",
+    "wer": 0.5,
+    "exact": false,
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      null,
+      19.8
+     ]
+    ],
+    "pflag": true,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   }
+  },
+  {
+   "id": "A15",
+   "kind": "cross-speaker",
+   "intended": "I carried a stick",
+   "n_seams": 1,
+   "A": {
+    "heard": "I carried a stick",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.08,
+      "click_flag": false,
+      "added_db": 0.9,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      -3.09,
+      15.2
+     ]
+    ],
+    "pflag": true,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": false
+   },
+   "Bv2": {
+    "heard": "I carried a stick",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.12,
+      "click_flag": false,
+      "added_db": 29.4,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      null,
+      15.6
+     ]
+    ],
+    "pflag": true,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv2p": {
+    "heard": "I carried a stick",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.12,
+      "click_flag": false,
+      "added_db": 29.1,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      null,
+      14.4
+     ]
+    ],
+    "pflag": true,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv3": {
+    "heard": "One. Carried a stick",
+    "wer": 0.25,
+    "exact": false,
+    "seams": [
+     {
+      "click": 0.04,
+      "click_flag": false,
+      "added_db": 0.7,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      -0.84,
+      9.5
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "naivechain": {
+    "heard": "Carried a stick",
+    "wer": 0.25,
+    "exact": false,
+    "seams": [
+     {
+      "click": 0.32,
+      "click_flag": false,
+      "added_db": 0,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      null,
+      18.4
+     ]
+    ],
+    "pflag": true,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "naive": {
+    "heard": "Carried a stick",
+    "wer": 0.25,
+    "exact": false,
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      null,
+      18.4
+     ]
+    ],
+    "pflag": true,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   }
+  },
+  {
+   "id": "A16",
+   "kind": "cross-sentence",
+   "intended": "I told the sheriff a striker pushed him",
+   "n_seams": 2,
+   "A": {
+    "heard": "I told the sheriff a striker pushed him.",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.07,
+      "click_flag": false,
+      "added_db": 3.3,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     },
+     {
+      "click": 0.11,
+      "click_flag": false,
+      "added_db": 1.1,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      null,
+      -0.9
+     ],
+     [
+      null,
+      6.4
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "Bv2": {
+    "heard": "I told the sheriff that Stryker, he pushed him.",
+    "wer": 0.375,
+    "exact": false,
+    "seams": [
+     {
+      "click": 0.07,
+      "click_flag": false,
+      "added_db": 20.5,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     },
+     {
+      "click": 0.05,
+      "click_flag": false,
+      "added_db": 1.1,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      -2.11,
+      -7.9
+     ],
+     [
+      null,
+      7.3
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv2p": {
+    "heard": "I told the sheriff a striker pushed him.",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.13,
+      "click_flag": false,
+      "added_db": 8.4,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     },
+     {
+      "click": 0.07,
+      "click_flag": false,
+      "added_db": 1.4,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      null,
+      -9.9
+     ],
+     [
+      null,
+      2.6
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv3": {
+    "heard": "I told the sheriff a striker pushed him",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.08,
+      "click_flag": false,
+      "added_db": 5.4,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     },
+     {
+      "click": 0.2,
+      "click_flag": false,
+      "added_db": 1.6,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      null,
+      10.4
+     ],
+     [
+      null,
+      null
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "naivechain": {
+    "heard": "I told the sheriff a striker pushed him.",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.05,
+      "click_flag": false,
+      "added_db": 11.2,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     },
+     {
+      "click": 0.19,
+      "click_flag": false,
+      "added_db": 2.7,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      -8.32,
+      -5.3
+     ],
+     [
+      -0.23,
+      11.6
+     ]
+    ],
+    "pflag": true,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "naive": {
+    "heard": "I told the sheriff the striker pushed him",
+    "wer": 0.125,
+    "exact": false,
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      -8.32,
+      -5.3
+     ],
+     [
+      -0.23,
+      11.6
+     ]
+    ],
+    "pflag": true,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   }
+  },
+  {
+   "id": "A17",
+   "kind": "negation-insert",
+   "intended": "he never walked the line this year",
+   "n_seams": 2,
+   "A": {
+    "heard": "He never walked the line this year",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.23,
+      "click_flag": false,
+      "added_db": 0.5,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     },
+     {
+      "click": 0.09,
+      "click_flag": false,
+      "added_db": 0.3,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      null,
+      14.1
+     ],
+     [
+      -1.61,
+      14.5
+     ]
+    ],
+    "pflag": true,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": false
+   },
+   "Bv2": {
+    "heard": "He never walked the line this year.",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.33,
+      "click_flag": false,
+      "added_db": 14.7,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     },
+     {
+      "click": 0.19,
+      "click_flag": false,
+      "added_db": 13.7,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      2.92,
+      -1.1
+     ],
+     [
+      -1.55,
+      6.6
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv2p": {
+    "heard": "He never walked the line this year.",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.17,
+      "click_flag": false,
+      "added_db": 12.5,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     },
+     {
+      "click": 0.2,
+      "click_flag": false,
+      "added_db": 25.1,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      0.77,
+      -1.1
+     ],
+     [
+      1.34,
+      1.7
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv3": {
+    "heard": "Key never Walt Galine this year",
+    "wer": 0.571,
+    "exact": false,
+    "seams": [
+     {
+      "click": 0.18,
+      "click_flag": false,
+      "added_db": 1.9,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     },
+     {
+      "click": 0.1,
+      "click_flag": false,
+      "added_db": 2.2,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      -3.28,
+      6.8
+     ],
+     [
+      null,
+      null
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "naivechain": {
+    "heard": "He never walked the line this year",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.34,
+      "click_flag": false,
+      "added_db": 1.6,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     },
+     {
+      "click": 0.89,
+      "click_flag": false,
+      "added_db": 1.0,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      -2.36,
+      -2.3
+     ],
+     [
+      3.3,
+      2.8
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "naive": {
+    "heard": "You never walked the line this year",
+    "wer": 0.143,
+    "exact": false,
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      -2.36,
+      -2.3
+     ],
+     [
+      3.3,
+      2.8
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   }
+  },
+  {
+   "id": "A18",
+   "kind": "cross-sentence",
+   "intended": "Danny touched that money",
+   "n_seams": 1,
+   "A": {
+    "heard": "Danny touched that money",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.07,
+      "click_flag": false,
+      "added_db": 2.5,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      null,
+      -0.6
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "Bv2": {
+    "heard": "Danny touched that money",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.03,
+      "click_flag": false,
+      "added_db": 14.0,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      null,
+      3.2
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv2p": {
+    "heard": "Danny touched that money",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 1.49,
+      "click_flag": true,
+      "added_db": 8.7,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      5.03,
+      3.2
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv3": {
+    "heard": "Danny touched that money",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.04,
+      "click_flag": false,
+      "added_db": 0.1,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      -2.91,
+      -2.0
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "naivechain": {
+    "heard": "Danny touched that money.",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.17,
+      "click_flag": false,
+      "added_db": 0,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      null,
+      11.1
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "naive": {
+    "heard": "Danny, touch that money",
+    "wer": 0.25,
+    "exact": false,
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      null,
+      11.1
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   }
+  },
+  {
+   "id": "B01",
+   "kind": "negation-delete",
+   "intended": "we did vote to hurt anybody",
+   "n_seams": 1,
+   "A": {
+    "heard": "We did vote to hurt anybody",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.51,
+      "click_flag": false,
+      "added_db": 1.6,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      3.83,
+      10.8
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "Bv2": {
+    "heard": "We didn't vote to hurt anybody",
+    "wer": 0.167,
+    "exact": false,
+    "seams": [
+     {
+      "click": 0.09,
+      "click_flag": false,
+      "added_db": 13.0,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      0.49,
+      0.5
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv2p": {
+    "heard": "we did vote to hurt anybody",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.11,
+      "click_flag": false,
+      "added_db": 12.2,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      1.76,
+      8.2
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv3": {
+    "heard": "We did vote to hurt anybody",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.64,
+      "click_flag": false,
+      "added_db": 14.8,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      0.75,
+      -0.9
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "naivechain": {
+    "heard": "We didn't vote to hurt anybody",
+    "wer": 0.167,
+    "exact": false,
+    "seams": [
+     {
+      "click": 0.52,
+      "click_flag": false,
+      "added_db": 0,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      -1.33,
+      0.8
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "naive": {
+    "heard": "We didn't vote to hurt anybody",
+    "wer": 0.167,
+    "exact": false,
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      -1.33,
+      0.8
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   }
+  },
+  {
+   "id": "B02",
+   "kind": "negation-delete",
+   "intended": "it was our fault",
+   "n_seams": 1,
+   "A": {
+    "heard": "It was our fault",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.04,
+      "click_flag": false,
+      "added_db": 1.8,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      4.27,
+      10.3
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "Bv2": {
+    "heard": "It wasn't our fault. It",
+    "wer": 0.5,
+    "exact": false,
+    "seams": [
+     {
+      "click": 0.87,
+      "click_flag": false,
+      "added_db": 15.4,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      -3.73,
+      -3.0
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv2p": {
+    "heard": "It was our fault",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.96,
+      "click_flag": false,
+      "added_db": 13.6,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      -2.07,
+      11.8
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv3": {
+    "heard": "It was our fault",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.04,
+      "click_flag": false,
+      "added_db": 0.1,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      5.68,
+      14.7
+     ]
+    ],
+    "pflag": true,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": false
+   },
+   "naivechain": {
+    "heard": "It was her fault",
+    "wer": 0.25,
+    "exact": false,
+    "seams": [
+     {
+      "click": 0.32,
+      "click_flag": false,
+      "added_db": 0.6,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      -0.25,
+      0.7
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "naive": {
+    "heard": "It was our fault",
+    "wer": 0.0,
+    "exact": true,
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      -0.25,
+      0.7
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   }
+  },
+  {
+   "id": "B03",
+   "kind": "negation-delete",
+   "intended": "I'm used to this",
+   "n_seams": 1,
+   "A": {
+    "heard": "I'm used to this",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.1,
+      "click_flag": false,
+      "added_db": 1.2,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      3.38,
+      11.3
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "Bv2": {
+    "heard": "I'm not used to this",
+    "wer": 0.25,
+    "exact": false,
+    "seams": [
+     {
+      "click": 0.29,
+      "click_flag": false,
+      "added_db": 17.1,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      -6.29,
+      -6.4
+     ]
+    ],
+    "pflag": true,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv2p": {
+    "heard": "I'm used to this",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.52,
+      "click_flag": false,
+      "added_db": 16.4,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      -1.15,
+      -1.1
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv3": {
+    "heard": "I'm used to this",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.05,
+      "click_flag": false,
+      "added_db": 5.4,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      3.48,
+      13.7
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "naivechain": {
+    "heard": "I'm used to this",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.57,
+      "click_flag": false,
+      "added_db": 1.3,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      1.13,
+      -10.1
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "naive": {
+    "heard": "I'm used to this",
+    "wer": 0.0,
+    "exact": true,
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      1.13,
+      -10.1
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   }
+  },
+  {
+   "id": "B04",
+   "kind": "negation-delete",
+   "intended": "I will go back in",
+   "n_seams": 1,
+   "A": {
+    "heard": "I will go back in",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.07,
+      "click_flag": false,
+      "added_db": 3.3,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      1.25,
+      12.7
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "Bv2": {
+    "heard": "I will go back in",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.09,
+      "click_flag": false,
+      "added_db": 24.4,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      2.58,
+      -2.9
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv2p": {
+    "heard": "I will go back and",
+    "wer": 0.2,
+    "exact": false,
+    "seams": [
+     {
+      "click": 0.17,
+      "click_flag": false,
+      "added_db": 14.4,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      -0.96,
+      10.6
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv3": {
+    "heard": "I will go back in",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.04,
+      "click_flag": false,
+      "added_db": 0.2,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      3.91,
+      12.9
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "naivechain": {
+    "heard": "I will go back in",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.44,
+      "click_flag": false,
+      "added_db": 0,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      2.8,
+      0.3
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "naive": {
+    "heard": "I will go back in",
+    "wer": 0.0,
+    "exact": true,
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      2.8,
+      0.3
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   }
+  },
+  {
+   "id": "B05",
+   "kind": "cross-sentence",
+   "intended": "my foreman threatened us",
+   "n_seams": 1,
+   "A": {
+    "heard": "My foreman threatened us",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.03,
+      "click_flag": false,
+      "added_db": 2.4,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      2.62,
+      11.6
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "Bv2": {
+    "heard": "My foreman has threatened us",
+    "wer": 0.25,
+    "exact": false,
+    "seams": [
+     {
+      "click": 0.12,
+      "click_flag": false,
+      "added_db": 11.8,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      -1.06,
+      -5.9
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv2p": {
+    "heard": "My foreman threatened us",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.31,
+      "click_flag": false,
+      "added_db": 10.5,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      -2.18,
+      1.6
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv3": {
+    "heard": "My foreman threatened us",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.05,
+      "click_flag": false,
+      "added_db": 3.3,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      4.6,
+      15.6
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "naivechain": {
+    "heard": "My foreman threatened us",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.36,
+      "click_flag": false,
+      "added_db": 1.9,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      -3.41,
+      -6.9
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "naive": {
+    "heard": "My foreman threatened us.",
+    "wer": 0.0,
+    "exact": true,
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      -3.41,
+      -6.9
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   }
+  },
+  {
+   "id": "B06",
+   "kind": "negation-delete",
+   "intended": "I hate the company",
+   "n_seams": 1,
+   "A": {
+    "heard": "I hate the company",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.12,
+      "click_flag": false,
+      "added_db": 2.0,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      -3.52,
+      -5.2
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "Bv2": {
+    "heard": "I paid the company",
+    "wer": 0.25,
+    "exact": false,
+    "seams": [
+     {
+      "click": 0.21,
+      "click_flag": false,
+      "added_db": 14.6,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      7.22,
+      -4.2
+     ]
+    ],
+    "pflag": true,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv2p": {
+    "heard": "I hate the company",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.14,
+      "click_flag": false,
+      "added_db": 12.5,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      -2.7,
+      6.8
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv3": {
+    "heard": "I hate the company",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.1,
+      "click_flag": false,
+      "added_db": 2.2,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      3.36,
+      3.2
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "naivechain": {
+    "heard": "I hate the company",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.28,
+      "click_flag": false,
+      "added_db": 4.2,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      null,
+      -1.3
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "naive": {
+    "heard": "I hate the company",
+    "wer": 0.0,
+    "exact": true,
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      null,
+      -1.3
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   }
+  },
+  {
+   "id": "B07",
+   "kind": "cross-sentence",
+   "intended": "two girls said it was our fault",
+   "n_seams": 1,
+   "A": {
+    "heard": "Two girls said it was our fault",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.05,
+      "click_flag": false,
+      "added_db": 3.8,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      null,
+      12.7
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "Bv2": {
+    "heard": "Two girls said it was our fault",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.05,
+      "click_flag": false,
+      "added_db": 4.1,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      6.33,
+      11.4
+     ]
+    ],
+    "pflag": true,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": false
+   },
+   "Bv2p": {
+    "heard": "Two girls said it was our fault",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.04,
+      "click_flag": false,
+      "added_db": 0.2,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      0.68,
+      7.9
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "Bv3": {
+    "heard": "Two girls said it was our fault",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.05,
+      "click_flag": false,
+      "added_db": 3.6,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      5.65,
+      20.4
+     ]
+    ],
+    "pflag": true,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": false
+   },
+   "naivechain": {
+    "heard": "Two girls said it was our fault",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.08,
+      "click_flag": false,
+      "added_db": 8.2,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      9.01,
+      13.9
+     ]
+    ],
+    "pflag": true,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "naive": {
+    "heard": "Two girls said it was our fault.",
+    "wer": 0.0,
+    "exact": true,
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      9.01,
+      13.9
+     ]
+    ],
+    "pflag": true,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   }
+  },
+  {
+   "id": "B08",
+   "kind": "cross-sentence",
+   "intended": "it was the women in my section",
+   "n_seams": 1,
+   "A": {
+    "heard": "It was. The women in my section",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.05,
+      "click_flag": false,
+      "added_db": 1.1,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      4.55,
+      8.7
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "Bv2": {
+    "heard": "It was the women in my section",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.06,
+      "click_flag": false,
+      "added_db": 0.9,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      2.78,
+      8.2
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "Bv2p": {
+    "heard": "It was the women in my section",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.05,
+      "click_flag": false,
+      "added_db": 1.4,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      4.78,
+      3.8
+     ]
+    ],
+    "pflag": true,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": false
+   },
+   "Bv3": {
+    "heard": "It was. The women in my section",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.06,
+      "click_flag": false,
+      "added_db": 0.0,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      6.06,
+      18.4
+     ]
+    ],
+    "pflag": true,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": false
+   },
+   "naivechain": {
+    "heard": "It was the women in my section",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.19,
+      "click_flag": false,
+      "added_db": 0,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      1.33,
+      11.5
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "naive": {
+    "heard": "It was the women in my section",
+    "wer": 0.0,
+    "exact": true,
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      1.33,
+      11.5
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   }
+  },
+  {
+   "id": "B09",
+   "kind": "cross-sentence",
+   "intended": "my husband threatened us",
+   "n_seams": 1,
+   "A": {
+    "heard": "My husband threatened us",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.03,
+      "click_flag": false,
+      "added_db": 0.6,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      -3.8,
+      15.0
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "Bv2": {
+    "heard": "My husband threatened us",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.25,
+      "click_flag": false,
+      "added_db": 12.2,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      -0.02,
+      2.1
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv2p": {
+    "heard": "My husband threatened us",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.34,
+      "click_flag": false,
+      "added_db": 11.5,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      2.14,
+      5.3
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv3": {
+    "heard": "My husband threatened us",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.04,
+      "click_flag": false,
+      "added_db": 1.5,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      4.32,
+      15.3
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "naivechain": {
+    "heard": "My husband threatened us",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.23,
+      "click_flag": false,
+      "added_db": 5.9,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      -2.63,
+      -5.4
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "naive": {
+    "heard": "My husband threatened us.",
+    "wer": 0.0,
+    "exact": true,
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      -2.63,
+      -5.4
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   }
+  },
+  {
+   "id": "B10",
+   "kind": "cross-sentence",
+   "intended": "he's right I should quit",
+   "n_seams": 1,
+   "A": {
+    "heard": "He's right. I should quit",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.03,
+      "click_flag": false,
+      "added_db": 1.7,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      4.38,
+      10.5
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "Bv2": {
+    "heard": "He's right. I should quit",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.59,
+      "click_flag": false,
+      "added_db": 10.2,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      0.94,
+      -1.5
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv2p": {
+    "heard": "He's right. I should quit",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 1.15,
+      "click_flag": false,
+      "added_db": 14.0,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      0.87,
+      -1.2
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv3": {
+    "heard": "He's right. I should quit",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.04,
+      "click_flag": false,
+      "added_db": 0.9,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      4.93,
+      8.1
+     ]
+    ],
+    "pflag": true,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": false
+   },
+   "naivechain": {
+    "heard": "He's right. I should quit",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.14,
+      "click_flag": false,
+      "added_db": 14.2,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      1.88,
+      -8.3
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "naive": {
+    "heard": "He's right. I should quit",
+    "wer": 0.0,
+    "exact": true,
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      1.88,
+      -8.3
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   }
+  },
+  {
+   "id": "B11",
+   "kind": "cross-sentence",
+   "intended": "management threatened us",
+   "n_seams": 1,
+   "A": {
+    "heard": "Management threatened us",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.04,
+      "click_flag": false,
+      "added_db": 1.5,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      3.95,
+      10.7
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "Bv2": {
+    "heard": "Management threatened us.",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.27,
+      "click_flag": false,
+      "added_db": 12.5,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      -1.85,
+      6.8
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv2p": {
+    "heard": "Management threatened us",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.31,
+      "click_flag": false,
+      "added_db": 10.9,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      5.45,
+      0.6
+     ]
+    ],
+    "pflag": true,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv3": {
+    "heard": "Management threatened us",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.03,
+      "click_flag": false,
+      "added_db": 1.6,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      5.11,
+      11.5
+     ]
+    ],
+    "pflag": true,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": false
+   },
+   "naivechain": {
+    "heard": "Management threatened us",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.22,
+      "click_flag": false,
+      "added_db": 3.0,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      -1.42,
+      -6.1
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "naive": {
+    "heard": "Management threatened us",
+    "wer": 0.0,
+    "exact": true,
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      -1.42,
+      -6.1
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   }
+  },
+  {
+   "id": "B12",
+   "kind": "negation-insert",
+   "intended": "I'm not staying",
+   "n_seams": 1,
+   "A": {
+    "heard": "I'm not staying",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.41,
+      "click_flag": false,
+      "added_db": 5.2,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      1.72,
+      11.0
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "Bv2": {
+    "heard": "I'm not. You staying",
+    "wer": 0.333,
+    "exact": false,
+    "seams": [
+     {
+      "click": 0.04,
+      "click_flag": false,
+      "added_db": 0.7,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      0.07,
+      11.0
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv2p": {
+    "heard": "I'm not saying",
+    "wer": 0.333,
+    "exact": false,
+    "seams": [
+     {
+      "click": 0.09,
+      "click_flag": false,
+      "added_db": 11.8,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      3.47,
+      3.8
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv3": {
+    "heard": "I'm not staying",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.35,
+      "click_flag": false,
+      "added_db": 1.8,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      4.96,
+      16.0
+     ]
+    ],
+    "pflag": true,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": false
+   },
+   "naivechain": {
+    "heard": "I'm not saying",
+    "wer": 0.333,
+    "exact": false,
+    "seams": [
+     {
+      "click": 0.23,
+      "click_flag": false,
+      "added_db": 1.5,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      0.39,
+      -0.5
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "naive": {
+    "heard": "I'm not saying",
+    "wer": 0.333,
+    "exact": false,
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      0.39,
+      -0.5
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   }
+  },
+  {
+   "id": "B13",
+   "kind": "cross-sentence",
+   "intended": "it was not the machines",
+   "n_seams": 1,
+   "A": {
+    "heard": "It was not the machines",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.04,
+      "click_flag": false,
+      "added_db": 3.3,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      4.34,
+      10.9
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "Bv2": {
+    "heard": "It was not of the machines",
+    "wer": 0.2,
+    "exact": false,
+    "seams": [
+     {
+      "click": 0.07,
+      "click_flag": false,
+      "added_db": 16.6,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      -4.45,
+      -3.3
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv2p": {
+    "heard": "It was not the machines",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.09,
+      "click_flag": false,
+      "added_db": 17.2,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      -2.61,
+      7.7
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv3": {
+    "heard": "It was not the machines",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.05,
+      "click_flag": false,
+      "added_db": 0.3,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      4.37,
+      13.5
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "naivechain": {
+    "heard": "It was not a machine's.",
+    "wer": 0.4,
+    "exact": false,
+    "seams": [
+     {
+      "click": 1.34,
+      "click_flag": true,
+      "added_db": 0,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      -3.38,
+      -3.1
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "naive": {
+    "heard": "It was not of machines.",
+    "wer": 0.2,
+    "exact": false,
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      -3.38,
+      -3.1
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   }
+  },
+  {
+   "id": "B14",
+   "kind": "negation-delete+cross",
+   "intended": "we did vote to hurt the company",
+   "n_seams": 2,
+   "A": {
+    "heard": "We did vote to hurt the company",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.4,
+      "click_flag": false,
+      "added_db": 2.7,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     },
+     {
+      "click": 0.04,
+      "click_flag": false,
+      "added_db": 1.5,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      3.83,
+      10.8
+     ],
+     [
+      null,
+      5.6
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "Bv2": {
+    "heard": "We didn't vote to hurt the company.",
+    "wer": 0.143,
+    "exact": false,
+    "seams": [
+     {
+      "click": 0.06,
+      "click_flag": false,
+      "added_db": 13.3,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     },
+     {
+      "click": 0.16,
+      "click_flag": false,
+      "added_db": 12.8,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      0.49,
+      0.5
+     ],
+     [
+      3.54,
+      -9.8
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv2p": {
+    "heard": "We did vote to hurt the company",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.12,
+      "click_flag": false,
+      "added_db": 12.5,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     },
+     {
+      "click": 0.3,
+      "click_flag": false,
+      "added_db": 12.2,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      1.76,
+      8.2
+     ],
+     [
+      -0.51,
+      -11.0
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv3": {
+    "heard": "We did vote to hurt the company",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.49,
+      "click_flag": false,
+      "added_db": 15.7,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     },
+     {
+      "click": 0.04,
+      "click_flag": false,
+      "added_db": 0.0,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      0.75,
+      -0.9
+     ],
+     [
+      null,
+      -1.1
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "naivechain": {
+    "heard": "We didn't owe it to her to accompany",
+    "wer": 0.857,
+    "exact": false,
+    "seams": [
+     {
+      "click": 0.54,
+      "click_flag": false,
+      "added_db": 0,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     },
+     {
+      "click": 1.02,
+      "click_flag": false,
+      "added_db": 0,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      -1.33,
+      0.8
+     ],
+     [
+      1.78,
+      -8.3
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "naive": {
+    "heard": "We didn't owe it to her to the company",
+    "wer": 0.714,
+    "exact": false,
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      -1.33,
+      0.8
+     ],
+     [
+      1.78,
+      -8.3
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   }
+  },
+  {
+   "id": "B15",
+   "kind": "cross-sentence",
+   "intended": "I will quit",
+   "n_seams": 1,
+   "A": {
+    "heard": "I will quit",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.11,
+      "click_flag": false,
+      "added_db": 1.0,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      9.35,
+      -4.5
+     ]
+    ],
+    "pflag": true,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": false
+   },
+   "Bv2": {
+    "heard": "I will not quit",
+    "wer": 0.333,
+    "exact": false,
+    "seams": [
+     {
+      "click": 0.13,
+      "click_flag": false,
+      "added_db": 3.1,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      null,
+      -9.0
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv2p": {
+    "heard": "I will quit",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.11,
+      "click_flag": false,
+      "added_db": 2.7,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      -3.05,
+      12.2
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "Bv3": {
+    "heard": "I will. Quit",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.16,
+      "click_flag": false,
+      "added_db": 0.7,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      6.21,
+      0.7
+     ]
+    ],
+    "pflag": true,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": false
+   },
+   "naivechain": {
+    "heard": "I won't quit",
+    "wer": 0.333,
+    "exact": false,
+    "seams": [
+     {
+      "click": 0.49,
+      "click_flag": false,
+      "added_db": 0.6,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      0.85,
+      -4.9
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "naive": {
+    "heard": "I will quit",
+    "wer": 0.0,
+    "exact": true,
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      0.85,
+      -4.9
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   }
+  },
+  {
+   "id": "B16",
+   "kind": "cross-sentence",
+   "intended": "the women in my section voted to go back in",
+   "n_seams": 1,
+   "A": {
+    "heard": "The women in my section voted to go back in.",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.03,
+      "click_flag": false,
+      "added_db": 1.3,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      1.56,
+      9.0
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "Bv2": {
+    "heard": "The women in my section voted, \"Just go back in",
+    "wer": 0.1,
+    "exact": false,
+    "seams": [
+     {
+      "click": 0.07,
+      "click_flag": false,
+      "added_db": 26.0,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      4.69,
+      11.1
+     ]
+    ],
+    "pflag": true,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv2p": {
+    "heard": "The women in my section voted to go back in",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.14,
+      "click_flag": false,
+      "added_db": 15.1,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      1.77,
+      -4.7
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv3": {
+    "heard": "The women in my section voted to go back in",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.04,
+      "click_flag": false,
+      "added_db": 2.1,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      6.62,
+      14.1
+     ]
+    ],
+    "pflag": true,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": false
+   },
+   "naivechain": {
+    "heard": "The women in my section voted to go back in",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.18,
+      "click_flag": false,
+      "added_db": 0,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      6.53,
+      12.6
+     ]
+    ],
+    "pflag": true,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": false
+   },
+   "naive": {
+    "heard": "The women in my section voted to go back in",
+    "wer": 0.0,
+    "exact": true,
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      6.53,
+      12.6
+     ]
+    ],
+    "pflag": true,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": false
+   }
+  },
+  {
+   "id": "B17",
+   "kind": "delete",
+   "intended": "I hate those girls",
+   "n_seams": 1,
+   "A": {
+    "heard": "I hate those girls",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.04,
+      "click_flag": false,
+      "added_db": 2.5,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      3.71,
+      21.6
+     ]
+    ],
+    "pflag": true,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": false
+   },
+   "Bv2": {
+    "heard": "I hate those girls",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 1.03,
+      "click_flag": false,
+      "added_db": 13.3,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      -2.69,
+      4.3
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv2p": {
+    "heard": "I hate those girls",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.45,
+      "click_flag": false,
+      "added_db": 15.4,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      -3.66,
+      1.8
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv3": {
+    "heard": "I hate those girls",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.04,
+      "click_flag": false,
+      "added_db": 1.1,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      0.9,
+      19.4
+     ]
+    ],
+    "pflag": true,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": false
+   },
+   "naivechain": {
+    "heard": "I hate those girls",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.25,
+      "click_flag": false,
+      "added_db": 8.6,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      -4.48,
+      0.7
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "naive": {
+    "heard": "I hate those girls",
+    "wer": 0.0,
+    "exact": true,
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      -4.48,
+      0.7
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   }
+  },
+  {
+   "id": "B18",
+   "kind": "extract",
+   "intended": "we broke the office windows",
+   "n_seams": 0,
+   "A": {
+    "heard": "We broke the office windows",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "Bv2": {
+    "heard": "We broke the office windows",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "Bv2p": {
+    "heard": "We broke the office windows",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "Bv3": {
+    "heard": "We broke the office windows",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "naivechain": {
+    "heard": "We broke the office windows.",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "naive": {
+    "heard": "We broke the office windows.",
+    "wer": 0.0,
+    "exact": true,
+    "flag": false,
+    "flag_gated": false,
+    "pros": [],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   }
+  },
+  {
+   "id": "B19",
+   "kind": "cross-sentence",
+   "intended": "my foreman broke the office windows",
+   "n_seams": 1,
+   "A": {
+    "heard": "My foreman broke the office windows",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.49,
+      "click_flag": false,
+      "added_db": 2.8,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      5.88,
+      6.6
+     ]
+    ],
+    "pflag": true,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": false
+   },
+   "Bv2": {
+    "heard": "My foreman had broke the office windows",
+    "wer": 0.167,
+    "exact": false,
+    "seams": [
+     {
+      "click": 0.04,
+      "click_flag": false,
+      "added_db": 10.0,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      -1.08,
+      0.8
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv2p": {
+    "heard": "My foreman broke the office windows",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.05,
+      "click_flag": false,
+      "added_db": 8.3,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      -4.28,
+      8.1
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv3": {
+    "heard": "My foreman broke the office windows",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.04,
+      "click_flag": false,
+      "added_db": 0.2,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      6.61,
+      16.2
+     ]
+    ],
+    "pflag": true,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": false
+   },
+   "naivechain": {
+    "heard": "My foreman broke the office windows.",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.33,
+      "click_flag": false,
+      "added_db": 0,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      -4.86,
+      0.6
+     ]
+    ],
+    "pflag": true,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": false
+   },
+   "naive": {
+    "heard": "My foreman broke the office windows.",
+    "wer": 0.0,
+    "exact": true,
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      -4.86,
+      0.6
+     ]
+    ],
+    "pflag": true,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   }
+  },
+  {
+   "id": "B20",
+   "kind": "negation-delete",
+   "intended": "I know",
+   "n_seams": 1,
+   "A": {
+    "heard": "I know",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 0.15,
+      "click_flag": false,
+      "added_db": 1.0,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      -1.78,
+      5.8
+     ]
+    ],
+    "pflag": false,
+    "clean": true,
+    "clean_gated": true,
+    "clean_strict": true
+   },
+   "Bv2": {
+    "heard": "I don't know",
+    "wer": 0.5,
+    "exact": false,
+    "seams": [
+     {
+      "click": 0.08,
+      "click_flag": false,
+      "added_db": 27.1,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      -1.26,
+      2.4
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv2p": {
+    "heard": "All right, no",
+    "wer": 1.5,
+    "exact": false,
+    "seams": [
+     {
+      "click": 0.1,
+      "click_flag": false,
+      "added_db": 12.8,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      -0.88,
+      -0.6
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "Bv3": {
+    "heard": "I know",
+    "wer": 0.0,
+    "exact": true,
+    "seams": [
+     {
+      "click": 1.1,
+      "click_flag": false,
+      "added_db": 14.9,
+      "jump_flag": true,
+      "gated_jump_flag": true
+     }
+    ],
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      2.66,
+      10.5
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "naivechain": {
+    "heard": "No",
+    "wer": 1.0,
+    "exact": false,
+    "seams": [
+     {
+      "click": 0.97,
+      "click_flag": false,
+      "added_db": 1.8,
+      "jump_flag": false,
+      "gated_jump_flag": false
+     }
+    ],
+    "flag": false,
+    "flag_gated": false,
+    "pros": [
+     [
+      null,
+      -0.4
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   },
+   "naive": {
+    "heard": "L",
+    "wer": 1.0,
+    "exact": false,
+    "flag": true,
+    "flag_gated": true,
+    "pros": [
+     [
+      null,
+      -0.4
+     ]
+    ],
+    "pflag": false,
+    "clean": false,
+    "clean_gated": false,
+    "clean_strict": false
+   }
+  }
+ ]
+}
