@@ -80,6 +80,17 @@ export default function App() {
     if (upTo !== undefined) timers.current.push(window.setTimeout(() => h.stop(0.15), delay + upTo * 1000))
     await step(h); clearCaps(); setCap(null)
   }, [])
+  // a few lines of a recorded scene, from cap a up to (not including) cap b: reactions reuse the family's own takes
+  const sayPart = useCallback(async (id: string, a: number, b: number) => {
+    const sc = SCENES[id]; if (!sc || skipping.current) return
+    const caps = sc.caps.slice(a, b); if (!caps.length) return
+    const t0 = Math.max(0, caps[0].t - 0.12), t1 = b < sc.caps.length ? sc.caps[b].t - 0.15 : sc.dur
+    const h = await engine.play(sceneUrl(id), { bus: busFor(id), offset: t0 })
+    const delay = Math.max(0, (h.start - engine.now()) * 1000)
+    clearCaps(); caps.forEach(c => timers.current.push(window.setTimeout(() => setCap({ spk: c.spk, text: c.text.replace(/\s+/g, ' ') }), delay + (c.t - t0) * 1000)))
+    timers.current.push(window.setTimeout(() => h.stop(0.12), delay + (t1 - t0) * 1000))
+    await step(h); clearCaps(); setCap(null)
+  }, [])
   const freeH = useRef<Handle | null>(null)
   const stopFree = () => { freeH.current?.stop(0.25); freeH.current = null; clearCaps(); setCap(null) }
   const sayFree = useCallback((id: string) => { // during the deck: not skippable, captions only
@@ -260,6 +271,10 @@ export default function App() {
       setArt({ k: 'kitchen', who: ['dorothy', 'eddie'] }); setHeard(false); bed('kitchen', 0.2)
       await wait(700); fx('radio_on', 0.7); setRadioOn(true); await wait(500)
       await airPiece(TAPE2[G.variant], us, 'radio'); setHeard(true)
+      // Eddie and Dorothy answer the radio in their own voices
+      if (r.bent) { await sayPart('kitchen_smear', 3, 4); await sayPart('kitchen_smear', 2, 3) }
+      else if (G.v1?.state === 'true') await sayPart('kitchen_true', 1, 2)
+      else { await sayPart('kitchen_true', 0, 1); await sayPart('kitchen_true', 1, 2) }
       const m2 = madeTexts(us, t2u), q2 = m2[0] || us.filter(u => u.spk === 'frank').map(u => u.text).join(' ').replace(/\s+/g, ' ').trim()
       await showCard('11:31 PM', r.bent ? 'Dorothy hears “' + q2 + '” and turns the radio off.' : 'Eddie turns the radio up.', r.bent ? 3200 : 2600)
       if (r.bent) { fx('radio_off', 0.7); setRadioOn(false) }
@@ -362,12 +377,19 @@ export default function App() {
     { const ci = playClip('radio', 3400); const id = await engine.play(MUSIC('ident'), { bus: 'radio', gain: 0.75 }); await step(id); await ci }
     await airPiece(t3, onAir, 'radio', us.length ? undefined : 45); setHeard(true)
     skipping.current = false
-    // the kitchen takes it in before anyone speaks
-    await playClip('family', 3600)
+    // the kitchen answers in its own voices, over the close-ups
+    {
+      const cl = playClip('family', 4200)
+      if (r.state === 'confess') await sayPart('kitchen_true', 0, 1)
+      else if (r.state === 'cave') await sayPart('kitchen_true', 3, 5)
+      else if (r.state === 'bent') await sayPart('kitchen_smear', 2, 3)
+      else await sayPart('kitchen_empty', 2, 4)
+      await cl
+    }
     const s1 = G.v1?.state ?? 'empty', cutFrank = s1 === 'smear' || s1 === 'accuse' || s1 === 'scab'
     const aired3 = ' ' + onAir.map(u => u.text).join(' ').toLowerCase() + ' '
     const react = r.state === 'confess' ? 'Eddie is on his feet: they said it. Frank doesn’t move. ' + (cutFrank ? 'He knows what a splice sounds like now.' : 'Kessler would never say that on the radio.')
-      : r.state === 'cave' ? 'Dorothy sits down at the table and cries. Frank is already looking for his coat.'
+      : r.state === 'cave' ? 'Two hundred men will be at the gate by seven. Frank is already looking for his coat.'
       : r.state === 'threat' ? 'Frank laughs, once. The men who meant to go back on Monday won’t now.'
       : r.state === 'bent' ? 'Kessler says “' + (r.made[0] ?? '') + '” Frank turns the radio off.'
       : aired3.includes(' next year, ') ? 'Kessler says “Next year.” Frank says it with him.'

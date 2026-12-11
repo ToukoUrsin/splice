@@ -65,7 +65,7 @@ export function About({ onClose }: { onClose: () => void }) {
       <p>Before digital audio, a news editor cut quarter-inch tape with a razor blade. Editing someone's answers into new ones was a real fight in broadcasting: critics of CBS's 1971 documentary <i>The Selling of the Pentagon</i> said an official's answers were taken out of context and joined to other answers, and a House committee subpoenaed the outtakes. Thursday's tape is that story from the other side of the bench: the official's answers are the ones you cut.</p>
       <h3>Credits</h3>
       <p>Built by AI agents (Claude) run by Touko Ursin. Every set is path-traced in Blender (Cycles) for this game, one 1962 world lit like a set; the Mulvaneys and both press photos were painted with Gemini (Nano Banana Pro); Kessler's voice is Kokoro-82M (Apache 2.0); some props and textures are CC0 from Poly Haven; the ON AIR lettering is Special Elite (Apache 2.0). Type: Bebas Neue, Courier Prime, Libre Franklin (SIL Open Font License).</p>
-      <p className="small"><a href="/video/splice-gameplay.mp4" target="_blank" rel="noopener">Watch a recorded playthrough</a> (2:39, MP4, 69 MB).</p>
+      <p className="small"><a href="/video/splice-gameplay.mp4" target="_blank" rel="noopener">Watch a recorded playthrough</a> (2:47, MP4, 73 MB).</p>
       <p className="small"><a href="/download/splice-1962-web.zip" download>Download an offline copy</a> (zip, 25 MB; run any local web server in the folder).</p>
       <p className="small">Controls: click a strip to hear it, ✂ to cut. Click a trim, then a gap, to splice. Space plays, X cuts, Z undoes.</p>
       </div>

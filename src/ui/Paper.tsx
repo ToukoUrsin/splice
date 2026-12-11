@@ -31,7 +31,9 @@ function Friday({ s3, made3, aired }: { s3: State3; made3: string[]; aired: stri
 }
 export function Paper({ state, lies, made1, made2, aired2, bent2, door, day3 }: PaperP) {
   if (day3) return <Friday {...day3} />
-  const lq = lies.map(l => LIE[l]).find(Boolean)
+  // the lie the six o'clock turned on leads: a scab call heads a scab story, an accusation an accusation
+  const lead = state === 'scab' ? lies.filter(l => l === 'scab') : state === 'accuse' ? lies.filter(l => l.startsWith('accuse')) : []
+  const lq = [...lead, ...lies].map(l => LIE[l]).find(Boolean)
   // a headline quotes his own words only: another voice set off with dashes inside a made sentence stays out of it
   const q0 = (lq && made1.find(m => flat(m).includes(flat(lq).split(' ').slice(-3).join(' ')))) || made1[0] || lq, q = q0 && q0.split(' — ')[0].replace(/[,;:]$/, '')
   let kick = 'Striker on Radio Ashford', head = '', deck = ''
@@ -52,7 +54,7 @@ export function Paper({ state, lies, made1, made2, aired2, bent2, door, day3 }: 
     <p className="pkick">{kick}</p>
     <h2 className="phead">{head}</h2>
     <div className="pcols">
-      <div><figure className="pphoto"><img src="/plates/frank-press.webp" alt="" /><figcaption>{state === 'empty' ? 'On the Mill Road picket line, Monday.' : 'Frank Mulvaney on the Mill Road picket line, Monday.'}</figcaption></figure><p className="pdeck">{deck}</p></div>
+      <div><figure className="pphoto"><img src="/plates/frank-press.webp" alt="" /><figcaption>{state === 'empty' ? 'On the Mill Road picket line.' : 'Frank Mulvaney on the Mill Road picket line.'}</figcaption></figure><p className="pdeck">{deck}</p></div>
       <div className="pside"><b>{side.h}</b><p>{side.t}</p>{late && <><b>{late.h}</b><p>{late.t}</p></>}<p className="pwx">Snow overnight, lows near ten.</p></div>
     </div>
   </div>

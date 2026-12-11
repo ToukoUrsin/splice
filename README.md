@@ -6,7 +6,7 @@ A browser game about editing a voice, made for the Chroma Awards Season 2 (Game:
 
 **Play:** https://hk-season-2-game-narrativ.fly.dev
 
-**Gameplay video** (one recorded playthrough cut to 2:39, the game's own sound): https://hk-season-2-game-narrativ.fly.dev/video/splice-gameplay.mp4
+**Gameplay video** (one recorded playthrough cut to 2:47, the game's own sound): https://hk-season-2-game-narrativ.fly.dev/video/splice-gameplay.mp4
 
 ## How it works
 
