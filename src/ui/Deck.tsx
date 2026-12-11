@@ -146,7 +146,9 @@ export function Deck(p: DeckProps) {
     const ok = P.allow?.(us), out = (d > P.budget.max || (d > 0 && d < P.budget.min)) && !ok
     P.onSend(out ? (auto ? [] : fitTo(us, P.budget.max)) : us, auto)
   }
-  const toggle = () => { if (play) stopPlay(); else startPlay(units, sel != null && tl.tl[sel] ? tl.tl[sel].a : 0) }
+  const toggle = () => { if (play) stopPlay(); else if (units.length) startPlay(units, sel != null && tl.tl[sel] ? tl.tl[sel].a : 0) }
+  // an empty reel has nothing to play: the transport goes back to PLAY
+  useEffect(() => { if (!units.length && play) stopPlay() }, [units.length])
 
   // keys: space play, x/delete cut, z undo, esc drop, arrows move
   const keyRef = useRef<(e: KeyboardEvent) => void>(() => {})

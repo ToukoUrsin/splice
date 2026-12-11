@@ -249,7 +249,7 @@
    },
    {
     "spk": "dorothy",
-    "text": "Frank, it's snowing",
+    "text": "Frank, it's snowing—",
     "t": 12.52
    },
    {
@@ -308,7 +308,7 @@
    },
    {
     "spk": "frank",
-    "text": "Dot. Dot, I never",
+    "text": "Dot. Dot, I never—",
     "t": 1.4
    },
    {
@@ -318,7 +318,7 @@
    },
    {
     "spk": "frank",
-    "text": "I was talking about the company. I swear to God, I was talking about the company",
+    "text": "I was talking about the company. I swear to God, I was talking about the company—",
     "t": 5.74
    }
   ]
@@ -495,7 +495,7 @@
    },
    {
     "spk": "dorothy",
-    "text": "Frank, it's snowing",
+    "text": "Frank, it's snowing—",
     "t": 12.42
    },
    {

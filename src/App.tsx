@@ -378,20 +378,16 @@ export default function App() {
     await airPiece(t3, onAir, 'radio', us.length ? undefined : 45); setHeard(true)
     skipping.current = false
     // the kitchen answers in its own voices, over the close-ups
-    {
-      const cl = playClip('family', 4200)
-      if (r.state === 'confess') await sayPart('kitchen_true', 0, 1)
-      else if (r.state === 'cave') await sayPart('kitchen_true', 3, 5)
-      else if (r.state === 'bent') await sayPart('kitchen_smear', 2, 3)
-      else await sayPart('kitchen_empty', 2, 4)
-      await cl
-    }
+    // the close-ups (Eddie, then Frank) only under their own lines; Dorothy speaks over the room
+    if (r.state === 'confess') { const cl = playClip('family', 4200); await sayPart('kitchen_true', 0, 1); await cl }
+    else if (r.state === 'cave') await sayPart('kitchen_true', 3, 5)
+    else if (r.state !== 'bent') { const cl = playClip('family', 4200); await sayPart('kitchen_empty', 2, 4); await cl }
     const s1 = G.v1?.state ?? 'empty', cutFrank = s1 === 'smear' || s1 === 'accuse' || s1 === 'scab'
     const aired3 = ' ' + onAir.map(u => u.text).join(' ').toLowerCase() + ' '
     const react = r.state === 'confess' ? 'Eddie is on his feet: they said it. Frank doesn’t move. ' + (cutFrank ? 'He knows what a splice sounds like now.' : 'Kessler would never say that on the radio.')
-      : r.state === 'cave' ? 'Two hundred men will be at the gate by seven. Frank is already looking for his coat.'
+      : r.state === 'cave' ? 'Two hundred men will be at the gate by seven. Frank doesn’t believe a word of it.'
       : r.state === 'threat' ? 'Frank laughs, once. The men who meant to go back on Monday won’t now.'
-      : r.state === 'bent' ? 'Kessler says “' + (r.made[0] ?? '') + '” Frank turns the radio off.'
+      : r.state === 'bent' ? 'Kessler says “' + (r.made[0] ?? '') + '” Nobody at the table believes he said it.'
       : aired3.includes(' next year, ') ? 'Kessler says “Next year.” Frank says it with him.'
       : 'Same speech, Frank says. He turns the radio off.'
     const more = r.made.length > 1 && r.state !== 'bent' ? ' Then, in the same voice: “' + r.made[1] + '”' : ''
