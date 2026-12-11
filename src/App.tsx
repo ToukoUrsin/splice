@@ -133,7 +133,7 @@ export default function App() {
   const prefetchAll = () => {
     const S = (k: string) => sceneUrl(k)
     engine.prefetch([S('hollis_brief'), MUSIC('theme'), TAPE1.url, MUSIC('booth'), FX('newsroom'), FX('razor'), FX('splice'), FX('sliver'), FX('reel_loop'), S('hollis_530'), S('hollis_550'), S('hollis_long'), S('hollis_short')])
-    setTimeout(() => { for (const c of ['razor', 'onair', 'radio']) fetch('/clips/' + c + '.mp4?v=1').catch(() => {}) }, 2500)
+    setTimeout(() => { for (const c of ['razor', 'onair', 'radio', 'family']) fetch('/clips/' + c + '.mp4?v=1').catch(() => {}) }, 2500)
     setTimeout(() => engine.prefetch([...Object.keys(SCENES).map(S), ...['kitchen', 'radio_on', 'radio_off', 'coat', 'door_close', 'booth', 'onair', 'reel_start', 'reel_stop', 'wind', 'knock', 'door_open', 'rewind', 'carrier', 'phone'].map(FX), MUSIC('ident'), MUSIC('end'), ...Object.values(TAPE2).map(t => t.url)]), 4000)
   }
 
@@ -217,6 +217,8 @@ export default function App() {
     skipping.current = false
     const kid = kitchenOf(v), smearish = v.lies.some(l => ['stone', 'animals', 'proud', 'strikers', 'guard', 'splice', 'context'].includes(l)), scab = v.lies.includes('scab'), noCut = v.truths.includes('no') ? 14.4 : undefined
     const ring = async () => { fx('phone', 0.8); await wait(2200) }
+    // the family, close, as the lie lands (the same shot as the trailer)
+    if (v.lies.length) playClip('family', 3500)
     if (kid === 'kitchen_accuse') {
       await wait(500)
       if (smearish) await say('kitchen_smear', 11.1)
