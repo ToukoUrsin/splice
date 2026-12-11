@@ -14,6 +14,7 @@ import { Kitchen, Booth, Door, PLATES } from './ui/Plates'
 import { Deck } from './ui/Deck'
 import { EndCard } from './ui/EndCard'
 import { About } from './ui/About'
+import { Paper, type PaperP } from './ui/Paper'
 import { log } from './game/log'
 
 type Art = { k: 'kitchen'; day?: boolean; who?: string[]; recorder?: boolean } | { k: 'booth'; lamp?: boolean; t?: '5' | '6' | '11' | '1' } | { k: 'door'; open?: boolean } | { k: 'none' }
@@ -34,6 +35,7 @@ export default function App() {
   const [glow, setGlow] = useState(0)
   const [radioOn, setRadioOn] = useState(false)
   const [clip, setClip] = useState(false)
+  const [paper, setPaper] = useState<PaperP | null>(null)
   useEffect(() => { PLATES.forEach(u => { const i = new Image(); i.src = u }) }, [])
   const [about, setAbout] = useState(false)
   const [round, setRound] = useState(0)
@@ -290,9 +292,15 @@ export default function App() {
     await airPiece(TAPE1, TAPE1.units.filter(u => tgt.has(u.ans)), 'tape', 40); await wait(500); await say('door_spliced')
     finish()
   }
-  const finish = () => {
+  const finish = async () => {
     const G = g.current, d = G.door
     clearBeds(2); setCap(null)
+    // the morning paper: what Ashford read over breakfast
+    skipping.current = false
+    if (d !== 'signoff') { setArt({ k: 'kitchen', day: true, who: [] }); await showCard('7:15 AM', 'The next morning', 1700) }
+    const s1 = G.v1?.state ?? 'empty'
+    setPaper({ state: s1, lies: G.v1?.lies ?? [], made1: s1 === 'empty' ? [] : madeTexts(G.p1, TAPE1.units), made2: G.p2.length ? madeTexts(G.p2, TAPE2[G.variant].units) : [], bent2: G.bent2, door: d })
+    await wait(8000); setPaper(null)
     const e = ending(G.v1?.state ?? 'empty', G.bent2, d, G.byFrank)
     log('end', { title: e.title, secs: Math.round((performance.now() - G.t0) / 1000), edits: G.edits })
     engine.startMusic(MUSIC('end'), 72); setMode('end')
@@ -371,9 +379,10 @@ export default function App() {
     </div>}
 
     {mode === 'end' && e && <EndCard title={e.title} line={e.line} tape1={TAPE1} p1={G.v1?.state === 'empty' ? [] : G.p1} tape2={variantTape} p2={G.p2} uncut={G.door === 'signoff'} bent2={G.bent2}
-      stateLine={(G.auto1 && !G.p1.length ? 'Hollis pulled your tape at six. ' : '') + 'This was ending ' + (['THE SMEAR', 'THE STATEMENT', 'LOCKED REEL', 'SPLICED BACK', 'SIGN-OFF'].indexOf(e.title) + 1) + ' of 5. The endings turn on what you air at six, what you air at eleven-thirty and what you do at the door.'}
+      s1={G.v1?.state ?? 'empty'} door={G.door} stateLine={(G.auto1 && !G.p1.length ? 'Hollis pulled your tape at six. ' : '') + 'This was ending ' + (['THE SMEAR', 'THE STATEMENT', 'LOCKED REEL', 'SPLICED BACK', 'SIGN-OFF'].indexOf(e.title) + 1) + ' of 5. The endings turn on what you air at six, what you air at eleven-thirty and what you do at the door.'}
       onAgain={again} onAbout={() => setAbout(true)} />}
 
+    {paper && <Paper {...paper} />}
     {card && <div className="card"><div><div className="big">{card.big}</div>{card.small && <div className="small">{card.small}</div>}</div></div>}
     {cap && <div className={'cap' + (mode === 'edit1' || mode === 'edit2' ? ' top' : '') + (cap.spk === 'anchor' ? ' radio' : '')} aria-live="polite"><b>{NAMES[cap.spk] ?? cap.spk.toUpperCase()}</b>{cap.text}</div>}
     {mode === 'scene' && <button className="skip" onClick={() => { const n = performance.now(); if (n - lastSkip.current < 700) return; lastSkip.current = n; skipScene() }}>SKIP SCENE ▸▸</button>}

@@ -30,7 +30,19 @@ export function Compare({ tape, us, n, label, min, max }: { tape: Tape; us: Unit
   </div>
 }
 const times = (n: number) => n === 1 ? <b>once</b> : n === 2 ? <b>twice</b> : <><b>{n}</b> times</>
-export function EndCard(p: { title: string; line: string; tape1: Tape; p1: Unit[]; tape2: Tape | null; p2: Unit[]; uncut?: boolean; bent2?: boolean; stateLine: string; onAgain: () => void; onAbout: () => void }) {
+// your night among all of them: what aired at six, at eleven-thirty, the door, the ending
+function NightMap({ s1, out2, door, title }: { s1: string; out2: 'straight' | 'bent' | 'none'; door: string; title: string }) {
+  const cols: [string, [string, string][]][] = [
+    ['6:00 PM', [['true', 'The truth'], ['smear', 'A smear'], ['accuse', 'His family'], ['scab', 'Go back in'], ['empty', 'The statement']]],
+    ['11:30 PM', [['straight', 'As he said it'], ['bent', 'Cut again'], ['none', 'Nothing']]],
+    ['12:10 AM', [['spliced', 'Spliced back'], ['refused', 'Station property'], ['signoff', 'Sign-off']]],
+    ['Ending', [['THE SMEAR', 'The Smear'], ['THE STATEMENT', 'The Statement'], ['LOCKED REEL', 'Locked Reel'], ['SPLICED BACK', 'Spliced Back'], ['SIGN-OFF', 'Sign-off']]],
+  ]
+  const on = [s1, out2, door, title]
+  return <div className="nmap" aria-label="Your night"><p className="nh">Your night · one of 45 · five endings</p>
+    <div className="ncols">{cols.map(([h, xs], c) => <div className="nc" key={h}><i>{h}</i>{xs.map(([k, l]) => <span key={k} className={on[c] === k ? 'on' : ''}>{l}</span>)}</div>)}</div></div>
+}
+export function EndCard(p: { title: string; line: string; tape1: Tape; p1: Unit[]; tape2: Tape | null; p2: Unit[]; uncut?: boolean; bent2?: boolean; stateLine: string; s1?: string; door?: string; onAgain: () => void; onAbout: () => void }) {
   const s = stats(p.p1, p.tape1.units), s2 = p.tape2 && p.p2.length ? stats(p.p2, p.tape2.units) : null
   const q1 = madeTexts(p.p1, p.tape1.units), m2 = p.tape2 && p.p2.length ? madeTexts(p.p2, p.tape2.units) : []
   // a bent 11:30 built from whole one-word lines ("I. Did. Throw.") is one sentence he never said
@@ -53,6 +65,7 @@ export function EndCard(p: { title: string; line: string; tape1: Tape; p1: Unit[
         <li>{made ? <>You built <b>{made}</b> {made === 1 ? 'sentence' : 'sentences'} he never said.</> : <>Every sentence that aired was one he said.</>}</li>
       </ul>
       {quotes.length > 0 && <div className="quotes"><p className="qh">Sentences he never said, as Ashford heard them</p>{quotes.map((x, i) => <p key={i} className="q"><i>{x.at}</i><q>{x.t}</q></p>)}{allQ.length > quotes.length && <p className="q more">and {allQ.length - quotes.length} more</p>}</div>}
+      <NightMap s1={p.s1 ?? 'empty'} out2={!p.p2.length ? 'none' : p.bent2 ? 'bent' : 'straight'} door={p.door ?? 'refused'} title={p.title} />
       <p className="motto">Every word is his. The sentence is yours.</p>
       <div className="ebtns"><button className="send" onClick={p.onAgain}>CUT IT AGAIN</button><button className="ghost" onClick={p.onAbout}>HOW IT WAS MADE</button></div>
       <p className="small">{p.stateLine}</p>

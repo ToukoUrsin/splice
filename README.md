@@ -16,6 +16,7 @@ A browser game about editing a voice, made for the Chroma Awards Season 2 (Game:
 - Rooms and props: ElevenLabs Sound Effects. The six o'clock news runs through an AM radio chain in Web Audio.
 - The door: SPLICE IT BACK is played by hand at the bench; `rebuilt()` in `src/game/logic.ts` accepts the reel only when every answer you cut into is whole and in his order, with no sentence on it that he never said.
 - The family stays in silhouette (a holdout material in `art/scenes/kitchen_p.py`): the tape carries only their voices. The one moving shot, at six, is `content/clips/kitchen6.webm`, frames from `art/scenes/kitchen_film.py`.
+- The morning after: the Ashford Courier runs the exact sentence you built as its headline (`src/ui/Paper.tsx`); the end card draws your path through the night, one of 45.
 - Pictures: path-traced in Blender (Cycles) for this game, scene code in `art/scenes` (it calls a small Blender helper library, `k3d`, that is not in this repo); some props and textures CC0 from Poly Haven.
 
 ## Layout

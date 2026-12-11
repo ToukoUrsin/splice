@@ -486,6 +486,25 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid var(--amber);
 .plate.kitchen .plate-img{object-position:32% 50%}
 .plate.booth .plate-img{object-position:36% 50%}
 .plate-img.plate-over{transition:opacity .18s linear}
+.paper{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-1.2deg);width:min(860px,92vw);max-height:88vh;overflow:hidden;background:#efe6d2;color:var(--ink);padding:26px 34px 30px;box-shadow:0 30px 80px #000c,0 2px 0 #d8cdb4 inset;z-index:31;animation:fade .6s}
+.pmast{font-family:var(--bebas);font-size:clamp(40px,6.5vw,74px);letter-spacing:.06em;text-align:center;line-height:1;border-bottom:3px double var(--ink);padding-bottom:6px}
+.pdate{display:flex;justify-content:space-between;font-family:var(--mono);font-size:13px;border-bottom:1px solid var(--ink);padding:5px 0;margin-bottom:12px;gap:10px}
+.pkick{font-family:var(--bebas);letter-spacing:.2em;font-size:17px;color:var(--red);margin:0}
+.phead{font-family:var(--bebas);font-weight:400;font-size:clamp(34px,5.4vw,64px);line-height:.95;margin:2px 0 12px;text-wrap:balance}
+.pcols{display:grid;grid-template-columns:1.6fr 1fr;gap:22px}
+.pdeck{font-size:18px;line-height:1.45;margin:0}
+.pside{border-left:1px solid var(--ink);padding-left:16px;font-size:14px;line-height:1.4}
+.pside b{display:block;font-family:var(--bebas);font-weight:400;font-size:20px;letter-spacing:.05em;margin-top:2px}
+.pside p{margin:2px 0 10px}
+.pwx{font-family:var(--mono);font-size:12px;border-top:1px solid var(--ink);padding-top:6px}
+@media (max-width:640px){.pcols{grid-template-columns:1fr}.pside{border-left:0;padding-left:0;border-top:1px solid var(--ink);padding-top:8px}.pdate span:nth-child(2){display:none}}
+.nmap{margin:18px 0 6px}
+.nmap .nh{font-family:var(--bebas);letter-spacing:.2em;font-size:15px;color:#8a7d66;margin:0 0 6px}
+.nmap .ncols{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.nmap .nc i{display:block;font-style:normal;font-family:var(--mono);font-size:11px;color:#8a7d66;margin-bottom:3px}
+.nmap .nc span{display:block;font-family:var(--bebas);font-size:15px;letter-spacing:.05em;color:#1c1a1755;line-height:1.25}
+.nmap .nc span.on{color:var(--red)}
+.nmap .nc span.on::before{content:'▸ '}
 .plate-img.plate-clip{object-position:50% 50%;transition:opacity 1.2s ease}
 .plate-move{container-type:size}
 /* the snow box covers the plate exactly as object-fit:cover with the plate's own object-position crops it */
