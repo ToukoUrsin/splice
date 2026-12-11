@@ -10,7 +10,7 @@ const CK = 'splice.ck.v1'
 // this tab's own save first (a reload resumes this tab even when another tab is playing), then the last save from any tab
 const loadCk = (): Ck | null => { try { return JSON.parse(sessionStorage.getItem(CK) || localStorage.getItem(CK) || 'null') } catch { return null } }
 const saveCk = (c: Ck | null) => { try { for (const s of [sessionStorage, localStorage]) c ? s.setItem(CK, JSON.stringify(c)) : s.removeItem(CK) } catch {} }
-import { Kitchen, Booth, Door, PLATES } from './ui/Plates'
+import { type Mood, Kitchen, Booth, Door, PLATES } from './ui/Plates'
 import { Deck } from './ui/Deck'
 import { EndCard } from './ui/EndCard'
 import { About } from './ui/About'
@@ -34,7 +34,7 @@ export default function App() {
   const [lines, setLines] = useState<string[]>([])
   const [glow, setGlow] = useState(0)
   const [radioOn, setRadioOn] = useState(false)
-  const [clip, setClip] = useState(false)
+  const [mood, setMood] = useState<Mood>('shock')
   const [paper, setPaper] = useState<PaperP | null>(null)
   useEffect(() => { PLATES.forEach(u => { const i = new Image(); i.src = u }) }, [])
   const [about, setAbout] = useState(false)
@@ -186,9 +186,9 @@ export default function App() {
     setArt({ k: 'kitchen', who: ['frank', 'dorothy', 'eddie'] })
     await showCard('6:00 PM', 'A kitchen on Mill Road', 1900)
     bed('kitchen', 0.3)
+    setMood(v.state === 'true' ? 'relief' : v.state === 'empty' ? 'bitter' : 'shock')
     await wait(1300); fx('radio_on', 0.7); setRadioOn(true); await wait(900)
-    // the family hears it: the one moving shot in the kitchen
-    setClip(true)
+    // the family hears it: the radio-on plate shows how they take it
     if (v.state === 'empty') await say('news_statement')
     else {
       const id = await engine.play(MUSIC('ident'), { bus: 'radio', gain: 0.75 }); await step(id)
@@ -214,7 +214,7 @@ export default function App() {
       else if (scab) { await say(kid, 11.0); await ring(); await say('kitchen_scab') }
       else await say(kid)
     }
-    setClip(false); fx('coat', 0.7); await wait(1300); fx('door_close', 0.8); setArt({ k: 'kitchen', who: ['dorothy', 'eddie'] }); await wait(2200)
+    fx('coat', 0.7); await wait(1300); fx('door_close', 0.8); setArt({ k: 'kitchen', who: ['dorothy', 'eddie'] }); await wait(2200)
     clearBeds(2)
     // 11 pm: he comes to the station
     setArt({ k: 'booth' }); await showCard('11:00 PM', 'Radio Ashford 1340', 1900); bed('booth', 0.22)
@@ -327,7 +327,7 @@ export default function App() {
     ;(window as any).__splice = { engine, music: () => ({ state: engine.musicState(), playing: !!(engine as any).mus }), mode, g: g.current, react, strips: (tape = 'tape1') => (tape === 'tape1' ? TAPE1 : TAPE2[tape.replace('tape2.', '')]).units.map(u => u.text) }
   }, [mode])
   return <div className="stage" data-mode={mode} data-art={art.k}>
-    {art.k === 'kitchen' && <Kitchen clip={clip} glow={glow} on={radioOn} day={art.day} who={art.who} recorder={art.recorder} top={mode === 'title'} talk={mode === 'scene' ? cap?.spk : undefined} />}
+    {art.k === 'kitchen' && <Kitchen mood={mood} glow={glow} on={radioOn} day={art.day} who={art.who} recorder={art.recorder} top={mode === 'title'} talk={mode === 'scene' ? cap?.spk : undefined} />}
     {art.k === 'booth' && <Booth lamp={art.lamp} t={art.t} />}
     {art.k === 'door' && <Door open={art.open} />}
 

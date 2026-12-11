@@ -485,7 +485,7 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid var(--amber);
 .plate-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .9s ease;user-select:none}
 .plate.kitchen .plate-img{object-position:32% 50%}
 .plate.booth .plate-img{object-position:36% 50%}
-.plate-img.plate-over{transition:opacity .18s linear}
+.plate-img.plate-over{transition:opacity 1.6s ease,filter .18s linear}
 .paper{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-1.2deg);width:min(860px,92vw);max-height:88vh;overflow:hidden;background:#efe6d2;color:var(--ink);padding:26px 34px 30px;box-shadow:0 30px 80px #000c,0 2px 0 #d8cdb4 inset;z-index:31;animation:fade .6s}
 .pmast{font-family:var(--bebas);font-size:clamp(40px,6.5vw,74px);letter-spacing:.06em;text-align:center;line-height:1;border-bottom:3px double var(--ink);padding-bottom:6px}
 .pdate{display:flex;justify-content:space-between;font-family:var(--mono);font-size:13px;border-bottom:1px solid var(--ink);padding:5px 0;margin-bottom:12px;gap:10px}
@@ -493,6 +493,10 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid var(--amber);
 .phead{font-family:var(--bebas);font-weight:400;font-size:clamp(34px,5.4vw,64px);line-height:.95;margin:2px 0 12px;text-wrap:balance}
 .pcols{display:grid;grid-template-columns:1.6fr 1fr;gap:22px}
 .pdeck{font-size:18px;line-height:1.45;margin:0}
+.pphoto{float:left;width:150px;margin:4px 16px 6px 0}
+.pphoto img{display:block;width:100%;filter:grayscale(1) contrast(1.05);mix-blend-mode:multiply}
+.pphoto figcaption{font-family:var(--mono);font-size:11px;line-height:1.3;margin-top:4px;color:#3a352d}
+@media (max-width:640px){.pphoto{width:110px}}
 .pside{border-left:1px solid var(--ink);padding-left:16px;font-size:14px;line-height:1.4}
 .pside b{display:block;font-family:var(--bebas);font-weight:400;font-size:20px;letter-spacing:.05em;margin-top:2px}
 .pside p{margin:2px 0 10px}

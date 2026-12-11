@@ -1,5 +1,6 @@
-// Path-traced plates (Blender Cycles), one lit 1962 world. The family is in the kitchen.
-import React, { useEffect, useMemo, useState } from 'react'
+// Path-traced plates (Blender Cycles), one lit 1962 world. The Mulvaneys were painted into the kitchen plates
+// with Gemini image editing (Nano Banana Pro), from the set's own renders, so each keeps the room's light.
+import React, { useMemo } from 'react'
 const P = (n: string) => '/plates/' + n + '.webp'
 type Snow = { x: number; y: number; w: number; h: number; n: number }
 function Flakes({ s, seed = 3 }: { s: Snow; seed?: number }) {
@@ -10,31 +11,24 @@ function Flakes({ s, seed = 3 }: { s: Snow; seed?: number }) {
   </svg></div>
 }
 // every plate of a scene stays mounted; the current one fades in over the last
-function Stack({ names, cur, over, overOp = 0, cls, children }: { names: string[]; cur: string; over?: string; overOp?: number; cls: string; children?: React.ReactNode }) {
+function Stack({ names, cur, over, overOp = 0, overF, cls, children }: { names: string[]; cur: string; over?: string; overOp?: number; overF?: string; cls: string; children?: React.ReactNode }) {
   return <div className={'art plate ' + cls} aria-hidden>
     <div className="plate-move">
       {names.map(n => <img key={n} src={P(n)} alt="" draggable={false} className="plate-img" style={{ opacity: n === cur ? 1 : 0 }} />)}
-      {over && <img src={P(over)} alt="" draggable={false} className="plate-img plate-over" style={{ opacity: overOp }} />}
+      {over && <img src={P(over)} alt="" draggable={false} className="plate-img plate-over" style={{ opacity: overOp, filter: overF }} />}
       {children}
     </div>
   </div>
 }
 const KN = ['kitchen-1', 'kitchen-2', 'kitchen-4', 'kitchen-6']
-// the six o'clock news lands: the one moving shot of the family (rendered with the plates, same scene)
-function Clip({ play }: { play: boolean }) {
-  const [done, setDone] = useState(false)
-  useEffect(() => { if (play) setDone(false) }, [play])
-  if (!play) return null
-  return <video className="plate-img plate-clip" autoPlay muted playsInline preload="auto" onEnded={() => setDone(true)} onError={() => setDone(true)} style={{ opacity: done ? 0 : 1 }}>
-    <source src="/clips/kitchen6.webm" type="video/webm" /><source src="/clips/kitchen6.mp4" type="video/mp4" />
-  </video>
-}
-export function Kitchen({ glow = 0, on = false, day = false, who = ['frank', 'dorothy', 'eddie'], recorder = false, clip = false }: { glow?: number; on?: boolean; day?: boolean; who?: string[]; recorder?: boolean; top?: boolean; talk?: string; clip?: boolean }) {
+export type Mood = 'shock' | 'relief' | 'bitter'
+export function Kitchen({ glow = 0, on = false, day = false, who = ['frank', 'dorothy', 'eddie'], recorder = false, mood = 'shock' }: { glow?: number; on?: boolean; day?: boolean; who?: string[]; recorder?: boolean; top?: boolean; talk?: string; mood?: Mood }) {
   const frank = who.includes('frank')
   const cur = day ? 'kitchen-6' : recorder ? 'kitchen-1' : frank ? 'kitchen-2' : 'kitchen-4'
-  const over = day || recorder ? undefined : frank ? 'kitchen-3' : 'kitchen-5'
+  // radio on: how the family takes what they hear at six (the true piece, a bent one, or the company statement)
+  const over = day || recorder ? undefined : frank ? (mood === 'relief' ? 'kitchen-3t' : mood === 'bitter' ? 'kitchen-3e' : 'kitchen-3') : 'kitchen-5'
   return <>
-    <Stack names={KN} cur={cur} over={over} overOp={on ? 0.72 + 0.28 * glow : 0} cls="kitchen">{!day && <Flakes s={{ x: 1150, y: 0, w: 460, h: 235, n: 26 }} seed={3} />}<Clip play={clip && frank} /></Stack>
+    <Stack names={KN} cur={cur} over={over} overOp={on ? 1 : 0} overF={on ? `brightness(${(0.94 + 0.08 * glow).toFixed(3)})` : undefined} cls="kitchen">{!day && <Flakes s={{ x: 1150, y: 0, w: 460, h: 235, n: 26 }} seed={3} />}</Stack>
   </>
 }
 const BN = ['booth-1', 'booth-2', 'booth-3', 'booth-4', 'booth-5']
@@ -47,4 +41,4 @@ export function Door({ open = true }: { open?: boolean }) {
     <Stack names={['door-1', 'door-2']} cur={open ? 'door-2' : 'door-1'} cls="door">{open && <Flakes s={{ x: 700, y: 0, w: 520, h: 560, n: 40 }} seed={9} />}</Stack>
   </>
 }
-export const PLATES = [...KN, 'kitchen-3', 'kitchen-5', ...BN, 'door-1', 'door-2'].map(P)
+export const PLATES = [...KN, 'kitchen-3', 'kitchen-3t', 'kitchen-3e', 'kitchen-5', ...BN, 'door-1', 'door-2', 'frank-press'].map(P)

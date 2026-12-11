@@ -25,7 +25,7 @@ export function Paper({ state, lies, made1, made2, bent2, door }: PaperP) {
     <p className="pkick">{kick}</p>
     <h2 className="phead">{head}</h2>
     <div className="pcols">
-      <p className="pdeck">{deck}</p>
+      <div><figure className="pphoto"><img src="/plates/frank-press.webp" alt="" /><figcaption>{state === 'empty' ? 'On the Mill Road picket line, Monday.' : 'Frank Mulvaney on the Mill Road picket line, Monday.'}</figcaption></figure><p className="pdeck">{deck}</p></div>
       <div className="pside"><b>{side.h}</b><p>{side.t}</p>{late && <><b>{late.h}</b><p>{late.t}</p></>}<p className="pwx">Snow overnight, lows near ten.</p></div>
     </div>
   </div>
