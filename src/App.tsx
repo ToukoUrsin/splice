@@ -72,8 +72,12 @@ export default function App() {
   const wait = (ms: number) => new Promise<void>(res => { if (skipping.current) { res(); return } let done = false; const fin = () => { if (done) return; done = true; if (skipRef.current === fin) skipRef.current = null; res() }; skipRef.current = fin; setTimeout(fin, ms) })
   const clearCaps = () => { timers.current.forEach(t => clearTimeout(t)); timers.current = [] }
   // upTo: play the line only to that second (the captions after it are dropped; cut trims the caption text)
+  // every family line already heard this run, by its words: a reaction never repeats one
+  const heardLines = useRef(new Set<string>())
+  const lineKey = (c: { text: string }) => c.text.replace(/\s+/g, ' ').trim().toLowerCase()
   const say = useCallback(async (id: string, upTo?: number, cut?: (s: string) => string) => {
     const sc = SCENES[id]; if (!sc) return
+    sc.caps.filter(c => upTo === undefined || c.t < upTo).forEach(c => heardLines.current.add(lineKey(c)))
     const h = await engine.play(sceneUrl(id), { bus: busFor(id) })
     const delay = Math.max(0, (h.start - engine.now()) * 1000)
     clearCaps(); sc.caps.filter(c => upTo === undefined || c.t < upTo).forEach(c => timers.current.push(window.setTimeout(() => setCap({ spk: c.spk, text: (cut ?? (s => s))(c.text.replace(/\s+/g, ' ')) }), delay + c.t * 1000)))
@@ -84,6 +88,7 @@ export default function App() {
   const sayPart = useCallback(async (id: string, a: number, b: number) => {
     const sc = SCENES[id]; if (!sc || skipping.current) return
     const caps = sc.caps.slice(a, b); if (!caps.length) return
+    caps.forEach(c => heardLines.current.add(lineKey(c)))
     const t0 = Math.max(0, caps[0].t - 0.12), t1 = b < sc.caps.length ? sc.caps[b].t - 0.15 : sc.dur
     const h = await engine.play(sceneUrl(id), { bus: busFor(id), offset: t0 })
     const delay = Math.max(0, (h.start - engine.now()) * 1000)
@@ -91,6 +96,8 @@ export default function App() {
     timers.current.push(window.setTimeout(() => h.stop(0.12), delay + (t1 - t0) * 1000))
     await step(h); clearCaps(); setCap(null)
   }, [])
+  // only if none of these lines has been heard yet this run
+  const sayFresh = async (id: string, a: number, b: number) => { const sc = SCENES[id]; if (!sc || sc.caps.slice(a, b).some(c => heardLines.current.has(lineKey(c)))) return false; await sayPart(id, a, b); return true }
   const freeH = useRef<Handle | null>(null)
   const stopFree = () => { freeH.current?.stop(0.25); freeH.current = null; clearCaps(); setCap(null) }
   const sayFree = useCallback((id: string) => { // during the deck: not skippable, captions only
@@ -152,7 +159,7 @@ export default function App() {
   // ---- the night ----
   const begin = async (round = roundNow) => {
     if (busy) return; setBusy(true)
-    await engine.init(); g.current = fresh(); log('start', { round })
+    await engine.init(); g.current = fresh(); heardLines.current.clear(); log('start', { round })
     if (round === 0) prefetchAll()
     setMode('scene'); setArt({ k: 'kitchen', who: ['frank', 'dorothy', 'eddie'], recorder: true })
     engine.startMusic(MUSIC('theme'), 72)
@@ -277,8 +284,8 @@ export default function App() {
       skipping.current = false
       // Eddie and Dorothy answer the radio, not Frank (he is at the station); no line they already said at six
       const s1 = G.v1?.state
-      if (r.bent) { if (s1 === 'true' || s1 === 'empty' || s1 === 'scab') await sayPart('kitchen_smear', 0, 1) }
-      else if (s1 !== 'true') { await sayPart('kitchen_true', 0, 1); await sayPart('kitchen_true', 3, 4) }
+      if (r.bent) await sayFresh('kitchen_smear', 0, 1)
+      else if (s1 !== 'true') await sayFresh('kitchen_true', 3, 4)
       const m2 = madeTexts(us, t2u), q2 = m2[0] || us.filter(u => u.spk === 'frank').map(u => u.text).join(' ').replace(/\s+/g, ' ').trim()
       await showCard('11:31 PM', r.bent ? 'Dorothy hears “' + q2 + '” and turns the radio off.' : 'Eddie turns the radio up.', r.bent ? 3200 : 2600)
       if (r.bent) { fx('radio_off', 0.7); setRadioOn(false) }
@@ -383,10 +390,10 @@ export default function App() {
     skipping.current = false
     // the kitchen answers in its own voices, over the close-ups
     // the close-ups (Eddie, then Frank) only under their own lines; Dorothy speaks over the room
-    if (r.state === 'confess') { const cl = playClip('family', 4200); await sayPart('kitchen_true', 0, 1); await cl }
-    else if (r.state === 'cave') await sayPart('kitchen_true', 3, 5)
+    if (r.state === 'confess') { const cl = playClip('family', 4200); await sayFresh('kitchen_true', 0, 1); await cl }
+    else if (r.state === 'cave') await sayFresh('kitchen_true', 3, 5)
     // Eddie's "They played the company." unless the kitchen already said it on Wednesday; Frank's answer is the card
-    else if (r.state !== 'bent' && G.v1?.state !== 'empty') await sayPart('kitchen_empty', 2, 3)
+    else if (r.state !== 'bent') await sayFresh('kitchen_empty', 2, 3)
     const s1 = G.v1?.state ?? 'empty', cutFrank = s1 === 'smear' || s1 === 'accuse' || s1 === 'scab'
     const aired3 = ' ' + onAir.map(u => u.text).join(' ').toLowerCase() + ' '
     const react = r.state === 'confess' ? 'Eddie is on his feet: they said it. Frank doesn’t move. ' + (cutFrank ? 'He knows what a splice sounds like now.' : 'Kessler would never say that on the radio.')
