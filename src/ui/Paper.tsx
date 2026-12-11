@@ -32,7 +32,8 @@ function Friday({ s3, made3, aired }: { s3: State3; made3: string[]; aired: stri
 export function Paper({ state, lies, made1, made2, bent2, door, day3 }: PaperP) {
   if (day3) return <Friday {...day3} />
   const lq = lies.map(l => LIE[l]).find(Boolean)
-  const q = (lq && made1.find(m => flat(m).includes(flat(lq).split(' ').slice(-3).join(' ')))) || made1[0] || lq
+  // a headline quotes his own words only: another voice set off with dashes inside a made sentence stays out of it
+  const q0 = (lq && made1.find(m => flat(m).includes(flat(lq).split(' ').slice(-3).join(' ')))) || made1[0] || lq, q = q0 && q0.split(' — ')[0].replace(/[,;:]$/, '')
   let kick = 'Striker on Radio Ashford', head = '', deck = ''
   if (state === 'true') { head = '“I did not throw the first stone”'; deck = 'A company guard put his seventeen-year-old son on the ground, Frank Mulvaney told Radio Ashford\u2019s six o\u2019clock news. Ashford Wire has not answered.' }
   else if (state === 'empty') { kick = 'Radio Ashford, six o\u2019clock'; head = 'Company: strikers started it'; deck = 'The station read Ashford Wire\u2019s statement on the Mill Road gate. No striker was heard.' }

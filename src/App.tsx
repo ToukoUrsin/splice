@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { engine, pieceTimeline, type Unit, type Handle } from './audio/engine'
 import { TAPE1, TAPE2, TAPE3, SCENES, sceneUrl, FX, MUSIC, NAMES, type Tape } from './game/content'
-import { classify1, classify2, ending, madeTexts, touchedAnswers, rebuilt, type Verdict1, type Door as DoorChoice, variantOf, kitchenOf, hollisOf, classify3, ending3, TITLE3, type State3 } from './game/logic'
+import { classify1, classify2, ending, madeTexts, heardLies, touchedAnswers, rebuilt, type Verdict1, type Door as DoorChoice, variantOf, kitchenOf, hollisOf, classify3, ending3, TITLE3, type State3 } from './game/logic'
 // resume: where the night stands, saved at each stage and on every edit
 type Ck = { stage: 'edit1' | 'edit2' | 'door' | 'edit3'; round: number; p1?: string[]; auto1?: boolean; p2?: string[]; door?: DoorChoice; deck?: string[]; el?: number; pre?: boolean }
 // the station clock where a saved deck stood (start and end in minutes, real seconds for the whole edit)
@@ -32,6 +32,10 @@ export default function App() {
   const [cap, setCap] = useState<{ spk: string; text: string } | null>(null)
   const [card, setCard] = useState<{ big: string; small?: string } | null>(null)
   const [lines, setLines] = useState<string[]>([])
+  // path-traced inserts from the same Blender set (the reels turning, the razor, ON AIR, the radio dial): short muted clips over the plate
+  const [clip, setClip] = useState<{ n: string; k: number } | null>(null)
+  const clipK = useRef(0), razorSeen = useRef(false)
+  const playClip = async (n: string, ms: number) => { if (skipping.current) return; setClip({ n, k: ++clipK.current }); await wait(ms); setClip(c => c && c.n === n ? null : c) }
   const [glow, setGlow] = useState(0)
   const [radioOn, setRadioOn] = useState(false)
   // the family's face changes only once they have heard the piece, and keeps it until the scene changes
@@ -127,6 +131,7 @@ export default function App() {
   const prefetchAll = () => {
     const S = (k: string) => sceneUrl(k)
     engine.prefetch([S('hollis_brief'), MUSIC('theme'), TAPE1.url, MUSIC('booth'), FX('newsroom'), FX('razor'), FX('splice'), FX('sliver'), FX('reel_loop'), S('hollis_530'), S('hollis_550'), S('hollis_long'), S('hollis_short')])
+    setTimeout(() => { for (const c of ['razor', 'onair', 'radio']) fetch('/clips/' + c + '.mp4?v=1').catch(() => {}) }, 2500)
     setTimeout(() => engine.prefetch([...Object.keys(SCENES).map(S), ...['kitchen', 'radio_on', 'radio_off', 'coat', 'door_close', 'booth', 'onair', 'reel_start', 'reel_stop', 'wind', 'knock', 'door_open', 'rewind', 'carrier', 'phone'].map(FX), MUSIC('ident'), MUSIC('end'), ...Object.values(TAPE2).map(t => t.url)]), 4000)
   }
 
@@ -137,9 +142,10 @@ export default function App() {
     if (round === 0) prefetchAll()
     setMode('scene'); setArt({ k: 'kitchen', who: ['frank', 'dorothy', 'eddie'], recorder: true })
     engine.startMusic(MUSIC('theme'), 72)
+    if (round === 0) setClip({ n: 'prologue', k: ++clipK.current })
     if (round === 0) { for (let i = 0; i < PROLOGUE.length; i++) { setLines(PROLOGUE.slice(0, i + 1)); await wait(i === PROLOGUE.length - 1 ? 3400 : 2700) } }
     else { setLines([PROLOGUE[4]]); await wait(1800) }
-    setLines([]); engine.stopMusic(2.5)
+    setLines([]); setClip(null); engine.stopMusic(2.5)
     setArt({ k: 'booth', t: '5' }); bed('newsroom', 0.2)
     await showCard('5:12 PM', 'Radio Ashford 1340 · the newsroom', 2300)
     await say('hollis_brief')
@@ -188,22 +194,22 @@ export default function App() {
     setArt({ k: 'booth', t: '6' })
     if (auto && !us.length) { fx('reel_stop', 0.7); await showCard('5:59 PM', 'Out of time. Hollis pulled your tape', 2400) }
     else if (!us.length) { fx('reel_stop', 0.7); await showCard('5:58 PM', 'An empty reel. Hollis reaches for the company statement', 2600) }
-    else await say(hollisOf(v))
+    else { await say(hollisOf(v)); fx('onair', 0.6); await playClip('onair', 2600) }
     clearBeds(1.5)
     setArt({ k: 'kitchen', who: ['frank', 'dorothy', 'eddie'] })
     await showCard('6:00 PM', 'A kitchen on Mill Road', 1900)
     bed('kitchen', 0.3)
     setMood(v.state === 'true' ? 'relief' : v.state === 'empty' ? 'bitter' : 'shock'); setHeard(false)
-    await wait(1300); fx('radio_on', 0.7); setRadioOn(true); await wait(900)
+    await wait(1300); fx('radio_on', 0.7); setRadioOn(true)
+    if (v.state !== 'empty') { const ci = playClip('radio', 3400); const id = await engine.play(MUSIC('ident'), { bus: 'radio', gain: 0.75 }); await step(id); await ci } else await wait(900)
     // the family hears it: the radio-on plate shows how they take it
     if (v.state === 'empty') { await say('news_statement'); setHeard(true) }
     else {
-      const id = await engine.play(MUSIC('ident'), { bus: 'radio', gain: 0.75 }); await step(id)
       await say('news_intro'); await wait(350)
       await airPiece(TAPE1, us, 'radio'); setHeard(true); await wait(450)
       await say('news_outro')
     }
-    const q1 = v.state === 'empty' ? [] : madeTexts(us, TAPE1.units)
+    const q1 = v.state === 'empty' ? [] : heardLies(us, TAPE1.units)
     if (q1.length) { await wait(300); await showCard('6:01 PM', (v.lies.includes('accuse_son') ? 'Eddie hears his own name. ' : '') + 'Mill Road just heard Frank say “' + q1[0] + '”' + (q1.length > 1 ? ' and ' + (q1.length === 2 ? 'one more thing' : (q1.length - 1) + ' more things') + ' he never said' : ''), 3000) }
     // every kind of lie gets its own reaction: the smear, the accusation and the phone call stack up
     skipping.current = false
@@ -306,7 +312,7 @@ export default function App() {
     skipping.current = false
     if (d !== 'signoff') { setArt({ k: 'kitchen', day: true, who: [] }); await showCard('7:15 AM', 'The next morning', 1700) }
     const s1 = G.v1?.state ?? 'empty'
-    setPaper({ state: s1, lies: G.v1?.lies ?? [], made1: s1 === 'empty' ? [] : madeTexts(G.p1, TAPE1.units), made2: G.p2.length ? madeTexts(G.p2, TAPE2[G.variant].units) : [], bent2: G.bent2, door: d })
+    setPaper({ state: s1, lies: G.v1?.lies ?? [], made1: s1 === 'empty' ? [] : heardLies(G.p1, TAPE1.units), made2: G.p2.length ? madeTexts(G.p2, TAPE2[G.variant].units) : [], bent2: G.bent2, door: d })
     await wait(8000); setPaper(null)
     // signing off cost you the job: no Thursday. Otherwise the company's tape is next
     if (d !== 'signoff') { await thursday(); return }
@@ -341,8 +347,8 @@ export default function App() {
     await showCard('6:00 PM', 'Thursday · a kitchen on Mill Road', 1900)
     bed('kitchen', 0.3)
     setMood(r.state === 'confess' || r.state === 'cave' ? 'relief' : r.state === 'threat' ? 'shock' : 'bitter'); setHeard(false)
-    await wait(1100); fx('radio_on', 0.7); setRadioOn(true); await wait(900)
-    const id = await engine.play(MUSIC('ident'), { bus: 'radio', gain: 0.75 }); await step(id)
+    await wait(1100); fx('radio_on', 0.7); setRadioOn(true)
+    { const ci = playClip('radio', 3400); const id = await engine.play(MUSIC('ident'), { bus: 'radio', gain: 0.75 }); await step(id); await ci }
     await airPiece(t3, onAir, 'radio', us.length ? undefined : 45); setHeard(true)
     skipping.current = false
     const s1 = G.v1?.state ?? 'empty', cutFrank = s1 === 'smear' || s1 === 'accuse' || s1 === 'scab'
@@ -358,7 +364,7 @@ export default function App() {
     fx('radio_off', 0.7); setRadioOn(false); await wait(900); clearBeds(1.5)
     // Friday's paper
     setArt({ k: 'kitchen', day: true, who: [] }); await showCard('7:15 AM', 'Friday', 1500)
-    setPaper({ state: s1, lies: G.v1?.lies ?? [], made1: s1 === 'empty' ? [] : madeTexts(G.p1, TAPE1.units), made2: [], bent2: G.bent2, door: G.door, day3: { s3: r.state, made3: r.made, aired: aired3 } })
+    setPaper({ state: s1, lies: G.v1?.lies ?? [], made1: s1 === 'empty' ? [] : heardLies(G.p1, TAPE1.units), made2: [], bent2: G.bent2, door: G.door, day3: { s3: r.state, made3: r.made, aired: aired3 } })
     await wait(8000); setPaper(null)
     const e = ending(s1, G.bent2, G.door, G.byFrank)
     log('end', { title: e.title, title3: TITLE3[r.state], secs: Math.round((performance.now() - G.t0) / 1000), edits: G.edits })
@@ -393,13 +399,14 @@ export default function App() {
     {art.k === 'booth' && <Booth lamp={art.lamp} t={art.t} />}
     {art.k === 'door' && <Door open={art.open} />}
 
+    {clip && <video key={clip.k} className="clip" src={'/clips/' + clip.n + '.mp4?v=1'} muted playsInline autoPlay preload="auto" aria-hidden onEnded={e => (e.currentTarget as HTMLVideoElement).pause()} />}
     {mode === 'title' && <div className="title">
       <div className="titlein">
         <p className="kicker">RADIO ASHFORD 1340 · 14–15 NOVEMBER 1962</p>
         <h1 className="logo" aria-label="Splice"><span className="a">SPLICE</span><span className="b" aria-hidden>SPLICE</span></h1>
         <p className="tag1">A striker's taped interview.<br />A razor blade. Sixty seconds at six.</p>
         <p className="tag2">Every word is his. The sentence is yours.</p>
-        {ck && !busy && <button className="send big" onClick={resume}>CONTINUE <small className="at">{ck.stage === 'edit1' ? '5:12 PM' : ck.stage === 'edit2' ? '11:00 PM' : ck.stage === 'edit3' ? 'THU 4:40 PM' : '12:10 AM'}</small></button>}
+        {ck && !busy && <button className="send big" onClick={resume}>CONTINUE <small className="at">{ck.stage === 'edit1' ? clockAt(17 * 60 + 12, 18 * 60, 240, ck.el) : ck.stage === 'edit2' ? (ck.pre ? '11:00 PM' : clockAt(23 * 60 + 12, 23 * 60 + 30, 150, ck.el)) : ck.stage === 'edit3' ? 'THU ' + clockAt(16 * 60 + 40, 18 * 60, 200, ck.el) : '12:10 AM'}</small></button>}
         <button className={'send big' + (ck && !busy ? ' alt' : '')} onClick={() => { mark(null); setCk(null); begin() }} disabled={busy}>{busy ? 'LOADING…' : ck ? 'START OVER' : round ? 'CUT IT AGAIN' : 'BEGIN'}</button>
         <p className="hp">Headphones · about fifteen minutes · voices, score and sound made with ElevenLabs; the company man with Kokoro</p>
         <p className="cw">Describes strike violence. Has sudden radio noise.</p>
@@ -415,7 +422,7 @@ export default function App() {
       lateNote="At six it airs as it stands if it runs thirty to sixty seconds. If not, Hollis pulls it for the company statement."
       initial={ckRef.current?.stage === 'edit1' ? ckRef.current.deck : undefined} elapsed0={ckRef.current?.stage === 'edit1' ? ckRef.current.el : undefined} onChange={deckChange} onClock={deckClock}
       check={d => d > 60 ? { note: 'Over sixty seconds. Cut more.', scene: 'hollis_long' } : d > 0 && d < 30 ? { note: 'Under thirty seconds. Splice something back.', scene: 'hollis_short' } : null}
-      musicFor={us => classify1(us).music} say={sayFree} onSend={send1} onEdit={() => { g.current.edits++ }} />}
+      musicFor={us => classify1(us).music} say={sayFree} onSend={send1} onEdit={(k: string) => { g.current.edits++; if (k === 'cut' && !razorSeen.current) { razorSeen.current = true; playClip('razor', 2400) } }} />}
     {mode === 'edit2' && <Deck key={'d2' + round} tape={variantTape} label="TAPE 2 · FRANK MULVANEY" sub="Studio B · recorded at 11:04 pm" sendLabel="SEND TO 11:30" budget={{ min: 3, max: 15 }}
       clock={{ start: 23 * 60 + 12, end: 23 * 60 + 30, real: 150 }} cues={[]}
       hint="Three to fifteen seconds for the eleven-thirty. He knows you'll cut it. Or air it whole. About two and a half real minutes."

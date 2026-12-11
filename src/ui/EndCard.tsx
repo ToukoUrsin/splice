@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { engine, pieceTimeline, type Unit } from '../audio/engine'
 import type { Tape } from '../game/content'
-import { stats, madeTexts, fmt, lenShown } from '../game/logic'
+import { stats, madeTexts, heardLies, fmt, lenShown } from '../game/logic'
 
 function bars(buf: AudioBuffer, tape: Tape, us: Unit[], n: number) {
   const d = buf.getChannelData(0), sr = buf.sampleRate
@@ -45,10 +45,10 @@ function NightMap({ s1, out2, door, title, s3 }: { s1: string; out2: 'straight' 
 }
 export function EndCard(p: { tape3?: Tape | null; p3?: Unit[]; s3?: string | null; title3?: string; line3?: string; title: string; line: string; tape1: Tape; p1: Unit[]; tape2: Tape | null; p2: Unit[]; uncut?: boolean; bent2?: boolean; stateLine: string; s1?: string; door?: string; onAgain: () => void; onAbout: () => void }) {
   const s = stats(p.p1, p.tape1.units), s2 = p.tape2 && p.p2.length ? stats(p.p2, p.tape2.units) : null
-  const q1 = madeTexts(p.p1, p.tape1.units), m2 = p.tape2 && p.p2.length ? madeTexts(p.p2, p.tape2.units) : []
+  const q1 = heardLies(p.p1, p.tape1.units), m2 = p.tape2 && p.p2.length ? madeTexts(p.p2, p.tape2.units) : []
   // a bent 11:30 built from whole one-word lines ("I. Did. Throw.") is one sentence he never said
   const q2 = m2.length || !p.bent2 || !p.p2.length ? m2 : [p.p2.filter(u => u.spk === 'frank').map(u => u.text).join(' ')]
-  const made = s.made + q2.length
+  const made = q1.length + q2.length
   const k3 = p.tape3 ? stats(p.p3 ?? [], p.tape3.units, 'kessler') : null, q3 = p.tape3 && p.p3?.length ? madeTexts(p.p3, p.tape3.units, 'kessler') : []
   // every made sentence is listed (up to six), so the count above always matches the list
   const allQ = [...q1.map(t => ({ at: '6:00 PM', t })), ...q2.map(t => ({ at: '11:30 PM', t })), ...q3.map(t => ({ at: 'THU 6:00', t }))], quotes = allQ.slice(0, 6)

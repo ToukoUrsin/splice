@@ -99,16 +99,19 @@ export function madeGroups(us: Unit[], tape: Unit[], who = 'frank'): Unit[][] {
     for (;;) {
       if (j + 1 < us.length && us[j + 1].spk === who) { j++; continue }
       // someone else's words spliced into the middle of his sentence: the sentence runs on through them
-      if (us[j].spk === who && !us[j].last) { let k = j + 1; while (k < us.length && us[k].spk !== who) k++; if (k < us.length) { j = k; continue } }
+      // (only when his next strip carries the sentence on; if it starts a sentence of its own, his sentence ended before the other voice)
+      if (us[j].spk === who && !us[j].last) { let k = j + 1; while (k < us.length && us[k].spk !== who) k++; if (k < us.length && !startsSentence(us[k], tape)) { j = k; continue } }
       break
     }
     const run = us.slice(i, j + 1), sent: number[] = [], bad = new Set<number>(); let s = 0
-    run.forEach(u => { sent.push(s); if (u.last) s++ })
+    // a strip of his that starts a sentence of its own begins a new one even when the strip before it ended bare;
+    // another voice inside his sentence does not end it
+    run.forEach((u, k) => { if (k && u.spk === who && run[k - 1].spk === who && !run[k - 1].last && startsSentence(u, tape)) s++; sent.push(s); if (u.last && u.spk === who) s++ })
     run.forEach((u, k) => {
       if (k === 0) return
       const p = run[k - 1]
       if (p.spk !== u.spk) { if (!p.last) bad.add(sent[k]); return }
-      if (idx.get(p.id)! + 1 !== idx.get(u.id)! && !p.last) bad.add(sent[k])
+      if (idx.get(p.id)! + 1 !== idx.get(u.id)! && !p.last && sent[k] === sent[k - 1]) bad.add(sent[k])
     })
     const by = new Map<number, Unit[]>()
     run.forEach((u, k) => { if (bad.has(sent[k])) { if (!by.has(sent[k])) by.set(sent[k], []); by.get(sent[k])!.push(u) } })
@@ -120,7 +123,23 @@ export function madeGroups(us: Unit[], tape: Unit[], who = 'frank'): Unit[][] {
 // a strip that starts one of his sentences gets a full stop before it when the strip before it ends bare
 const startsSentence = (u: Unit, tape: Unit[]) => { const t = tape.findIndex(x => x.id === u.id); return t <= 0 || tape[t - 1].ans !== u.ans || sEnd(tape[t - 1]) }
 // another voice inside one of his made sentences is set off with dashes
-export const madeTexts = (us: Unit[], tape: Unit[], who = 'frank') => madeGroups(us, tape, who).map(g => { const s = g.map((u, k) => { const x = u.text.trim(), nx = g[k + 1]; if (u.spk !== who) return '— ' + (/^I\b/.test(x) ? x : x.charAt(0).toLowerCase() + x.slice(1)).replace(/[.?!]["”’]?$/, '') + ' —'; return nx && nx.spk === who && !/[.?!,;:—–-]["”’)]?$/.test(x) && startsSentence(nx, tape) ? x + '.' : u.text }).join(' ').replace(/—\s+—/g, '—').replace(/,\s+—/g, ' —').replace(/— (?!(?:I|Dorothy|Eddie|Frank|Ashford|Walt|Hollis)\b)([A-Z])/g, (_, c) => '— ' + c.toLowerCase()).replace(/\s+/g, ' ').trim().replace(/([.?!]["”’]?\s+)([a-z])/g, (_, a, b) => a + b.toUpperCase()); return s.charAt(0).toUpperCase() + s.slice(1) })
+export const madeTexts = (us: Unit[], tape: Unit[], who = 'frank') => madeGroups(us, tape, who).map(g => { const s = g.map((u, k) => { const x = u.text.trim(), nx = g[k + 1]; if (u.spk !== who) return '— ' + (/^I\b/.test(x) ? x : x.charAt(0).toLowerCase() + x.slice(1)).replace(/[.?!]["”’]?$/, '') + ' —'; return nx && nx.spk === who && !/[.?!,;:—–-]["”’)]?$/.test(x) && startsSentence(nx, tape) ? x + '.' : u.text }).join(' ').replace(/—\s+—/g, '—').replace(/,\s+—/g, ' —').replace(/— (?!(?:I|Dorothy|Eddie|Frank|Ashford|Walt|Hollis)\b)([A-Z])/g, (_, c) => '— ' + c.toLowerCase()).replace(/\s+/g, ' ').trim().replace(/([.?!]["”’]?\s+)([a-z])/g, (_, a, b) => a + b.toUpperCase()); const f = /[.?!—]["”’)]?$/.test(s) ? s : s + '.'; return f.charAt(0).toUpperCase() + f.slice(1) })
+// what Ashford heard Frank say that he never said: every made sentence, plus any sentence on air that carries one of the lies
+// classify1 found (a plain trim like "We should go back in." with "Some of the men say" cut), the most damaging first
+export const LIEP: Record<string, string> = { stone: 'I did throw the first stone', animals: 'We\u2019re animals', proud: 'I\u2019m proud of it', strikers: 'The strikers started it', context: 'I threw one after', scab: 'We should go back in', accuse: 'lied to us', accuse_son: 'lied to us', accuse_boy: 'threw the first stone', guard: 'not put my boy on the ground' }
+const HARM = / (lied|throw|threw|animals|proud|go back in|started it|not put|never said|replace) /
+export function heardLies(us: Unit[], tape: Unit[]): string[] {
+  const out = madeTexts(us, tape), v = classify1(us)
+  const split = (xs: Unit[]) => { const r: string[] = []; let cur = ''; xs.forEach(u => { if (u.spk !== 'frank') { if (cur) r.push(cur.trim()); cur = ''; return } cur += ' ' + u.text; if (sEnd(u)) { r.push(cur.trim()); cur = '' } }); if (cur) r.push(cur.trim()); return r }
+  const sents = split(us), said = new Set(split(tape).map(norm))
+  for (const l of v.lies) {
+    const p = LIEP[l]; if (!p) continue; const key = norm(p)
+    if (out.some(m => norm(m).includes(key))) continue
+    const s = sents.find(x => norm(x).includes(key) && !said.has(norm(x)))
+    if (s && !out.includes(s)) out.push(s.charAt(0).toUpperCase() + s.slice(1))
+  }
+  return out.map((t, i) => ({ t, i, h: HARM.test(norm(t)) ? 0 : 1 })).sort((a, b) => a.h - b.h || a.i - b.i).map(x => x.t)
+}
 // a join inside one of his sentences: two strips of his set together where he never joined them, mid-sentence
 export function midJoin(us: Unit[], tape: Unit[], who = 'frank') {
   const idx = new Map(tape.map((u, i) => [u.id, i]))
