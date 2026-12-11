@@ -64,8 +64,8 @@ export function classify1(us: Unit[]): Verdict1 {
 // which 11 pm tape follows: he answers what was put in his mouth
 export const variantOf = (v: Verdict1) => v.state === 'smear' && !v.lies.includes('stone') ? 'smear_b' : v.state === 'accuse' && !v.lies.includes('accuse') ? 'smear_b' : v.state
 export const hollisOf = (v: Verdict1) => v.state === 'accuse' && !v.lies.includes('accuse') && !v.lies.includes('accuse_boy') ? 'send_smear' : 'send_' + v.state
-// only "she lied to us" gets Frank's "I was talking about the company"; other accusations get "That's not what I said"
-export const kitchenOf = (v: Verdict1) => v.state === 'accuse' && v.lies.includes('accuse') ? 'kitchen_accuse' : variantOf(v) === 'smear_b' ? 'kitchen_smear_b' : 'kitchen_' + v.state
+// an accusation against Dorothy gets the accusation scene (only "she lied to us" gets "I was talking about the company"); others get "That's not what I said"
+export const kitchenOf = (v: Verdict1) => v.state === 'accuse' && (v.lies.includes('accuse') || v.lies.includes('accuse_boy')) ? 'kitchen_accuse' : variantOf(v) === 'smear_b' ? 'kitchen_smear_b' : 'kitchen_' + v.state
 // 11 pm tape: did the 11:30 bulletin bend him again?
 export function classify2(variant: string, us: Unit[]): { bent: boolean; music: MusicState } {
   const t = aired(us); let bent = false
@@ -166,7 +166,10 @@ export function touchedAnswers(us: Unit[], tape: Unit[]): Unit[] {
   return tape.filter(u => hit.has(u.ans))
 }
 // the reel put back: every answer to restore is whole and in his order, and no sentence on it is one he never said
-export function rebuilt(us: Unit[], tape: Unit[], answers: Set<string>): { ok: boolean; note?: string } {
+export function rebuilt(us0: Unit[], tape: Unit[], answers: Set<string>): { ok: boolean; note?: string } {
+  // two strips with the same word are the same to the ear: a "not" from one answer in the other's place is still his sentence
+  const us: Unit[] = []; us0.forEach((u, i) => { const p = i ? tape.findIndex(x => x.id === us[i - 1].id) : -1, nx = p >= 0 ? tape[p + 1] : undefined; us.push(nx && nx.spk === u.spk && norm(nx.text) === norm(u.text) && !us.some(x => x.id === nx.id) ? nx : u) })
+  for (let i = 0; i < us.length; i++) if (us[i] !== us0[i]) { const j = us0.findIndex((x, k) => k > i && x.id === us[i].id); if (j >= 0) us[j] = us0[i] }
   const made = madeTexts(us, tape)
   if (made.length) return { ok: false, note: 'It still says “' + made[0] + '”' }
   const pos = new Map(us.map((u, i) => [u.id, i]))

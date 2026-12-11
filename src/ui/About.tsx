@@ -39,7 +39,7 @@ export function About({ onClose }: { onClose: () => void }) {
       <button className="x" onClick={onClose} aria-label="Close">✕</button>
       <div className="aboutbody" onScroll={e => { const t = e.currentTarget; t.parentElement!.classList.toggle('end', t.scrollTop + t.clientHeight >= t.scrollHeight - 4) }}>
       <h2>SPLICE</h2>
-      <p className="lead">A game about one night, one razor and one man's voice, and the day after, when the company's man is on your bench. About fifteen minutes. Headphones.</p>
+      <p className="lead">A game about one night, one razor and one man's voice, and the day after, when the company's man is on your bench. Fifteen to twenty minutes. Headphones.</p>
       <div className="anums"><div><b>{N.game.characters}</b><span>voices designed with ElevenLabs, all Eleven v4</span></div><div><b>{N.lock.spliced_pass}/{N.lock.spliced}</b><span>scripted splices heard back word for word by Scribe</span></div><div><b>20 ms</b><span>crossfade at every cut, done in your browser</span></div></div>
       <h3>The story is fiction</h3>
       <p>Ashford, its wire plant, Radio Ashford and every person in this game are invented. No real person's name, face or voice is used. The voices were designed from text descriptions, not cloned from anyone.</p>

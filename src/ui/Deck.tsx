@@ -25,6 +25,8 @@ export type DeckProps = {
   onClock?: (elapsed: number) => void
   // shown in the last seconds when the piece is out of budget
   lateNote?: string
+  // the clock stops while a cut-scene covers the bench
+  paused?: boolean
 }
 let trimKey = 1
 const MUS = 0.2
@@ -102,7 +104,7 @@ export function Deck(p: DeckProps) {
     // the clock stops while a trim is held over the tape ("Splice here")
     let t0 = performance.now() - (pRef.current.elapsed0 ?? 0) * 1000, last = performance.now(); const fired = new Set<number>(); let lastSave = 0
     const iv = window.setInterval(() => {
-      const now = performance.now(); if (heldRef.current != null) t0 += now - last; last = now
+      const now = performance.now(); if (heldRef.current != null || pRef.current.paused) t0 += now - last; last = now
       const el = (now - t0) / 1000; setElapsed(el)
       if (el - lastSave > 2) { lastSave = el; pRef.current.onClock?.(el) }
       const P = pRef.current, gm = P.clock.start + (P.clock.end - P.clock.start) * Math.min(1, el / P.clock.real)
@@ -175,7 +177,7 @@ export function Deck(p: DeckProps) {
   // group the piece into runs by answer: a new block where another voice starts or one of his answers begins (a trim spliced into an answer stays in it)
   const groups: { start: number; ids: string[] }[] = []
   piece.forEach((id, i) => { const u = byId[id], prev = i ? byId[piece[i - 1]] : null; if (!prev || prev.spk !== u.spk || (prev.ans !== u.ans && prev.last && firsts.has(id))) groups.push({ start: i, ids: [] }); groups[groups.length - 1].ids.push(id) })
-  const slot = (i: number) => <span key={'s' + i} className="slot" role={holding ? 'button' : undefined} aria-label={holding ? 'Splice here' : undefined} onClick={e => { e.stopPropagation(); if (holding) insertAt(i) }} />
+  const slot = (i: number) => <span key={'s' + i} className="slot" role={holding ? 'button' : undefined} aria-label={holding ? (i < piece.length ? 'Splice here, before “' + byId[piece[i]].text + '”' : 'Splice here, at the end') : undefined} onClick={e => { e.stopPropagation(); if (holding) insertAt(i) }} />
 
   return <div className={'deck' + (holding ? ' holding' : '') + (left < 30 ? ' late' : '') + (p.budget.max < 30 ? ' short' : '')} onClick={() => { setSel(null) }}>
     <header className="deck-top">

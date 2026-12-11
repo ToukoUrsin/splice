@@ -234,7 +234,9 @@ export default function App() {
     if (kid === 'kitchen_accuse') {
       await wait(500)
       if (smearish) await say('kitchen_smear', 11.1)
-      await say('kitchen_accuse'); fx('radio_off', 0.8); setRadioOn(false); await wait(scab ? 1500 : 4000)
+      // "I was talking about the company" answers only "she lied to us"; an accusation that she put the boy down gets Dorothy's "Frank?" and his "I never"
+      if (v.lies.includes('accuse')) await say('kitchen_accuse'); else await sayPart('kitchen_accuse', 0, 3)
+      fx('radio_off', 0.8); setRadioOn(false); await wait(scab ? 1500 : 4000)
       if (scab) { await ring(); await say('kitchen_scab', noCut ?? 16.9); await wait(700) }
       await say('kitchen_accuse_b')
     } else {
@@ -442,7 +444,7 @@ export default function App() {
         <p className="tag2">Every word is his. The sentence is yours.</p>
         {ck && !busy && <button className="send big" onClick={resume}>CONTINUE <small className="at">{ck.stage === 'edit1' ? clockAt(17 * 60 + 12, 18 * 60, 240, ck.el) : ck.stage === 'edit2' ? (ck.pre ? '11:00 PM' : clockAt(23 * 60 + 12, 23 * 60 + 30, 150, ck.el)) : ck.stage === 'edit3' ? 'THU ' + clockAt(16 * 60 + 40, 18 * 60, 200, ck.el) : '12:10 AM'}</small></button>}
         <button className={'send big' + (ck && !busy ? ' alt' : '')} onClick={() => { mark(null); setCk(null); begin() }} disabled={busy}>{busy ? 'LOADING…' : ck ? 'START OVER' : round ? 'CUT IT AGAIN' : 'BEGIN'}</button>
-        <p className="hp">Headphones · about fifteen minutes · voices, score and sound made with ElevenLabs; the company man with Kokoro</p>
+        <p className="hp">Headphones · fifteen to twenty minutes · voices, score and sound made with ElevenLabs; the company man with Kokoro</p>
         <p className="cw">Describes strike violence. Has sudden radio noise.</p>
         <button className="ghost" onClick={() => setAbout(true)}>How it was made</button>
       </div>
@@ -456,7 +458,7 @@ export default function App() {
       lateNote="At six it airs as it stands if it runs thirty to sixty seconds. If not, Hollis pulls it for the company statement."
       initial={ckRef.current?.stage === 'edit1' ? ckRef.current.deck : undefined} elapsed0={ckRef.current?.stage === 'edit1' ? ckRef.current.el : undefined} onChange={deckChange} onClock={deckClock}
       check={d => d > 60 ? { note: 'Over sixty seconds. Cut more.', scene: 'hollis_long' } : d > 0 && d < 30 ? { note: 'Under thirty seconds. Splice something back.', scene: 'hollis_short' } : null}
-      musicFor={us => classify1(us).music} say={sayFree} onSend={send1} onEdit={(k: string) => { g.current.edits++; if (k === 'cut' && !razorSeen.current) { razorSeen.current = true; playClip('razor', 2400) } }} />}
+      musicFor={us => classify1(us).music} say={sayFree} onSend={send1} paused={!!clip} onEdit={(k: string) => { g.current.edits++; if (k === 'cut' && !razorSeen.current) { razorSeen.current = true; playClip('razor', 2400) } }} />}
     {mode === 'edit2' && <Deck key={'d2' + round} tape={variantTape} label="TAPE 2 · FRANK MULVANEY" sub="Studio B · recorded at 11:04 pm" sendLabel="SEND TO 11:30" budget={{ min: 3, max: 15 }}
       clock={{ start: 23 * 60 + 12, end: 23 * 60 + 30, real: 150 }} cues={[]}
       hint="Three to fifteen seconds for the eleven-thirty. He knows you'll cut it. Or air it whole. About two and a half real minutes."

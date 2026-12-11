@@ -44,7 +44,7 @@ export function Paper({ state, lies, made1, made2, aired2, bent2, door, day3 }: 
   else { head = '“' + up(q || 'I did throw the first stone') + '”'; deck = 'Nine weeks into the Ashford Wire strike, Frank Mulvaney says it in his own voice on the six o\u2019clock news. The union says the tape was cut.' }
   const side = door === 'signoff' ? { h: 'Whole interview aired at 1 a.m.', t: 'Listeners who stayed up heard every word Mulvaney said. The station has not explained the six o\u2019clock bulletin.' }
     : door === 'refused' ? { h: 'Station keeps striker\u2019s tape', t: 'Mulvaney was turned away from Radio Ashford after midnight. The reel, he was told, is station property.' }
-    : { h: 'No comment from Radio Ashford', t: 'Mulvaney left the station on foot after midnight with a reel under his arm. The station would not say what was on it.' }
+    : { h: 'No comment from Radio Ashford', t: 'After midnight the station played Mulvaney his own tape, whole, in an empty studio. He walked home in the snow. The station would not say what was on it.' }
   const short = (s: string) => s.length <= 110 ? s : s.slice(0, s.lastIndexOf(' ', 106)) + '…'
   const late = bent2 && made2[0] ? { h: 'At 11:30, again', t: 'The late bulletin carried another sentence in his voice: “' + made2[0] + '”' }
     : !bent2 && aired2 ? { h: 'At 11:30, in his own words', t: 'Mulvaney came back to the station for the late bulletin: “' + short(aired2) + '”' } : null
