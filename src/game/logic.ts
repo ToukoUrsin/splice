@@ -46,6 +46,8 @@ export function classify1(us: Unit[]): Verdict1 {
   if (us.some(u => u.offmic)) truths.push('family')
   if (t.includes(' i threw one after ')) truths.push('admits')
   if (inFrank(' i say no ') || inFrank(' we want what we were promised ')) truths.push('stand')
+  // he is heard saying no: the family cannot say he never did
+  if (inFrank(' i say no ')) truths.push('no')
   for (let i = lies.length - 1; i > 0; i--) if (lies.indexOf(lies[i]) < i) lies.splice(i, 1)
   let state: State1 = 'empty'
   if (lies.includes('accuse') || lies.includes('accuse_son') || lies.includes('accuse_boy')) state = 'accuse'

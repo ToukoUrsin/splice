@@ -21,7 +21,8 @@ type Art = { k: 'kitchen'; day?: boolean; who?: string[]; recorder?: boolean } |
 type Mode = 'title' | 'scene' | 'edit1' | 'edit2' | 'door' | 'rebuild' | 'memo' | 'edit3' | 'end'
 type G = { p1: Unit[]; v1: Verdict1 | null; variant: string; p2: Unit[]; bent2: boolean; door: DoorChoice; auto1: boolean; auto2: boolean; t0: number; edits: number; byFrank: boolean; p3: Unit[]; s3: State3 | null; made3: string[] }
 const fresh = (): G => ({ p1: [], v1: null, variant: 'true', p2: [], bent2: false, door: 'refused', auto1: false, auto2: false, t0: performance.now(), edits: 0, byFrank: false, p3: [], s3: null, made3: [] })
-const T1DUR = Math.ceil(pieceTimeline(TAPE1.units).dur)
+// the whole tape, to the hundredth: put back exactly as he said it, the counter reads the same as the limit
+const T1DUR = pieceTimeline(TAPE1.units).dur + 0.01
 const busFor = (id: string): 'voice' | 'radio' => (id.startsWith('news_') || id === 'door_signoff') ? 'radio' : 'voice'
 const ORIG = TAPE1.units.filter(u => { const k = u.id.split('.')[0]; return ['a3', 'd1', 'a4', 'a5'].includes(k) })
 const PROLOGUE = ['Ashford. Wednesday, 14\u00a0November\u00a01962.', 'The wire plant has been on strike for nine weeks.', 'Yesterday there was violence at the Mill Road gate.', 'This afternoon a reporter taped a striker at his kitchen table.', 'You cut tape for the news at Radio Ashford.']
@@ -99,7 +100,8 @@ export default function App() {
     h.timeline.forEach(s => {
       const u = us[s.i]
       const fresh = u.spk !== spk || !last || /[.?!]$/.test(last)
-      if (u.spk !== spk || acc.length > 70) acc = ''
+      // a new sentence starts a new caption, so its first words are never lost to a reset mid-sentence
+      if (u.spk !== spk || acc.length > 70 || /[.?!]["”’]?$/.test(last)) acc = ''
       const cap = fresh ? u.text.charAt(0).toUpperCase() + u.text.slice(1) : u.text
       last = u.text
       spk = u.spk; acc = (acc ? acc + ' ' : '') + cap
@@ -213,18 +215,18 @@ export default function App() {
     if (q1.length) { await wait(300); await showCard('6:01 PM', (v.lies.includes('accuse_son') ? 'Eddie hears his own name. ' : '') + 'Mill Road just heard Frank say “' + q1[0] + '”' + (q1.length > 1 ? ' and ' + (q1.length === 2 ? 'one more thing' : (q1.length - 1) + ' more things') + ' he never said' : ''), 3000) }
     // every kind of lie gets its own reaction: the smear, the accusation and the phone call stack up
     skipping.current = false
-    const kid = kitchenOf(v), smearish = v.lies.some(l => ['stone', 'animals', 'proud', 'strikers', 'guard', 'splice', 'context'].includes(l)), scab = v.lies.includes('scab')
+    const kid = kitchenOf(v), smearish = v.lies.some(l => ['stone', 'animals', 'proud', 'strikers', 'guard', 'splice', 'context'].includes(l)), scab = v.lies.includes('scab'), noCut = v.truths.includes('no') ? 14.4 : undefined
     const ring = async () => { fx('phone', 0.8); await wait(2200) }
     if (kid === 'kitchen_accuse') {
       await wait(500)
       if (smearish) await say('kitchen_smear', 11.1)
       await say('kitchen_accuse'); fx('radio_off', 0.8); setRadioOn(false); await wait(scab ? 1500 : 4000)
-      if (scab) { await ring(); await say('kitchen_scab', 16.9); await wait(700) }
+      if (scab) { await ring(); await say('kitchen_scab', noCut ?? 16.9); await wait(700) }
       await say('kitchen_accuse_b')
     } else {
       await wait(500); fx('radio_off', 0.7); setRadioOn(false); await wait(900)
-      if (kid === 'kitchen_scab') { await ring(); await say(kid) }
-      else if (scab) { await say(kid, 11.0); await ring(); await say('kitchen_scab') }
+      if (kid === 'kitchen_scab') { await ring(); await say(kid, noCut) }
+      else if (scab) { await say(kid, 11.0); await ring(); await say('kitchen_scab', noCut) }
       else await say(kid)
     }
     fx('coat', 0.7); await wait(1300); fx('door_close', 0.8); setArt({ k: 'kitchen', who: ['dorothy', 'eddie'] }); await wait(2200)
