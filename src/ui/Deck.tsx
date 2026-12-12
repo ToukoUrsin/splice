@@ -101,10 +101,10 @@ export function Deck(p: DeckProps) {
 
   // clock, Hollis on the intercom, auto-send at the deadline
   useEffect(() => {
-    // the clock stops while a trim is held over the tape ("Splice here")
+    // the clock runs on while you work; it stops only while a cut-scene covers the bench
     let t0 = performance.now() - (pRef.current.elapsed0 ?? 0) * 1000, last = performance.now(); const fired = new Set<number>(); let lastSave = 0
     const iv = window.setInterval(() => {
-      const now = performance.now(); if (heldRef.current != null || pRef.current.paused) t0 += now - last; last = now
+      const now = performance.now(); if (pRef.current.paused) t0 += now - last; last = now
       const el = (now - t0) / 1000; setElapsed(el)
       if (el - lastSave > 2) { lastSave = el; pRef.current.onClock?.(el) }
       const P = pRef.current, gm = P.clock.start + (P.clock.end - P.clock.start) * Math.min(1, el / P.clock.real)

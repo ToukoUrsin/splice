@@ -77,7 +77,7 @@ export function classify2(variant: string, us: Unit[]): { bent: boolean; music: 
   if (variant === 'smear_b') bent = t.includes(' i said that ')
   if (variant === 'true') { const threw = t.includes(' i threw a stone '), notMan = t.includes(' not at a man '); bent = threw && ((t.includes(' at a man ') && !notMan) || t.includes(' not at the truck ') || (!t.includes(' at the truck ') && !notMan && !t.includes(' after the guard '))) }
   // any other sentence made mid-sentence from his strips puts words in his mouth
-  if (!bent) { const t2 = TAPE2[variant]; if (t2 && midJoin(us, t2.units)) bent = true }
+  if (!bent) { const t2 = TAPE2[variant]; if (t2 && (midJoin(us, t2.units) || madeTexts(us, t2.units).length)) bent = true }
   return { bent, music: bent ? 'broken' : 'true' }
 }
 export type Door = 'spliced' | 'refused' | 'signoff'

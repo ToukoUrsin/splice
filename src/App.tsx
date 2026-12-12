@@ -339,7 +339,7 @@ export default function App() {
     else { fx('rewind', 0.7); await wait(900) }
     mark(null); setCk(null)
     setArt({ k: 'door', open: true }); bed('wind', 0.3)
-    await airPiece(TAPE1, TAPE1.units.filter(u => tgt.has(u.ans)), 'tape', 40); await wait(500); await say('door_spliced')
+    await airPiece(TAPE1, us, 'tape'); await wait(500); await say('door_spliced')
     finish()
   }
   const finish = async () => {
@@ -391,8 +391,8 @@ export default function App() {
     // the kitchen answers in its own voices, over the close-ups
     // the close-ups (Eddie, then Frank) only under their own lines; Dorothy speaks over the room
     if (r.state === 'confess') { const cl = playClip('family', 4200); await sayFresh('kitchen_true', 0, 1); await cl }
-    // the company promising a new contract on the radio: Eddie's "They played the company."
-    else if (r.state === 'cave') await sayFresh('kitchen_empty', 2, 3)
+    // the company promising a new contract: the card carries it (no family line was written for good news from Kessler)
+    else if (r.state === 'cave') { /* card only */ }
     // Eddie's "They played the company." unless the kitchen already said it on Wednesday; Frank's answer is the card
     else if (r.state !== 'bent') await sayFresh('kitchen_empty', 2, 3)
     const s1 = G.v1?.state ?? 'empty', cutFrank = s1 === 'smear' || s1 === 'accuse' || s1 === 'scab'
