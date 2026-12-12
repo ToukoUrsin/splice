@@ -231,7 +231,7 @@ export default function App() {
       await say('news_outro')
     }
     const q1 = v.state === 'empty' ? [] : heardLies(us, TAPE1.units)
-    if (q1.length) { await wait(300); await showCard('6:01 PM', (v.lies.includes('accuse_son') ? 'Eddie hears his own name. ' : '') + 'Mill Road just heard Frank say “' + q1[0] + '”' + (q1.length > 1 ? ' and ' + (q1.length === 2 ? 'one more thing' : (q1.length - 1) + ' more things') + ' he never said' : ''), 3000) }
+    if (q1.length) { await wait(300); await showCard('6:01 PM', (v.lies.includes('accuse_son') ? 'Eddie hears his own name. ' : '') + 'Mill Road just heard Frank say “' + q1[0] + '”' + (q1.length === 2 ? ' and “' + q1[1] + '”' : q1.length > 2 ? ', “' + q1[1] + '” and ' + (q1.length === 3 ? 'one more thing' : (q1.length - 2) + ' more things') + ' he never said' : ''), q1.length > 1 ? 4200 : 3000) }
     // every kind of lie gets its own reaction: the smear, the accusation and the phone call stack up
     skipping.current = false
     const kid = kitchenOf(v), smearish = v.lies.some(l => ['stone', 'animals', 'proud', 'strikers', 'guard', 'splice', 'context'].includes(l)), scab = v.lies.includes('scab'), noCut = v.truths.includes('no') ? 14.4 : undefined
@@ -391,7 +391,8 @@ export default function App() {
     // the kitchen answers in its own voices, over the close-ups
     // the close-ups (Eddie, then Frank) only under their own lines; Dorothy speaks over the room
     if (r.state === 'confess') { const cl = playClip('family', 4200); await sayFresh('kitchen_true', 0, 1); await cl }
-    else if (r.state === 'cave') await sayFresh('kitchen_true', 3, 5)
+    // the company promising a new contract on the radio: Eddie's "They played the company."
+    else if (r.state === 'cave') await sayFresh('kitchen_empty', 2, 3)
     // Eddie's "They played the company." unless the kitchen already said it on Wednesday; Frank's answer is the card
     else if (r.state !== 'bent') await sayFresh('kitchen_empty', 2, 3)
     const s1 = G.v1?.state ?? 'empty', cutFrank = s1 === 'smear' || s1 === 'accuse' || s1 === 'scab'
