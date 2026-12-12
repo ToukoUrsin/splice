@@ -40,14 +40,14 @@ export function About({ onClose }: { onClose: () => void }) {
       <div className="aboutbody" onScroll={e => { const t = e.currentTarget; t.parentElement!.classList.toggle('end', t.scrollTop + t.clientHeight >= t.scrollHeight - 4) }}>
       <h2>SPLICE</h2>
       <p className="lead">A game about one night, one razor and one man's voice, and the day after, when the company's man is on your bench. Fifteen to twenty minutes. Headphones.</p>
-      <div className="anums"><div><b>{N.game.characters}</b><span>voices designed with ElevenLabs, all Eleven v4</span></div><div><b>{N.lock.spliced_pass}/{N.lock.spliced}</b><span>scripted splices heard back word for word by Scribe</span></div><div><b>20 ms</b><span>crossfade at every cut, done in your browser</span></div></div>
+      <div className="anums"><div><b>{N.game.characters}</b><span>voices designed with ElevenLabs, all Eleven v4</span></div><div><b>{N.lock.spliced_pass}/{N.lock.spliced}</b><span>scripted splices heard back word for word by Scribe</span></div><div><b>20 ms</b><span>equal-power crossfade at every cut, done in your browser</span></div></div>
       <h3>The story is fiction</h3>
       <p>Ashford, its wire plant, Radio Ashford and every person in this game are invented. No real person's name, face or voice is used. The voices were designed from text descriptions, not cloned from anyone.</p>
       <h3>How it sounds</h3>
       <ul>
         <li><b>Voices:</b> {N.game.characters} characters designed with ElevenLabs Voice Design. Every answer on the kitchen tape is one continuous Eleven v4 performance, not stitched lines. Every spoken line in the game is Eleven v4, except Kessler's.</li>
         <li><b>Kessler:</b> the company man's statement on Thursday is voiced with Kokoro, an open-weights speech model (Apache 2.0). Each sentence is one read, cut into strips at its own word timings and put through a 1962 telephone line.</li>
-        <li><b>The razor is real:</b> the game cuts that one take inside his own breaths, in your browser, with 20 ms crossfades. Whatever you cut, you hear exactly what you made.</li>
+        <li><b>The razor is real:</b> the game cuts that one take inside his own breaths, in your browser, with 20 ms equal-power crossfades. Whatever you cut, you hear exactly what you made.</li>
         <li><b>The check:</b> ElevenLabs Scribe listened back to every scripted edit and had to hear the new sentence word for word: {N.lock.spliced_pass} of {N.lock.spliced} splices pass, and so do the {N.lock.trimmed} trims and {N.lock.uncut} uncut lines run as controls. In an earlier test of this method on {M.edits} edits (on Eleven v3), {M.design_a_clean_pct}% read back word for word with no seam flagged, against {M.naive_chain_clean_pct}% for cuts at speech-to-text word times through the same tape chain.</li>
         <li><b>The score:</b> ElevenLabs Music. One cue plays through three tape states, true, bent and broken, and it follows what you make him say while you cut.</li>
         <li><b>The rooms:</b> reels, razor, radio, snow, the kitchen and the door are ElevenLabs Sound Effects. The six o'clock news goes through an AM radio chain built in Web Audio.</li>
