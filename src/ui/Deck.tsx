@@ -174,10 +174,10 @@ export function Deck(p: DeckProps) {
   const scale = Math.max(d, p.budget.max * 1.3)
   const holding = held != null
 
-  // group the piece into runs by answer: a new block where another voice starts or one of his answers begins (a trim spliced into an answer stays in it)
+  // group the piece into runs by answer: a new block where another voice starts, where an answer ends, or where one begins (a trim spliced into the middle of an answer stays in it), so "cut all" never takes two answers
   const groups: { start: number; ids: string[] }[] = []
-  piece.forEach((id, i) => { const u = byId[id], prev = i ? byId[piece[i - 1]] : null; if (!prev || prev.spk !== u.spk || (prev.ans !== u.ans && prev.last && firsts.has(id))) groups.push({ start: i, ids: [] }); groups[groups.length - 1].ids.push(id) })
-  const slot = (i: number) => <span key={'s' + i} className="slot" role={holding ? 'button' : undefined} aria-label={holding ? (i < piece.length ? 'Splice here, before “' + byId[piece[i]].text + '”' : 'Splice here, at the end') : undefined} onClick={e => { e.stopPropagation(); if (holding) insertAt(i) }} />
+  piece.forEach((id, i) => { const u = byId[id], prev = i ? byId[piece[i - 1]] : null; if (!prev || prev.spk !== u.spk || (prev.ans !== u.ans && (prev.last || firsts.has(id)))) groups.push({ start: i, ids: [] }); groups[groups.length - 1].ids.push(id) })
+  const slot = (i: number, end = false) => <span key={'s' + i + (end ? 'e' : '')} className="slot" role={holding ? 'button' : undefined} aria-label={holding ? (end && i > 0 ? 'Splice here, after “' + byId[piece[i - 1]].text + '”' : i < piece.length ? 'Splice here, before “' + byId[piece[i]].text + '”' : 'Splice here, at the end') : undefined} onClick={e => { e.stopPropagation(); if (holding) insertAt(i) }} />
 
   return <div className={'deck' + (holding ? ' holding' : '') + (left < 30 ? ' late' : '') + (p.budget.max < 30 ? ' short' : '')} onClick={() => { setSel(null) }}>
     <header className="deck-top">
@@ -226,7 +226,7 @@ export function Deck(p: DeckProps) {
                   onClick={e => { e.stopPropagation(); if (holding) return; setSel(i); startPlay([u], 0, undefined, true) }}>
                   <Wave pk={peaks[id]} /><span className="w">{u.text}</span>
                 </span></React.Fragment>
-            })}{slot(g.start + g.ids.length)}
+            })}{slot(g.start + g.ids.length, true)}
           </div>
         })}
         {!piece.length && slot(0)}
